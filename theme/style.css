@@ -7352,3 +7352,6 @@ zd-summary-block {
 .audience-pill-large { margin-top: 20px; }
 .promoted-articles > h2 { flex: 0 0 100%; }
 .promoted-articles > .articles-list { flex: 1 0 100%; }
+/* Pill sits on the title line in tiles and promoted articles; description drops to its own line */
+a.article-link .article-title, a.category-link .category-title { display: inline-block; margin-right: 8px; vertical-align: middle; }
+a.article-link .article-description, a.category-link .category-description { display: block; }
