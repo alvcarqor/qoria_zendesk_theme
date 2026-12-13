@@ -58,10 +58,11 @@
     var pill = document.createElement("span");
     pill.className = "audience-pill audience-pill-suggest";
     pill.textContent = readable(slug);
-    link.appendChild(pill);
+    if (link.closest(".search-result-title")) { pill.className = "audience-pill"; link.parentNode.appendChild(pill); }
+    else link.appendChild(pill);
   }
   function suggest() {
-    var links = document.querySelectorAll('zd-autocomplete a[href*="/articles/"]:not([data-aud])');
+    var links = document.querySelectorAll('zd-autocomplete a[href*="/articles/"]:not([data-aud]), .search-result-title a[href*="/articles/"]:not([data-aud])');
     Array.prototype.forEach.call(links, function (link) {
       link.setAttribute("data-aud", "1");
       var m = /\/articles\/(\d+)/.exec(link.getAttribute("href") || "");
