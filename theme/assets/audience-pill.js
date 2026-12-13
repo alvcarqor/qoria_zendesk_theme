@@ -56,7 +56,12 @@
   /* Where the pill goes for each kind of article link. Each rule: link selector, then how to place the pill. */
   var RULES = [
     { sel: "zd-autocomplete a[href*='/articles/']", place: function (a, p) { a.appendChild(p); }, extra: "audience-pill-suggest" },
-    { sel: ".search-result-title a[href*='/articles/']", place: function (a, p) { a.parentNode.appendChild(p); } },
+    { sel: ".search-results-list a[href*='/articles/']", place: function (a, p) {
+        var li = a.closest("li");
+        if (li && li.querySelector(".audience-pill")) return;
+        var h = a.closest(".search-result-title") || a.parentNode;
+        h.appendChild(p);
+      } },
     { sel: "a.subsection-article-link", place: function (a, p) { a.insertBefore(p, a.querySelector(".internal-article-icon")); } },
     { sel: "a.category-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".category-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } },
     { sel: "a.article-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".article-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } }

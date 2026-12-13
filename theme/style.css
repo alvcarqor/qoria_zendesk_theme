@@ -7349,3 +7349,6 @@ zd-summary-block {
 .audience-pill-large { display: flex; width: fit-content; font-size: 15px; padding: 8px 16px; margin: 0 0 12px; }
 .subsection-article-link .audience-pill { margin: 0; }
 .audience-pill-suggest { display: inline-flex; margin: 6px 0 0; }
+.audience-pill-large { margin-top: 20px; }
+.promoted-articles > h2 { flex: 0 0 100%; }
+.promoted-articles > .articles-list { flex: 1 0 100%; }
