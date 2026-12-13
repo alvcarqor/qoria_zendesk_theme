@@ -1,51 +1,27 @@
 /* Audience pill.
- * Templates print each article's labels into a hidden <span class="audience-labels">. This reads the one
- * that starts with "audience-" (e.g. "audience-it-admins") and shows a pill. Nothing is added to the article
- * body, so search snippets and excerpts never see it. Articles without an audience label show no pill.
+ * Shows who an article is for, as a yellow pill, from an article label that starts with "audience-"
+ * (for example "audience-it-admins"). Nothing is added to the article body, so search snippets and excerpts
+ * never see it. Articles without an audience label show no pill.
+ *
+ * How: the script finds article links on the page (and the article's own page), asks the Help Center API for
+ * each article's labels once, and keeps the answer for the session. The API is same-origin, so restricted
+ * articles follow the reader's own access.
+ *
  * To rename an audience for readers, edit NAMES below; anything not listed is made readable automatically.
  */
 (function () {
   var PREFIX = "audience-";
-  var NAMES = {
-    "it-admins": "IT admins",
-    "teachers": "Teachers",
-    "school-leaders": "School leaders"
-  };
+  var NAMES = { "it-admins": "IT admins", "teachers": "Teachers", "school-leaders": "School leaders" };
   var ACRONYMS = { it: "IT", sis: "SIS", ldap: "LDAP", mdm: "MDM", sso: "SSO" };
 
   function readable(slug) {
     if (NAMES[slug]) return NAMES[slug];
-    var words = slug.split("-").filter(Boolean).map(function (w, i) {
+    return slug.split("-").filter(Boolean).map(function (w, i) {
       if (ACRONYMS[w]) return ACRONYMS[w];
       return i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w;
-    });
-    return words.join(" ");
+    }).join(" ");
   }
 
-  function build() {
-    var holders = document.querySelectorAll(".audience-labels:not([data-done])");
-    for (var i = 0; i < holders.length; i++) {
-      var holder = holders[i];
-      holder.setAttribute("data-done", "1");
-      var slug = null;
-      var items = holder.querySelectorAll("b");
-      for (var j = 0; j < items.length; j++) {
-        var text = (items[j].textContent || "").trim().toLowerCase();
-        if (text.indexOf(PREFIX) === 0 && text.length > PREFIX.length) { slug = text.slice(PREFIX.length); break; }
-      }
-      if (!slug) continue;
-      var pill = document.createElement("span");
-      pill.className = "audience-pill";
-      var name = readable(slug);
-      pill.textContent = holder.getAttribute("data-size") === "large" ? "For " + name : name;
-      holder.parentNode.insertBefore(pill, holder.nextSibling);
-    }
-  }
-
-  /* Search-as-you-type dropdown: Zendesk draws it, so it has no label data. For each suggested article we
-   * look the labels up once (same-origin Help Center API, so restricted articles follow the reader's access)
-   * and keep the answer for the session. */
-  var cache = {};
   function slugFrom(labels) {
     for (var k = 0; k < (labels || []).length; k++) {
       var t = String(labels[k]).trim().toLowerCase();
@@ -53,34 +29,72 @@
     }
     return null;
   }
-  function addPill(link, slug) {
-    if (!slug || link.querySelector(".audience-pill")) return;
-    var pill = document.createElement("span");
-    pill.className = "audience-pill audience-pill-suggest";
-    pill.textContent = readable(slug);
-    if (link.closest(".search-result-title")) { pill.className = "audience-pill"; link.parentNode.appendChild(pill); }
-    else link.appendChild(pill);
-  }
-  function suggest() {
-    var links = document.querySelectorAll('zd-autocomplete a[href*="/articles/"]:not([data-aud]), .search-result-title a[href*="/articles/"]:not([data-aud])');
-    Array.prototype.forEach.call(links, function (link) {
-      link.setAttribute("data-aud", "1");
-      var m = /\/articles\/(\d+)/.exec(link.getAttribute("href") || "");
-      if (!m) return;
-      var id = m[1];
-      if (!cache[id]) {
-        cache[id] = fetch("/api/v2/help_center/articles/" + id + ".json", { credentials: "same-origin" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) { return d && d.article ? slugFrom(d.article.label_names) : null; })
-          .catch(function () { return null; });
-      }
-      cache[id].then(function (slug) { addPill(link, slug); });
-    });
-  }
-  if (window.MutationObserver) {
-    new MutationObserver(suggest).observe(document.documentElement, { childList: true, subtree: true });
+
+  var cache = {};
+  function audienceFor(id) {
+    if (!cache[id]) {
+      cache[id] = fetch("/api/v2/help_center/articles/" + id + ".json", { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { return d && d.article ? slugFrom(d.article.label_names) : null; })
+        .catch(function () { return null; });
+    }
+    return cache[id];
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  function idOf(href) {
+    var m = /\/articles\/(\d+)/.exec(href || "");
+    return m ? m[1] : null;
+  }
+
+  function makePill(slug, large, extra) {
+    var pill = document.createElement("span");
+    pill.className = "audience-pill" + (extra ? " " + extra : "");
+    pill.textContent = large ? "For " + readable(slug) : readable(slug);
+    return pill;
+  }
+
+  /* Where the pill goes for each kind of article link. Each rule: link selector, then how to place the pill. */
+  var RULES = [
+    { sel: "zd-autocomplete a[href*='/articles/']", place: function (a, p) { a.appendChild(p); }, extra: "audience-pill-suggest" },
+    { sel: ".search-result-title a[href*='/articles/']", place: function (a, p) { a.parentNode.appendChild(p); } },
+    { sel: "a.subsection-article-link", place: function (a, p) { a.insertBefore(p, a.querySelector(".internal-article-icon")); } },
+    { sel: "a.category-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".category-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } },
+    { sel: "a.article-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".article-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } }
+  ];
+
+  function scan() {
+    RULES.forEach(function (rule) {
+      var links = document.querySelectorAll(rule.sel + ":not([data-aud])");
+      Array.prototype.forEach.call(links, function (a) {
+        a.setAttribute("data-aud", "1");
+        var id = idOf(a.getAttribute("href"));
+        if (!id) return;
+        audienceFor(id).then(function (slug) {
+          if (slug && !a.querySelector(".audience-pill") && !(a.parentNode && a.parentNode.querySelector(".audience-pill"))) {
+            rule.place(a, makePill(slug, false, rule.extra));
+          }
+        });
+      });
+    });
+
+    /* The article's own page: a larger pill above the title. */
+    var title = document.querySelector(".article-title");
+    var self = idOf(location.pathname);
+    if (title && self && !title.hasAttribute("data-aud")) {
+      title.setAttribute("data-aud", "1");
+      audienceFor(self).then(function (slug) {
+        if (slug) title.parentNode.insertBefore(makePill(slug, true, "audience-pill-large"), title);
+      });
+    }
+  }
+
+  var pending = false;
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    setTimeout(function () { pending = false; scan(); }, 50);
+  }
+  if (window.MutationObserver) new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan);
+  else scan();
 })();
