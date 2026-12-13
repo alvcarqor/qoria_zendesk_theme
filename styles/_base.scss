@@ -223,3 +223,13 @@ ul {
 .bg-neutral {
   background-color: $background-neutral;
 }
+/* TEST BANNER (pipeline test, remove after) */
+body::before {
+  content: "TEST THEME 1.3.1 - served from our fork";
+  display: block;
+  background: #e5007e;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px;
+}
