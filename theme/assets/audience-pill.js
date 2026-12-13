@@ -42,6 +42,44 @@
     }
   }
 
+  /* Search-as-you-type dropdown: Zendesk draws it, so it has no label data. For each suggested article we
+   * look the labels up once (same-origin Help Center API, so restricted articles follow the reader's access)
+   * and keep the answer for the session. */
+  var cache = {};
+  function slugFrom(labels) {
+    for (var k = 0; k < (labels || []).length; k++) {
+      var t = String(labels[k]).trim().toLowerCase();
+      if (t.indexOf(PREFIX) === 0 && t.length > PREFIX.length) return t.slice(PREFIX.length);
+    }
+    return null;
+  }
+  function addPill(link, slug) {
+    if (!slug || link.querySelector(".audience-pill")) return;
+    var pill = document.createElement("span");
+    pill.className = "audience-pill audience-pill-suggest";
+    pill.textContent = readable(slug);
+    link.appendChild(pill);
+  }
+  function suggest() {
+    var links = document.querySelectorAll('zd-autocomplete a[href*="/articles/"]:not([data-aud])');
+    Array.prototype.forEach.call(links, function (link) {
+      link.setAttribute("data-aud", "1");
+      var m = /\/articles\/(\d+)/.exec(link.getAttribute("href") || "");
+      if (!m) return;
+      var id = m[1];
+      if (!cache[id]) {
+        cache[id] = fetch("/api/v2/help_center/articles/" + id + ".json", { credentials: "same-origin" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) { return d && d.article ? slugFrom(d.article.label_names) : null; })
+          .catch(function () { return null; });
+      }
+      cache[id].then(function (slug) { addPill(link, slug); });
+    });
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(suggest).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
 })();
