@@ -1,5 +1,6 @@
 name: Sync to Zendesk Staging
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
