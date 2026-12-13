@@ -67,3 +67,17 @@
   color: $brand-color;
   font-size: 18px;
 }
+
+/* Category page: subsections shown as cards with their article rows */
+.subsection-cards { align-items: flex-start; }
+.subsection-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; width: 100%; box-sizing: border-box; }
+.subsection-head { display: flex; align-items: center; color: inherit; }
+.subsection-head:hover { color: inherit; text-decoration: none; }
+.subsection-head .category-icon { width: 23px; margin-right: 16px; flex-shrink: 0; }
+.subsection-head .category-title { font-size: 1.125rem; font-weight: bold; }
+.subsection-articles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.subsection-article-link { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; box-sizing: border-box; padding: 10px 14px; background: #fff; color: inherit; font-weight: 500; }
+.subsection-article-link:hover { color: inherit; text-decoration: none; outline: 2px solid #515ba5; }
+.subsection-article-icon { color: #515ba5; flex-shrink: 0; }
+.subsection-article-title { flex: 1; }
+.subsection-article-link .internal-article-icon { position: static; flex-shrink: 0; }
