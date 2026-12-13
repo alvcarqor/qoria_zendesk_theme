@@ -226,6 +226,6 @@ ul {
 
 /* Audience pill (drawn by assets/audience-pill.js from an audience-* article label) */
 .audience-pill { display: inline-flex; align-items: center; font-size: 12px; font-weight: 700; line-height: 1; padding: 5px 10px; border-radius: 999px; background: #f2c464; color: #020617; white-space: nowrap; margin: 4px 8px 4px 0; vertical-align: middle; }
-.audience-labels[data-size="large"] + .audience-pill { display: flex; width: fit-content; font-size: 15px; padding: 8px 16px; margin: 0 0 12px; }
+.audience-pill-large { display: flex; width: fit-content; font-size: 15px; padding: 8px 16px; margin: 0 0 12px; }
 .subsection-article-link .audience-pill { margin: 0; }
 .audience-pill-suggest { display: inline-flex; margin: 6px 0 0; }
