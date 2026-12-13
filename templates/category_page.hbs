@@ -29,28 +29,35 @@
         <div class="container knowledge-base subcategories">
           <h2><a href="{{url}}">{{name}}</a></h2>
           {{#if sections}}
-            <div class="categories-list row row-cols-md-3">
-                {{#each sections}}
-                  <div class="single-category">
-                    <div class="category-thumbnail bg-subtle">
-                      <div class="category-icon">
-                        <img src="{{../../settings.category_icon}}">
-                      </div>
-                      <div class="category-copy">
-                        <a href="{{url}}" class="category-link">
-                          <span class="category-title">{{name}}</span>
-                          <span class="category-description">{{excerpt description}}</span>
-                        </a>
-                      </div>
-                    </div>
+            <div class="categories-list row row-cols-md-3 subsection-cards">
+              {{#each sections}}
+                <div class="single-category">
+                  <div class="subsection-card bg-subtle">
+                    <a href="{{url}}" class="subsection-head">
+                      <span class="category-icon">
+                        <img src="{{../../settings.category_icon}}" alt="">
+                      </span>
+                      <span class="category-title">{{name}}</span>
+                    </a>
+                    {{#if articles}}
+                      <ul class="subsection-articles">
+                        {{#each articles}}
+                          <li>
+                            <a href="{{url}}" class="subsection-article-link">
+                              <i class="fa far fa-file-alt subsection-article-icon" aria-hidden="true"></i>
+                              <span class="subsection-article-title">{{title}}</span>
+                              {{#if internal}}
+                                <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>
+                              {{/if}}
+                            </a>
+                          </li>
+                        {{/each}}
+                      </ul>
+                    {{/if}}
                   </div>
-                {{/each}}
-                {{#if more_sections}}
-                  <a href="{{url}}" class="see-all-articles">
-                    Show all subcategories
-                  </a>
-                {{/if}}
-              </div>
+                </div>
+              {{/each}}
+            </div>
           {{/if}}
 
           {{#if articles}}
