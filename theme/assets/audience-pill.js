@@ -22,13 +22,19 @@
     }).join(" ");
   }
 
+  /* The audience text to show, or null. Two label styles:
+   *   "audience:IT admins"  -> shown exactly as written (what the portal sends: its Audiences setting's name)
+   *   "audience-it-admins"  -> older style; made readable with NAMES / title-casing below */
   function slugFrom(labels) {
     for (var k = 0; k < (labels || []).length; k++) {
-      var t = String(labels[k]).trim().toLowerCase();
-      if (t.indexOf(PREFIX) === 0 && t.length > PREFIX.length) return t.slice(PREFIX.length);
+      var raw = String(labels[k]).trim();
+      var lower = raw.toLowerCase();
+      if (lower.indexOf("audience:") === 0 && raw.length > 9) return { text: raw.slice(9).trim() };
+      if (lower.indexOf(PREFIX) === 0 && lower.length > PREFIX.length) return { slug: lower.slice(PREFIX.length) };
     }
     return null;
   }
+  function shown(found) { return found.text ? found.text : readable(found.slug); }
 
   var cache = {};
   function audienceFor(id) {
@@ -61,7 +67,7 @@
   function makePill(slug, large, extra) {
     var pill = document.createElement("span");
     pill.className = "audience-pill" + (extra ? " " + extra : "");
-    pill.textContent = large ? "For " + readable(slug) : readable(slug);
+    pill.textContent = large ? "For " + shown(slug) : shown(slug);
     return pill;
   }
 
