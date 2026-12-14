@@ -104,6 +104,35 @@
     });
   });
 
+  // Smooth tab switching. The tab script above swaps panels with display none/block, so the page height jumps.
+  // This capture-phase listener runs BEFORE that handler, notes the old height, then (once the swap has happened)
+  // animates the tab group from the old height to the new one and fades the new panel in. Skipped for reduced motion.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.article-body .tabs-link');
+    if (!link || link.classList.contains('is-active')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var tabs = link.closest('.tabs');
+    if (!tabs) return;
+    var from = tabs.offsetHeight;
+    setTimeout(function () {
+      var to = tabs.offsetHeight;
+      tabs.classList.add('tabs--switching');
+      if (from !== to) {
+        tabs.style.height = from + 'px';
+        tabs.style.overflow = 'hidden';
+        void tabs.offsetHeight;
+        tabs.style.transition = 'height 250ms ease';
+        tabs.style.height = to + 'px';
+        setTimeout(function () {
+          tabs.style.height = '';
+          tabs.style.overflow = '';
+          tabs.style.transition = '';
+        }, 280);
+      }
+      setTimeout(function () { tabs.classList.remove('tabs--switching'); }, 300);
+    }, 0);
+  }, true);
+
   // announcement
   document.addEventListener('DOMContentLoaded', async function () {
 
