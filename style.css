@@ -9044,3 +9044,7 @@ body > main:has(.request-page), body > main:has(.hero-request) { background-colo
 .request-detail-page .status-label.status-label-pending { background: #e6e9f6; color: #1d1e1c; }
 .request-detail-page .status-label.status-label-hold, .request-detail-page .status-label.status-label-closed, .request-detail-page .status-label.status-label-new { background: #f0eff3; color: #1d1e1c; }
 .request-detail-page .request-follow-up { border-top: 1.5px solid #f0f0f2; }
+
+/* Stage 5c: single request divider and sidebar select */
+.request-detail-page .comment { border-bottom: 1.5px solid #f0f0f2; }
+.request-detail-page .request-sidebar select, .request-detail-page .request-sidebar .nesty-input { background-color: #fff; border: 2px solid #d9d9df; }
