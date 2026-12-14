@@ -9259,3 +9259,13 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-hero .site-search .search-home { background: #fff; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 8px 24px rgba(84, 94, 160, 0.18); }
 .rd-hero .site-search .search-home input[type=search] { background: #fff !important; }
 .rd-hero .site-search .search-home::before { top: 50%; transform: translateY(-50%); }
+
+/* Stage 7d: footer in the calm palette, products aligned, category headers level */
+.footer { background: var(--rd-charcoal); position: relative; margin-top: 0; }
+.footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #71b591 0 25%, #545ea0 25% 50%, #b44e56 50% 75%, #ecbc40 75% 100%); }
+.footer .container { padding-top: 64px; }
+.footer a { color: #fff; }
+.footer h6 a:has(i) { background: rgba(255, 255, 255, 0.12); }
+.rd-products > .container.promoted-products { width: 90%; max-width: 1280px; margin: 0 auto; padding: 0; }
+.rd-products .promoted-products .products-list { margin: 0; width: 100%; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.rd-cat-head { min-height: 64px; }
