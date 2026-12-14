@@ -8293,3 +8293,10 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 }
 .request-detail-page .comment-attachments, .request-detail-page .comment-attachments * { border-color: #dbe1ec; }
 .request-detail-page .comment-attachments > * { border-bottom-width: 0; }
+
+/***** Refresh 1.19.0: Contributions page (reuses the Following layout; table + empty state tidy-up) *****/
+.activities-page .contributions-table { width: 100%; }
+.activities-page .contributions-table th, .activities-page .contributions-table td { padding: 14px 16px; }
+.activities-page .contributions-table th { border-bottom: 0; font-weight: 600; }
+.activities-page .contributions-table td:not(:first-child), .activities-page .contributions-table th:not(:first-child) { white-space: nowrap; }
+.activities-page .no-activities { margin: 0; padding: 24px; background: #f4f6fb; border-radius: 12px; }
