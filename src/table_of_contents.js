@@ -45,11 +45,14 @@ document.addEventListener("DOMContentLoaded", function(event) {
             });
 
             const tocAnchors = tocContainer.querySelectorAll("a");
+            // Only headings that have a TOC entry; indexes must match tocAnchors
+            const tocHeadings = headings.filter((h) => !h.classList.contains("no-toc"));
 
             const obFunc = (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        const index = headings.indexOf(entry.target);
+                        const index = tocHeadings.indexOf(entry.target);
+                        if (index === -1) return;
                         tocAnchors.forEach((tab) => {
                             tab.classList.remove("active", "current");
                         });
@@ -64,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
             };
 
             const observer = new IntersectionObserver(obFunc, obOption);
-            headings.forEach((hTwo) => observer.observe(hTwo));
+            tocHeadings.forEach((hTwo) => observer.observe(hTwo));
             
             document.getElementById("tableOfContents").classList.remove("visibility-hidden");
         }

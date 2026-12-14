@@ -35,3 +35,28 @@
   }
 }
 
+
+/* Article TOC only: clearer level hierarchy and active marker */
+.table-of-contents-container .table-of-contents li a {
+  font-weight: 500;
+  text-wrap: balance;
+
+  &.toc-level-2 {
+    font-weight: 400;
+    color: #3d4266;
+  }
+
+  &.toc-level-3 {
+    font-weight: 400;
+    font-size: 0.9375rem;
+    color: #5a5f80;
+  }
+
+  &.active {
+    // 3px marker via inset shadow so text doesn't shift
+    border-left-color: var(--refresh-indigo, #515ba5);
+    box-shadow: inset 3px 0 0 var(--refresh-indigo, #515ba5);
+    font-weight: 600;
+    color: #000;
+  }
+}

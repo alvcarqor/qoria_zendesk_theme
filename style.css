@@ -1885,7 +1885,7 @@ ul {
   border-left-color: transparent;
 }
 [dir=ltr] .search .clear-button:focus {
-  border-left-color: #515ba5;
+  border-left-color: var(--refresh-indigo, #515ba5);
 }
 
 [dir=rtl] .search input[type=search] {
@@ -1898,7 +1898,7 @@ ul {
   border-left-color: transparent;
 }
 [dir=rtl] .search-has-value input[type=search]:focus {
-  border-left-color: #515ba5;
+  border-left-color: var(--refresh-indigo, #515ba5);
 }
 [dir=rtl] .search .clear-button {
   border-bottom-right-radius: 0;
@@ -4950,6 +4950,26 @@ code.hljs {
   padding-left: 48px;
 }
 
+/* Article TOC only: clearer level hierarchy and active marker */
+.table-of-contents-container .table-of-contents li a {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.table-of-contents-container .table-of-contents li a.toc-level-2 {
+  font-weight: 400;
+  color: #3d4266;
+}
+.table-of-contents-container .table-of-contents li a.toc-level-3 {
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: #5a5f80;
+}
+.table-of-contents-container .table-of-contents li a.active {
+  border-left-color: var(--refresh-indigo, #515ba5);
+  box-shadow: inset 3px 0 0 var(--refresh-indigo, #515ba5);
+  font-weight: 600;
+  color: #000;
+}
 /***** My activities *****/
 .my-activities-nav {
   background-color: rgb(242.25, 242.25, 242.25);
