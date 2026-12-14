@@ -8217,3 +8217,6 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
   background-color: #f4f6fb;
 }
 .request-detail-page .attachments .attachment-item { border-radius: 10px; }
+
+/***** Refresh 1.18.1: avatars keep their proportions (a non-square photo was being squashed into the fixed square) *****/
+.user-avatar, .avatar img, .menu-profile-avatar, .comment-avatar img { object-fit: cover; object-position: center; }
