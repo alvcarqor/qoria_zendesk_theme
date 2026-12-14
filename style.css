@@ -7968,10 +7968,20 @@ body > main:has(.hero-request) { background-color: #f1f5f9; }
   background: #fff;
   overflow: hidden;
 }
-.requests-container aside.sidebar > div:first-of-type input {
-  background: transparent;
-  border-radius: 0;
+.requests-container aside.sidebar > div:first-of-type {
+  border: 1px solid #cbd5e1;
 }
+.requests-container aside.sidebar > div:first-of-type:focus-within {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px #e1e7ff;
+}
+.requests-container aside.sidebar > div:first-of-type * {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.requests-container aside.sidebar > div:first-of-type *:focus { outline: none; }
 .requests-container article.requests {
   background: #fff;
   border-radius: var(--refresh-radius);
