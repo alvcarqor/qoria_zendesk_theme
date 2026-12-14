@@ -8131,3 +8131,48 @@ body > main:has(.activities-page) { background-color: #f1f5f9; }
 .activities-page .activities-sidebar ul,
 .activities-page .activities-sidebar li,
 .activities-page .activities-sidebar li a { border-left: 0; box-shadow: none; }
+
+/***** Refresh 1.17.0: User profile (hero ends cleanly, grey page, white sidebar + activity panels, tinted activity cards) *****/
+section.hero-user-profile { padding-bottom: 2rem; margin-bottom: 0; }
+.profile-page { background-color: #f1f5f9; padding-top: 48px; padding-bottom: 56px; }
+body > main:has(.profile-page) { background-color: #f1f5f9; }
+.profile-page .profile-container { gap: 28px; align-items: flex-start; }
+.profile-page .profile-sidebar .sidebar-section {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  padding: 28px;
+}
+.profile-page .profile-sidebar .sidenav-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+.profile-page .profile-sidebar ul, .profile-page .profile-sidebar li, .profile-page .profile-sidebar li a { border-left: 0; }
+.profile-page .profile-sidebar li a { border-radius: 10px; }
+.profile-page .profile-sidebar li a.current, .profile-page .profile-sidebar li a.active { background-color: #eceefa; font-weight: 600; }
+.profile-page .profile-stats { border-top: 1px solid #e5e9f2; padding-top: 20px; margin-top: 24px; }
+.profile-page article.profile {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  margin-bottom: 0;
+}
+.profile-page .profile-contribution {
+  background-color: #f4f6fb;
+  border-radius: var(--refresh-radius-sm);
+  padding: 24px 28px;
+}
+.profile-page .profile-contribution-title a { color: var(--refresh-indigo); }
+.profile-page .profile-contribution-title a:visited { color: var(--refresh-indigo); }
+/* Edit profile / follow button in the hero: white pill, like the other hero buttons */
+.hero-user-profile .user-profile-actions button,
+.hero-user-profile .user-profile-actions a,
+.hero-user-profile .community-follow button {
+  width: auto;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--refresh-indigo);
+  padding: 12px 26px;
+  font-size: 0.9375rem;
+  box-shadow: 0 6px 20px rgba(20, 24, 60, 0.18);
+}
+.hero-user-profile .user-profile-actions a:visited { color: var(--refresh-indigo); }
+.hero-user-profile .user-profile-actions button:hover, .hero-user-profile .user-profile-actions a:hover,
+.hero-user-profile .community-follow button:hover { background: var(--refresh-indigo); color: #fff; }
