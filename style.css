@@ -8031,16 +8031,6 @@ body > main:has(.request-page) { background-color: #f1f5f9; }
   background: transparent;
   box-shadow: none;
 }
-#new-request-form :not([data-garden-id="forms.field"]):not(form):has(> [data-garden-id="forms.input"]) {
-  border-radius: var(--refresh-radius-sm);
-  background-color: #f4f6fb;
-  border: 1px solid #dbe1ec;
-  padding: 2px 4px;
-}
-#new-request-form :not([data-garden-id="forms.field"]):not(form):has(> [data-garden-id="forms.input"]):focus-within {
-  border-color: var(--refresh-indigo);
-  box-shadow: 0 0 0 3px #e1e7ff;
-}
 /* Dropdowns: round every layer so Zendesk's own focus ring follows the corners */
 #new-request-form [data-garden-id^="dropdowns.combobox"],
 #new-request-form [data-garden-id="dropdowns.combobox"] * { border-radius: var(--refresh-radius-sm); }
