@@ -9326,3 +9326,11 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 /* Stage 9e: row link colours stay the same once visited */
 .rd-row.subsection-article-link, .rd-row.subsection-article-link:visited, .rd-row.subsection-article-link:hover { color: #1d1e1c; }
 .rd-row.subsection-article-link .rd-row-title, .rd-row.subsection-article-link .internal-article-icon { color: #1d1e1c; }
+
+/* Stage 9f: tidier section blocks, link on the heading row */
+.rd-more.rd-more-top { margin-left: auto; align-self: center; font-size: .9375rem; white-space: nowrap; }
+.rd-block { gap: 16px; }
+.rd-main { gap: 44px; }
+.rd-subcard { position: relative; padding-right: 44px; }
+.rd-subcard::after { content: "\2192"; position: absolute; right: 18px; top: 20px; font-weight: 700; color: #6b72a8; transition: transform .15s ease, color .15s ease; }
+.rd-subcard:hover::after { transform: translateX(3px); color: #1d1e1c; }

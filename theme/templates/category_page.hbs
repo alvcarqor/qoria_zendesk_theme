@@ -48,6 +48,7 @@
             <span class="rd-bar" aria-hidden="true"></span>
             <h2 class="rd-block-title"><a href="{{url}}">{{name}}</a></h2>
             {{#if article_count}}<span class="rd-chip">{{article_count}} articles</span>{{/if}}
+            <a href="{{url}}" class="rd-more rd-more-top" aria-label="Open {{name}}">View all &rarr;</a>
           </header>
           {{#if description}}<p class="rd-block-desc">{{excerpt description}}</p>{{/if}}
 
@@ -77,7 +78,6 @@
             </ul>
           {{/if}}
 
-          <a href="{{url}}" class="rd-more">Open {{name}} &rarr;</a>
         </section>
       {{/each}}
       <div class="rd-contact-card rd-contact-inline">
@@ -139,7 +139,7 @@
       var total = ns.reduce(function (x, y) { return x + y; }, 0);
       var head = b.querySelector('.rd-block-head');
       if (total > 0 && head && !head.querySelector('.rd-chip')) {
-        var c = document.createElement('span'); c.className = 'rd-chip'; c.textContent = plural(total); head.appendChild(c);
+        var c = document.createElement('span'); c.className = 'rd-chip'; c.textContent = plural(total); head.insertBefore(c, head.querySelector('.rd-more'));
       }
       var li = items[b.id];
       var link = li && li.querySelector('.rd-side-link');
