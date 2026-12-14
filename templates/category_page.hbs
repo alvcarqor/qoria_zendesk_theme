@@ -126,16 +126,15 @@
       .then(function (d) { return d.count || 0; });
   }
   Array.prototype.forEach.call(document.querySelectorAll('.rd-row-date'), function (el) {
-    var t = el.querySelector('time[datetime]') || (el.hasAttribute('datetime') ? el : null);
-    var d = t ? new Date(t.getAttribute('datetime')) : new Date(el.textContent.replace(' at ', ' ').trim());
-    if (!isNaN(d)) (t || el).textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    var m = el.textContent.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (m) el.textContent = m[1] + ' ' + m[2].slice(0, 3) + ' ' + m[3];
   });
   if (window.fetch) shown.forEach(function (b) {
     var id = b.id.replace('rd-sec-', '');
     var subs = Array.prototype.slice.call(b.querySelectorAll('.rd-subcard'));
     var jobs = [countOf(id)].concat(subs.map(function (a) {
       return countOf(a.getAttribute('data-sec-id')).then(function (n) {
-        if (!a.querySelector('.rd-subcard-count')) {
+        if (n > 0 && !a.querySelector('.rd-subcard-count')) {
           var s = document.createElement('span'); s.className = 'rd-subcard-count'; s.textContent = plural(n); a.appendChild(s);
         }
         return n;
@@ -144,12 +143,12 @@
     Promise.all(jobs).then(function (ns) {
       var total = ns.reduce(function (x, y) { return x + y; }, 0);
       var head = b.querySelector('.rd-block-head');
-      if (head && !head.querySelector('.rd-chip')) {
+      if (total > 0 && head && !head.querySelector('.rd-chip')) {
         var c = document.createElement('span'); c.className = 'rd-chip'; c.textContent = plural(total); head.appendChild(c);
       }
       var li = items[b.id];
       var link = li && li.querySelector('.rd-side-link');
-      if (link && !link.querySelector('.rd-count')) {
+      if (total > 0 && link && !link.querySelector('.rd-count')) {
         var k = document.createElement('span'); k.className = 'rd-count'; k.textContent = total; link.appendChild(k);
       }
     }).catch(function () {});

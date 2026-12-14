@@ -9298,3 +9298,12 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-page + .rd-section.rd-contact, .rd-page ~ .rd-contact { background: #f5f5f7; padding-bottom: 64px; }
 .rd-page { padding-bottom: 0; }
 .hero-category .page-header-description { font-size: 1.125rem; line-height: 1.5; color: #3d4266; font-weight: 500; max-width: 760px; margin: 0; }
+
+/* Stage 9b: category page clean-up */
+.hero-category .page-header-description { margin: 4px 0 24px; }
+.rd-side-list li:not(.rd-side-top) { margin-left: 16px; border-left: 2px solid #e6e9f6; }
+.rd-side-link { padding: 10px 12px; gap: 8px; }
+.rd-side-list li.rd-side-top { background: transparent; border-left: 0; margin: 0 0 4px; }
+.rd-side-list li.rd-side-top .rd-side-link { padding: 10px 16px; }
+.rd-side-list li.rd-side-top .rd-side-link:hover { background: #e8ebf9; }
+.rd-subcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
