@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 <div class="article-comments-header">
                   <div>
                     <h2 class="comment-heading">{{t 'comments'}}</h2>
-                    <p class="comment-total">{{article.comment_count}} comment{{#is article.comment_count 1}}{{else}}s{{/is}}</p>
+                    <p class="comment-total">{{article.comment_count}} comment{{#is article.comment_count 1}}s{{/is}}</p>
                   </div>
                   {{#if comments}}
                   
@@ -272,7 +272,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
   </div>
 </section>
 
-<section class="section rd-related" id="rd-related" hidden data-article-id="{{article.id}}" data-section-id="{{article.section.id}}" data-path="{{article.category.name}} &rsaquo; {{article.section.name}}">
+<section class="section rd-related" id="rd-related" hidden data-article-id="{{article.id}}" data-section-id="{{article.section.id}}" data-section-name="{{article.section.name}}">
   <div class="container">
     <div class="rd-sec-head"><span class="rd-bar" aria-hidden="true"></span><h2>Related articles</h2></div>
     <div class="rd-related-grid" id="rd-related-grid"></div>
@@ -282,6 +282,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
 <script>
 // Related articles: other articles in the same section, via the Help Center API.
 (function () {
+  var tot = document.querySelector('.comment-total');
+  if (tot) { var n = parseInt(tot.textContent, 10); if (!isNaN(n)) tot.textContent = n + (n === 1 ? ' comment' : ' comments'); }
   var box = document.getElementById('rd-related');
   if (!box || !window.fetch) return;
   var aid = box.getAttribute('data-article-id'), sid = box.getAttribute('data-section-id');
@@ -293,13 +295,14 @@ document.addEventListener('DOMContentLoaded', (event) => {
       var list = (d.articles || []).filter(function (a) { return String(a.id) !== aid && !a.draft; }).slice(0, 3);
       if (!list.length) return;
       var grid = document.getElementById('rd-related-grid');
-      var path = box.getAttribute('data-path');
+      var crumbs = Array.prototype.map.call(document.querySelectorAll('.breadcrumbs li'), function (li) { return li.textContent.trim(); }).filter(Boolean);
+      var path = crumbs.length > 1 ? crumbs.slice(1, -1).join(' \u203A ') : box.getAttribute('data-section-name');
       list.forEach(function (a) {
         var el = document.createElement('a');
         el.className = 'rd-related-card';
         el.href = a.html_url;
         var t = document.createElement('span'); t.className = 'rd-related-title'; t.textContent = a.title;
-        var p = document.createElement('span'); p.className = 'rd-related-path'; p.innerHTML = path;
+        var p = document.createElement('span'); p.className = 'rd-related-path'; p.textContent = path;
         el.appendChild(t); el.appendChild(p);
         grid.appendChild(el);
       });
