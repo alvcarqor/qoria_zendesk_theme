@@ -8063,3 +8063,34 @@ body [role="listbox"] {
   padding-right: 28px;
 }
 #new-request-form button[type="submit"]:hover { background-color: #3f4890; border-color: #3f4890; }
+
+/***** Refresh 1.14.4: Submit a request - CC box (Garden faux input) and Description editor *****/
+#new-request-form [data-garden-id="forms.faux_input"] {
+  border-radius: var(--refresh-radius-sm);
+  background-color: #f4f6fb;
+  border: 1px solid #dbe1ec;
+  padding: 2px 6px;
+  min-height: 40px;
+}
+#new-request-form [data-garden-id="forms.faux_input"]:hover:not([aria-invalid="true"]) { border-color: var(--refresh-indigo); }
+#new-request-form [data-garden-id="forms.faux_input"]:focus-within {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px #e1e7ff;
+  outline: none;
+}
+#new-request-form [data-garden-id="forms.faux_input"] [data-garden-id="forms.input"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Description editor: toolbar rounds the top, writing area rounds the bottom */
+#new-request-form [role="toolbar"] {
+  border-radius: var(--refresh-radius-sm) var(--refresh-radius-sm) 0 0;
+  background-color: #eef1f8;
+}
+#new-request-form [contenteditable] {
+  border-radius: 0 0 var(--refresh-radius-sm) var(--refresh-radius-sm);
+  background-color: #f4f6fb;
+}
+#new-request-form [contenteditable]:focus { outline: 2px solid var(--refresh-indigo); outline-offset: -2px; }
