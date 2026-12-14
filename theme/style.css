@@ -9122,7 +9122,6 @@ body > main:has(.panel-page), body > main:has(.hero-error) { background: #f5f5f7
 
 /* Stage 7: home page rebuilt to the mockup */
 body > main:has(.rd-home) { background: #f5f5f7; }
-.rd-home .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; box-sizing: border-box; }
 .rd-hero { background: var(--rd-tint); padding: 80px 0 72px; position: relative; }
 .rd-hero-grid { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: center; }
 .rd-hero-main { flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
@@ -9192,7 +9191,6 @@ body > main:has(.rd-home) { background: #f5f5f7; }
 .rd-home + * , .rd-home { padding-bottom: 8px; }
 .rd-contact { padding-bottom: 64px; }
 @media (max-width: 767px) {
-  .rd-home .container { padding: 0 20px; }
   .rd-hero { padding: 48px 0 40px; }
   .rd-hero-title { font-size: 2.5rem; }
   .rd-cat-grid, .rd-recent-grid { grid-template-columns: 1fr; }
@@ -9249,11 +9247,15 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .profile-page .profile-activity-header .user-avatar { display: none; }
 
 /* Stage 7b: home polish */
-.rd-products .promoted-products { padding-left: 48px; padding-right: 48px; }
-@media (max-width: 767px) { .rd-products .promoted-products { padding-left: 20px; padding-right: 20px; } }
 .rd-hero .audience-filter { background: none !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; flex-wrap: wrap; gap: 8px; }
 .rd-hero .audience-filter-label { font-size: .9375rem; margin-right: 4px; }
 .rd-hero .audience-filter-btn { font-size: .9375rem; padding: 8px 14px; min-height: 40px; }
 .rd-recent-card, .rd-recent-card:visited, .rd-recent-card:hover { color: #1d1e1c; }
 .rd-recent-card .rd-recent-title { color: #1d1e1c; }
 .rd-products .single-product .single-product-inner { border: 0; border-radius: 4px; box-shadow: 0 2px 8px rgba(30,24,50,.06); overflow: hidden; }
+
+/* Stage 7c: home hero search is plain white, no card around it */
+.rd-hero .site-search { box-shadow: none !important; margin-top: 0 !important; padding: 0 !important; background: transparent !important; border-radius: 0; }
+.rd-hero .site-search .search-home { background: #fff; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 8px 24px rgba(84, 94, 160, 0.18); }
+.rd-hero .site-search .search-home input[type=search] { background: #fff !important; }
+.rd-hero .site-search .search-home::before { top: 50%; transform: translateY(-50%); }
