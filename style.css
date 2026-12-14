@@ -8415,3 +8415,64 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 @keyframes tab-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .article-body .tabs--switching > .tab:not(.is-hidden) { animation: tab-fade-in 250ms ease; }
 @media (prefers-reduced-motion: reduce) { .article-body .tabs--switching > .tab:not(.is-hidden) { animation: none; } }
+
+/***** Refresh 1.22.0: article body stage 3 - tables, images, captions, video, code, description list, rule *****/
+/* tables: rounded card, soft tinted header, bold first column. The portal writes inline `border-color` on every cell and an
+   inline grey pill on every caption, so those few properties need !important. */
+.article-body figure.wysiwyg-table { margin: 20px 0; }
+.article-body table:is(.wysiwyg-table, .table) {
+  border-collapse: separate; border-spacing: 0; border: 1px solid #e5e9f2; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(28, 29, 27, 0.07); font-size: 0.9375rem; margin-bottom: 8px;
+}
+.article-body table.wysiwyg-table-resized { width: 100%; }
+.article-body table:is(.wysiwyg-table, .table) th,
+.article-body table:is(.wysiwyg-table, .table) td {
+  padding: 13px 18px; border: 0; border-top: 1px solid #eef0f6; border-color: #eef0f6 !important; text-align: left; vertical-align: top;
+}
+.article-body table:is(.wysiwyg-table, .table) thead th {
+  background: #eceefa; color: #2f3561; font-size: 0.9375rem; font-weight: 700;
+  border-top: 0; border-bottom: 2px solid #515ba5; border-color: #515ba5 !important; border-width: 0 0 2px 0;
+}
+.article-body table:is(.wysiwyg-table, .table) tbody tr:first-child td { border-top: 0; }
+.article-body table:is(.wysiwyg-table, .table) tbody td:first-child { font-weight: 600; color: #2f3561; background: #f7f8fc; }
+.article-body table.table--striped tbody tr:nth-child(even) td:not(:first-child) { background: #fafbfe; }
+.article-body table.table--striped tbody tr:nth-child(odd) td:not(:first-child) { background: #fff; }
+.article-body table.table--hover tbody tr:hover td { background: #f4f6fb; }
+.article-body .tabs .tab table:is(.wysiwyg-table, .table), .article-body .accordion__item-content table:is(.wysiwyg-table, .table) { box-shadow: none; }
+
+/* caption pills (tables and images): the portal paints them grey inline */
+.article-body figure figcaption {
+  display: inline-block !important; background-color: #eceefa !important; color: #2f3561; border-radius: 999px !important;
+  padding: 4px 14px !important; font-size: 0.875rem !important; font-weight: 600; margin-top: 10px;
+}
+
+/* images */
+.article-body figure img { border-radius: 14px; box-shadow: 0 0 0 1px #e5e9f2; }
+.article-body img.image-with-shadow { border-radius: 14px; box-shadow: 0 6px 20px rgba(28, 29, 27, 0.16); }
+.article-body img.image-with-border { padding: 0; border: 2px solid #515ba5; border-radius: 14px; }
+.article-body a.image-with-lightbox { display: inline-block; cursor: zoom-in; }
+.article-body a.image-with-lightbox img { transition: box-shadow 0.15s ease; }
+.article-body a.image-with-lightbox:hover img { box-shadow: 0 10px 26px rgba(28, 29, 27, 0.24); }
+
+/* video */
+.article-body iframe, .article-body .embed-wrapper iframe {
+  border: 0; border-radius: 16px; max-width: 100%; box-shadow: 0 6px 20px rgba(28, 29, 27, 0.16);
+}
+
+/* code */
+.article-body pre:has(> code) { border-radius: 14px; background-color: #0f172a; color: #e2e8f0; }
+.article-body pre:has(> code) .code-copy-button { background-color: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 6px 14px; color: #e2e8f0; font-size: 0.75rem; font-weight: 600; top: 12px; right: 12px; }
+.article-body pre:has(> code) .code-copy-button:hover { background-color: rgba(255, 255, 255, 0.22); }
+.article-body :not(pre) > code { background: #eceefa; color: #2f3561; border: 0; border-radius: 6px; padding: 2px 7px; }
+
+/* description list (dt/dd pairs) as a two-column rounded grid, and the horizontal rule */
+.article-body dl.description-list {
+  display: grid; grid-template-columns: minmax(110px, 200px) 1fr; margin: 20px 0; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px #e5e9f2;
+}
+.article-body dl.description-list dt, .article-body dl.description-list dd { margin: 0; padding: 12px 18px; border-top: 1px solid #eef0f6; }
+.article-body dl.description-list dt { font-weight: 700; background: #f7f8fc; color: #2f3561; }
+.article-body dl.description-list dd { color: #334155; }
+.article-body dl.description-list dt:first-of-type, .article-body dl.description-list dt:first-of-type + dd { border-top: 0; }
+.article-body hr { border: 0; border-top: 1px solid #e5e9f2; margin: 2rem 0; }
+.article-body figure { margin: 20px 0; }
+.article-body pre:has(> code) > code { display: block; }
