@@ -109,32 +109,33 @@
     }
     return suggestCache[query];
   }
+  var suggestResolved = {};
+  /* Idempotent and synchronous once the answer is known: Zendesk redraws rows on hover (wiping the pill), and
+   * this runs in a MutationObserver callback, which fires before the next paint, so the pill never visibly blinks. */
   function scanSuggestions() {
     var rows = document.querySelectorAll('zd-autocomplete [role="option"]');
     if (!rows.length) return;
     var input = document.querySelector('input[type="search"], input[name="query"]');
     var query = input && input.value ? input.value.trim() : "";
+    if (!query) return;
+    var known = suggestResolved[query];
+    if (!known) {
+      suggestLookup(query).then(function (map) { suggestResolved[query] = map; scanSuggestions(); });
+      return;
+    }
     Array.prototype.forEach.call(rows, function (row) {
       var title = row.querySelector("zd-autocomplete-title-multibrand");
       if (!title) return;
-      var key = normTitle(title.textContent.replace(/\s*$/, ""));
-      var pill = row.querySelector(".audience-pill");
-      if (pill) { key = normTitle(Array.prototype.filter.call(title.childNodes, function (n) { return n !== pill; }).map(function (n) { return n.textContent; }).join("")); }
-      if (row.getAttribute("data-aud-title") === key) return;
-      row.setAttribute("data-aud-title", key);
-      if (pill) pill.parentNode.removeChild(pill);
-      if (!query) return;
-      suggestLookup(query).then(function (byTitle) {
-        var found = byTitle[key];
-        if (found && row.isConnected && row.getAttribute("data-aud-title") === key && !row.querySelector(".audience-pill")) {
-          title.appendChild(makePill(found, false, "audience-pill-suggest"));
-        }
-      });
+      var pill = title.querySelector(".audience-pill");
+      var key = normTitle(Array.prototype.filter.call(title.childNodes, function (n) { return n !== pill; }).map(function (n) { return n.textContent; }).join(""));
+      var found = known[key];
+      if (found && !pill) title.appendChild(makePill(found, false, "audience-pill-suggest"));
+      else if (!found && pill) pill.parentNode.removeChild(pill);
     });
   }
+  if (window.MutationObserver) new MutationObserver(scanSuggestions).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 
   function scan() {
-    scanSuggestions();
     RULES.forEach(function (rule) {
       var links = document.querySelectorAll(rule.sel + ":not([data-aud])");
       Array.prototype.forEach.call(links, function (a) {
