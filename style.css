@@ -9033,3 +9033,14 @@ body > main:has(.request-page), body > main:has(.hero-request) { background-colo
 .request-detail-page .mark-as-solved { background: #fff; border: 2px solid var(--rd-charcoal); color: #1d1e1c; border-radius: 4px; min-height: 52px; font-weight: 700; }
 .request-detail-page .mark-as-solved:hover { background: #e8ebf9; }
 @media (max-width: 767px) { section.hero-request .h1 { font-size: 2rem; } .request-page #request-container { padding: 24px 20px 28px; } }
+
+/* Stage 5b: request page polish */
+#new-request-form [data-garden-id="dropdowns.combobox"] { background: #fff; }
+#new-request-form [data-garden-id="dropdowns.combobox"] > * { background: transparent; }
+#new-request-form [role="toolbar"] { border: 2px solid #d9d9df; border-bottom: 0; border-radius: 4px 4px 0 0; }
+#new-request-form [contenteditable] { border: 2px solid #d9d9df; border-top: 0; border-radius: 0 0 4px 4px; min-height: 160px; }
+.request-detail-page .status-label.status-label-open { background: #fbf3d9; color: #1d1e1c; }
+.request-detail-page .status-label.status-label-solved { background: #e6f3ec; color: #1d1e1c; }
+.request-detail-page .status-label.status-label-pending { background: #e6e9f6; color: #1d1e1c; }
+.request-detail-page .status-label.status-label-hold, .request-detail-page .status-label.status-label-closed, .request-detail-page .status-label.status-label-new { background: #f0eff3; color: #1d1e1c; }
+.request-detail-page .request-follow-up { border-top: 1.5px solid #f0f0f2; }
