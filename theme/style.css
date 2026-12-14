@@ -8126,3 +8126,8 @@ body > main:has(.activities-page) { background-color: #f1f5f9; }
 .activities-page .table--striped td:first-child, .activities-page .table--striped th:first-child { border-radius: 12px 0 0 12px; }
 .activities-page .table--striped td:last-child, .activities-page .table--striped th:last-child { border-radius: 0 12px 12px 0; }
 .activities-page .subscriptions-subscribe button { width: auto; border-radius: 999px; padding: 12px 24px; }
+
+/***** Refresh 1.16.1: Following sidebar - drop the old left rule (it curved with the rounded rows) *****/
+.activities-page .activities-sidebar ul,
+.activities-page .activities-sidebar li,
+.activities-page .activities-sidebar li a { border-left: 0; box-shadow: none; }
