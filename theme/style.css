@@ -9344,3 +9344,11 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-block .rd-rows li:last-child { border-bottom: 1.5px solid #f0f0f2; }
 .rd-main { gap: 28px; }
 @media (max-width: 767px) { .rd-block { padding: 20px 18px 22px; } }
+
+/* Stage 10: section page + visited-link consistency */
+.rd-group .rd-row.subsection-article-link { padding: 16px 24px 16px 60px; }
+.rd-more, .rd-more:visited { color: #2f7556; }
+.rd-more.rd-more-top, .rd-more.rd-more-top:visited { color: #2f7556; }
+.rd-subcard, .rd-subcard:visited, .rd-subcard .rd-subcard-title { color: #1d1e1c; }
+.rd-subcard .rd-subcard-count { color: #4a4655; }
+@media (max-width: 767px) { .rd-group .rd-row.subsection-article-link { padding: 14px 16px; } }
