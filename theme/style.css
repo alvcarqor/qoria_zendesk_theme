@@ -8831,7 +8831,9 @@ section.hero-article > .container { color: var(--rd-charcoal); }
   flex: 1 1 640px; min-width: 0; max-width: 800px; margin: 0; padding: 44px 52px 48px;
   background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06);
 }
-.rd-article-section .article-sidebar { flex: 0 1 300px; min-width: 260px; max-width: none; margin: 0; position: static; }
+.rd-article-section .article-sidebar { flex: 0 1 300px; min-width: 260px; max-width: none; margin: 0; position: static; align-self: stretch; }
+/* the sticky block (TOC + share + help card) must fit the viewport: shorter TOC list */
+.rd-article-section .article-sidebar .table-of-contents-container .table-of-contents { max-height: calc(100vh - 440px); max-height: calc(100dvh - 440px); }
 .rd-article-section .article-sidebar .sidebar-sticky { top: 24px; }
 .rd-article-section .article-sidebar .sidebar-section { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); padding: 20px 16px 12px; }
 .rd-article-section .article-sidebar .table-of-contents-container { background: none; box-shadow: none; border-radius: 0; }
