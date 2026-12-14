@@ -102,13 +102,16 @@
       });
     });
 
-    /* The article's own page: a larger pill above the title. */
+    /* The article's own page: a pill beside the Updated line (falls back to above the title). */
     var title = document.querySelector(".article-title");
     var self = idOf(location.pathname);
     if (title && self && !title.hasAttribute("data-aud")) {
       title.setAttribute("data-aud", "1");
       audienceFor(self).then(function (slug) {
-        if (slug) title.parentNode.insertBefore(makePill(slug, true, "audience-pill-large"), title);
+        if (!slug) return;
+        var meta = document.querySelector(".hero-article .metadata-left");
+        if (meta) meta.appendChild(makePill(slug, true, "audience-pill-meta"));
+        else title.parentNode.insertBefore(makePill(slug, true, "audience-pill-large"), title);
       });
     }
   }
