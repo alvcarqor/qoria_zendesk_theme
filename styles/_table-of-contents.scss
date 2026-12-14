@@ -70,3 +70,36 @@
   overscroll-behavior: contain;
   position: relative;
 }
+
+/* TOC polish: eyebrow title, navy text, bottom fade, subtle scrollbar */
+.article-sidebar .table-of-contents-container .sidenav-title-desktop {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b72a8;
+  margin-bottom: 4px;
+}
+.table-of-contents-container .table-of-contents li a:not(.toc-level-2):not(.toc-level-3):not(.active) {
+  color: #1b1f3b;
+}
+.table-of-contents-container .table-of-contents {
+  padding-bottom: 24px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.table-of-contents-container .table-of-contents:hover {
+  scrollbar-color: #c7cbe0 transparent;
+}
+.table-of-contents-container .table-of-contents::-webkit-scrollbar {
+  width: 4px;
+}
+.table-of-contents-container .table-of-contents::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+.table-of-contents-container .table-of-contents:hover::-webkit-scrollbar-thumb {
+  background: #c7cbe0;
+}
