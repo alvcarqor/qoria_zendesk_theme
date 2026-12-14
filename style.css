@@ -8256,4 +8256,22 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .request-detail-page .comment-fields > :last-child, .request-detail-page .comment-attachments > :last-child { border-bottom-width: 0; }
 .request-detail-page .comment-fields [contenteditable] { outline: none; box-shadow: none; background: #fff; }
 .request-detail-page .comment-fields [role="toolbar"] { background: #eef1f8; }
-.request-detail-page .comment-attachments { border-top: 1px solid #dbe1ec; }
+
+/***** Refresh 1.18.4: request reply box - CKEditor 5 (toolbar + writing area) flattened into the card *****/
+.request-detail-page .comment-fields .ck.ck-editor { border: 0; border-radius: 0; }
+.request-detail-page .comment-fields .ck.ck-toolbar {
+  border: 0;
+  border-top: 1px solid #dbe1ec;
+  border-bottom: 1px solid #dbe1ec;
+  border-radius: 0;
+  background: #eef1f8;
+}
+.request-detail-page .comment-fields .ck.ck-editor__editable,
+.request-detail-page .comment-fields .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  background: #fff;
+}
+.request-detail-page .comment-fields .ck.ck-sticky-panel__content { border: 0; box-shadow: none; }
