@@ -225,7 +225,11 @@
     } else {
       var home = document.querySelector(".site-search");
       if (!home) { current = known(stored()); syncForms(); return; }
-      home.appendChild(makeRow());
+      /* Between the "How can we help you today?" heading and the search box: pick who you are, then search. */
+      var box = home.querySelector("form[role=search], form.search");
+      var anchor = box;
+      while (anchor && anchor.parentNode !== home) anchor = anchor.parentNode;
+      if (anchor) home.insertBefore(makeRow(), anchor); else home.appendChild(makeRow());
     }
     var wanted = known(qs.get("audience")) || (onResults ? "" : known(stored()));
     mark("");
