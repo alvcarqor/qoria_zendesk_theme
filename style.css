@@ -9395,3 +9395,14 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .article-body h2 { border-bottom: 1.5px solid #dfe3f3; padding-bottom: 0.6rem; margin: 2.5rem 0 1rem; }
 .article-sidebar .article-share.sidebar-section { margin-bottom: 0 !important; }
 .article-sidebar .rd-help-card { margin-top: 22px; }
+
+/* Stage 11d: article title block sits on the hero gradient, full width of the card */
+.rd-article-section .rd-article-head,
+.rd-article-section .rd-article-meta { background: linear-gradient(90deg, #d9def5 0%, #e6e9f6 45%, #cfe9da 100%); margin-left: -52px; margin-right: -52px; padding-left: 52px; padding-right: 52px; }
+.rd-article-section .rd-article-head { margin-top: -44px; padding-top: 40px; padding-bottom: 18px; border-radius: 4px 4px 0 0; }
+.rd-article-section .rd-article-meta { margin-top: 0; margin-bottom: 32px; padding-top: 0; padding-bottom: 24px; border-bottom: 0; }
+.rd-article-section .rd-article-meta .article-subscribe button { background: #fff; }
+@media (max-width: 767px) {
+  .rd-article-section .rd-article-head, .rd-article-section .rd-article-meta { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
+  .rd-article-section .rd-article-head { margin-top: -24px; padding-top: 24px; }
+}
