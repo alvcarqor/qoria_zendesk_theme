@@ -8616,3 +8616,85 @@ zd-autocomplete .audience-pill-suggest { display: inline-flex; margin: 0 0 0 10p
   background: #fff; color: inherit; border: 1px solid #cfd4e4; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px;
 }
 .article-body mark { background: #fff0d2; color: inherit; border-radius: 4px; padding: 0 4px; }
+
+/* ==========================================================================
+   Redesign 2.0.0 – stage 1 (base + home). Loaded last so it overrides Refresh.
+   Qoria accents: green #71b591, indigo #545ea0, rose #b44e56, mustard #ecbc40, charcoal #3e384b
+   ========================================================================== */
+:root {
+  --refresh-radius: 4px;
+  --refresh-radius-sm: 4px;
+  --rd-green: #71b591;
+  --rd-green-dark: #5ea37f;
+  --rd-indigo: #545ea0;
+  --rd-rose: #b44e56;
+  --rd-mustard: #ecbc40;
+  --rd-charcoal: #3e384b;
+  --rd-tint: linear-gradient(120deg, #d9def5 0%, #e6e9f6 45%, #cfe9da 100%);
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Five-colour strip above the header */
+.header { border-top: 4px solid transparent; border-image: linear-gradient(90deg, var(--rd-green) 0 20%, var(--rd-indigo) 20% 40%, var(--rd-rose) 40% 60%, var(--rd-mustard) 60% 80%, var(--rd-charcoal) 80% 100%) 1; }
+
+/* Square-ish corners on common components */
+.button, .search input[type=search], .search input[type=submit], .site-search,
+.single-article .article-border, .single-product .single-product-inner,
+#main-content .section:has(.categories) .category-thumbnail { border-radius: var(--rd-r, 4px) !important; }
+.categories .category-thumbnail .category-icon,
+.single-product .single-product-inner .product-thumbnail .product-icon { border-radius: 4px; }
+
+/* Green primary buttons, dark text */
+.button-primary, a.button-primary, input[type=submit].button-primary,
+.search input[type=submit], .search-home input[type=submit],
+.header .submit-a-request, .user-nav .submit-a-request {
+  background-color: var(--rd-green) !important;
+  border-color: var(--rd-green) !important;
+  color: var(--rd-charcoal) !important;
+}
+.button-primary:hover, .button-primary:focus, .search input[type=submit]:hover,
+.header .submit-a-request:hover, .user-nav .submit-a-request:hover {
+  background-color: var(--rd-green-dark) !important;
+  border-color: var(--rd-green-dark) !important;
+  color: var(--rd-charcoal) !important;
+}
+.help-strip .button { border-radius: 4px; }
+
+/* Home: tinted band with dark headline; search card sits on it */
+.home-band { background: var(--rd-tint); padding: 48px 0 56px; }
+.home-band section.hero-home { background: none !important; padding: 0 0 24px; margin: 0 !important; min-height: 0; }
+.home-band section.hero-home::after { display: none; }
+.home-band section.hero-home .h1 {
+  background: none !important; box-shadow: none !important; border-radius: 0;
+  color: var(--rd-charcoal) !important; padding: 0 !important; text-shadow: none;
+  font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15;
+}
+.home-band .site-search { background: #fff; box-shadow: 0 6px 24px rgba(62, 56, 75, 0.12) !important; margin-top: 0; }
+.home-band .site-search > .h2 { color: var(--rd-charcoal); }
+
+/* Promoted articles: white cards with a mustard top edge */
+.promoted-articles .single-article .article-border { border: 0; border-top: 3px solid var(--rd-mustard); background: #fff; box-shadow: 0 1px 6px rgba(62, 56, 75, 0.08); }
+.promoted-articles .article-thumbnail .article-icon { background: #fdf3d6; border-radius: 4px; }
+@media (min-width: 768px) { .promoted-articles .articles-list > .single-article:nth-child(n+5) { display: none; } }
+
+/* Category cards: coloured top border, section chips */
+#main-content .section:has(.categories) { background-color: #f5f5f7; }
+#main-content .section:has(.categories) .category-thumbnail { border-top: 4px solid var(--rd-green); align-items: flex-start; }
+.categories-list > .single-category:nth-child(5n+2) .category-thumbnail { border-top-color: var(--rd-indigo) !important; }
+.categories-list > .single-category:nth-child(5n+3) .category-thumbnail { border-top-color: var(--rd-rose) !important; }
+.categories-list > .single-category:nth-child(5n+4) .category-thumbnail { border-top-color: var(--rd-mustard) !important; }
+.categories-list > .single-category:nth-child(5n+5) .category-thumbnail { border-top-color: var(--rd-charcoal) !important; }
+.categories .category-thumbnail::after { display: none; }
+.categories .category-thumbnail .category-icon { background: #eef0f8; }
+.category-chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; position: relative; z-index: 2; }
+.category-chips li { margin: 0; }
+.category-chips li:nth-child(n+4):not(.category-chips-all) { display: none; }
+.category-chips a { display: inline-block; padding: 3px 10px; font-size: 0.8125rem; border: 1px solid #d4d8ea; border-radius: 4px; background: #fff; color: var(--rd-charcoal); text-decoration: none; }
+.category-chips a:hover { background: #e8ebf9; border-color: var(--rd-indigo); }
+.category-chips .category-chips-all a { border-color: transparent; background: none; color: var(--rd-indigo); font-weight: 600; }
+
+/* Other products + help strip */
+#main-content .section:has(.promoted-products) { background-color: #fff; }
+.single-product .single-product-inner { border: 1px solid #e3e5ee; box-shadow: none; }
+.help-strip { background: var(--rd-tint); }
