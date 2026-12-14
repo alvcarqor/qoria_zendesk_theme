@@ -8022,3 +8022,32 @@ body > main:has(.request-page) { background-color: #f1f5f9; }
   border-color: var(--refresh-indigo);
   box-shadow: 0 0 0 3px #e1e7ff;
 }
+
+/***** Refresh 1.14.2: Submit a request - CC tag box, open dropdown ring and list *****/
+/* An input that is NOT directly inside a plain field (the CC tag box) is flat; its wrapper carries the look instead */
+#new-request-form :not([data-garden-id="forms.field"]) > [data-garden-id="forms.input"] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+#new-request-form :not([data-garden-id="forms.field"]):not(form):has(> [data-garden-id="forms.input"]) {
+  border-radius: var(--refresh-radius-sm);
+  background-color: #f4f6fb;
+  border: 1px solid #dbe1ec;
+  padding: 2px 4px;
+}
+#new-request-form :not([data-garden-id="forms.field"]):not(form):has(> [data-garden-id="forms.input"]):focus-within {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px #e1e7ff;
+}
+/* Dropdowns: round every layer so Zendesk's own focus ring follows the corners */
+#new-request-form [data-garden-id^="dropdowns.combobox"],
+#new-request-form [data-garden-id="dropdowns.combobox"] * { border-radius: var(--refresh-radius-sm); }
+/* The open list (Zendesk may render it outside the form) */
+body [role="listbox"] {
+  border-radius: var(--refresh-radius-sm);
+  overflow: hidden;
+  border: 1px solid #dbe1ec;
+  box-shadow: var(--refresh-shadow-hover);
+}
