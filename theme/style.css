@@ -7998,3 +7998,27 @@ body > main:has(.hero-request) { background-color: #f1f5f9; }
   margin-bottom: 0;
 }
 body > main:has(.request-page) { background-color: #f1f5f9; }
+
+/***** Refresh 1.14.1: Submit a request fields (rounded, thin border, indigo focus; hooks are Zendesk's data-garden-id attributes) *****/
+#new-request-form [data-garden-id="forms.input"] {
+  border-radius: var(--refresh-radius-sm);
+  background-color: #f4f6fb;
+  border: 1px solid #dbe1ec;
+}
+#new-request-form [data-garden-id="forms.input"]:focus,
+#new-request-form [data-garden-id="forms.input"]:focus-visible {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px #e1e7ff;
+  outline: none;
+}
+#new-request-form [data-garden-id="forms.input"][aria-invalid="true"] { border-color: #c4352c; }
+/* Dropdowns (Organisation, Priority ...): same look on the visible control */
+#new-request-form [data-garden-id="dropdowns.combobox"] {
+  border-radius: var(--refresh-radius-sm);
+  background-color: #f4f6fb;
+  border: 1px solid #dbe1ec;
+}
+#new-request-form [data-garden-id="dropdowns.combobox"]:focus-within {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px #e1e7ff;
+}
