@@ -9390,3 +9390,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .article-comments .comment-total { color: #4a4655; font-weight: 600; margin-top: 4px; }
 .comment-container textarea { background: #fff; border: 1.5px solid #d9d9df; border-radius: 4px; }
 .article-sidebar .article-share.sidebar-section { margin-bottom: 0; }
+
+/* Stage 11c: article headings keep a rule (user preference); even sidebar gaps */
+.article-body h2 { border-bottom: 1.5px solid #dfe3f3; padding-bottom: 0.6rem; margin: 2.5rem 0 1rem; }
+.article-sidebar .article-share.sidebar-section { margin-bottom: 0 !important; }
+.article-sidebar .rd-help-card { margin-top: 22px; }
