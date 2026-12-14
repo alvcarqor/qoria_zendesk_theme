@@ -8527,3 +8527,16 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
   border-radius: 2px; background: #dfe3f2;
 }
 .article-body ol.list-colored > li > ol, .article-body ol.list-colored > li > ul { margin: 8px 0 0 0; }
+
+/* Refresh 1.22.5: audience pills match the search filter buttons (white outline pill + coloured dot) */
+.audience-pill, .audience-pill[data-aud-key] {
+  background: #fff; color: #14183c; border: 1.5px solid #d3d8e6; font-weight: 600; padding: 4px 11px 4px 9px;
+}
+.audience-pill::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; flex: none; background: #f0c050;
+}
+.audience-pill[data-aud-key="it-admins"]::before, .audience-pill[data-aud-key="it-administrators"]::before { background: #f0c050; }
+.audience-pill[data-aud-key="teachers"]::before { background: #6cc9a0; }
+.audience-pill[data-aud-key="school-leaders"]::before { background: #a98be0; }
+.audience-pill-large { padding: 7px 16px 7px 13px; }
+.audience-pill-large::before { width: 10px; height: 10px; margin-right: 9px; }
