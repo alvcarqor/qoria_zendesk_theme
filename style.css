@@ -7906,3 +7906,35 @@ body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 
 .audience-filter-btn[data-aud-key="it-admins"]::before, .audience-filter-btn[data-aud-key="it-administrators"]::before { background: #f0c050; }
 .audience-filter-btn[data-aud-key="teachers"]::before { background: #6cc9a0; }
 .audience-filter-btn[data-aud-key="school-leaders"]::before { background: #a98be0; }
+
+/***** Refresh 1.12.0: search results (grey page, white filter and results panels, tinted result cards) *****/
+.search-page { background-color: #f1f5f9; padding-top: 32px; padding-bottom: 48px; }
+.search-page .search-results-container { gap: 28px; align-items: flex-start; }
+.search-page .search-results-sidebar {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  padding: 20px 16px;
+  margin-top: 16px;
+}
+.search-page .search-results-sidebar .sidenav-title { font-size: 1.0625rem; font-weight: 600; margin: 0 0 8px 8px; }
+.search-page .search-results-sidebar .filters-in-section + .filters-in-section { margin-top: 20px; }
+.search-page .search-results-sidebar .multibrand-filter-list { border-left: 0; }
+.search-page .search-results-sidebar .sidenav-item { border-left: 0; border-radius: 10px; padding-left: 8px; padding-right: 8px; }
+.search-page .search-results-sidebar .sidenav-item:hover { background-color: #f4f6fb; }
+.search-page .search-results-sidebar .sidenav-item.active { background-color: #eceefa; font-weight: 600; }
+.search-page .search-results-sidebar .doc-count { border-radius: 999px; padding: 0 10px; }
+/* Results panel */
+.search-page .search-results, .search-page .no-results {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  padding: 28px;
+  margin-top: 16px;
+}
+.search-page .search-results-subheading { font-size: 1.5rem; margin-bottom: 8px; }
+.search-page .search-results-list > li { padding: 22px 0; }
+.search-page .search-result-description-container { background-color: #f4f6fb; border-radius: var(--refresh-radius-sm); }
+.search-page .search-result-title a { color: var(--refresh-indigo); }
+.search-page .search-result-title a:visited { color: var(--refresh-indigo); }
+.search-page .no-results .action-prompt { margin-top: 12px; }
