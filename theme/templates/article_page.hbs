@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 <div class="article-comments-header">
                   <div>
                     <h2 class="comment-heading">{{t 'comments'}}</h2>
-                    <p class="comment-total">{{article.comment_count}} comment{{#is article.comment_count 1}}s{{/is}}</p>
+                    <p class="comment-total">{{article.comment_count}} comment{{#is article.comment_count 1}}{{else}}s{{/is}}</p>
                   </div>
                   {{#if comments}}
                   
