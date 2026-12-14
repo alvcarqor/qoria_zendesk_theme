@@ -53,7 +53,11 @@
       ".audience-filter-btn:hover{border-color:#4a54a6}" +
       ".audience-filter-btn:focus-visible{outline:3px solid #f2c464;outline-offset:2px}" +
       ".audience-filter-btn[aria-pressed=true]{background:#4a54a6;border-color:#4a54a6;color:#fff}" +
-      ".audience-filter-note{margin:0 0 12px}";
+      ".audience-filter-note{margin:0 0 12px}" +
+      /* room between a title and its pill, and full-width cards even when a result has little text */
+      ".search-result-title .audience-pill{margin-left:10px}" +
+      ".search-results-list > li{width:100%;box-sizing:border-box;margin-left:0}" +
+      ".search-results-list > li > article{width:100%}";
     document.head.appendChild(s);
   }
 
@@ -79,11 +83,22 @@
   function heading() { return document.querySelector(".search-results-subheading"); }
   function zendeskPager() { return document.querySelector("nav.pagination, .pagination"); }
 
-  function resultHtml(r) {
+  /* Category > section, like the normal results. The search API sends them alongside the results. */
+  function crumbsHtml(r, sections, categories) {
+    var sec = sections[r.section_id];
+    var cat = sec && categories[sec.category_id];
+    var steps = [cat, sec].filter(Boolean).map(function (x) {
+      return '<li><a href="' + esc(x.html_url) + '">' + esc(x.name) + "</a></li>";
+    });
+    return steps.length
+      ? '<div class="search-result-meta-container"><nav aria-label="' + esc("Location of " + r.title) + '"><ol class="breadcrumbs search-result-breadcrumbs">' + steps.join("") + "</ol></nav></div>"
+      : "";
+  }
+  function resultHtml(r, sections, categories) {
     var when = r.edited_at || r.created_at;
     var date = when ? new Date(when).toLocaleDateString(document.documentElement.lang || undefined) : "";
     return '<li><article><header><div class="search-result-title-container"><h2 class="search-result-title">' +
-      '<a href="' + esc(r.html_url) + '">' + esc(r.title) + "</a></h2></div></header>" +
+      '<a href="' + esc(r.html_url) + '">' + esc(r.title) + "</a></h2></div>" + crumbsHtml(r, sections, categories) + "</header>" +
       '<div class="search-result-description-container"><p class="search-result-description">' + snippet(r.snippet) + "</p></div>" +
       (date ? '<div class="search-result-meta-container"><span class="meta-data">Last updated ' + esc(date) + "</span></div>" : "") +
       "</article></li>";
@@ -116,12 +131,15 @@
     var mine = ++token;
     var url = "/api/v2/help_center/articles/search.json?query=" + encodeURIComponent(query) +
       "&label_names=" + encodeURIComponent("audience:" + current) +
-      "&per_page=" + PER_PAGE + "&page=" + page + (locale ? "&locale=" + encodeURIComponent(locale) : "");
+      "&include=sections,categories&per_page=" + PER_PAGE + "&page=" + page + (locale ? "&locale=" + encodeURIComponent(locale) : "");
     fetch(url, { credentials: "same-origin" })
       .then(function (r) { if (!r.ok) throw new Error("search " + r.status); return r.json(); })
       .then(function (d) {
         if (mine !== token) return;
-        var html = (d.results || []).map(resultHtml).join("");
+        var sections = {}, categories = {};
+        (d.sections || []).forEach(function (x) { sections[x.id] = x; });
+        (d.categories || []).forEach(function (x) { categories[x.id] = x; });
+        var html = (d.results || []).map(function (r) { return resultHtml(r, sections, categories); }).join("");
         if (append) ul.insertAdjacentHTML("beforeend", html);
         else ul.innerHTML = html || '<li><p class="search-result-description">No articles for this audience match your search. Choose All to see every result.</p></li>';
         if (h) h.textContent = (d.count || 0) + (d.count === 1 ? " result" : " results") + " for “" + query + "”, for " + current;
