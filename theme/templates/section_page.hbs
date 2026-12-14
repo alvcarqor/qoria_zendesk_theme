@@ -116,6 +116,9 @@
 <script>
 // Collapsible groups + jump-TOC. Groups start open until about 8 rows are showing; the rest start collapsed.
 (function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-chip, .rd-subcard-count'), function (el) {
+    if (el.textContent.trim() === '1 articles') el.textContent = '1 article';
+  });
   var palette = ['#545ea0', '#71b591', '#ecbc40', '#b44e56', '#3e384b'];
   var groups = Array.prototype.slice.call(document.querySelectorAll('.rd-group'));
   var items = {};
