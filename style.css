@@ -8362,3 +8362,8 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 }
 .article-body blockquote::before { content: "\201C"; position: absolute; left: 20px; top: 6px; font-size: 52px; line-height: 1; color: #515ba5; font-weight: 700; }
 .article-body blockquote > :last-child { margin-bottom: 8px; }
+
+/***** Refresh 1.20.1: quote mark sits beside the first line; callout empty-paragraph cleanup lives in script.js *****/
+.article-body blockquote { padding: 16px 22px 6px 58px; }
+.article-body blockquote > :first-child { margin-top: 0; }
+.article-body blockquote::before { top: 12px; }

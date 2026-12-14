@@ -94,6 +94,16 @@
     }
   }, { passive: true });
 
+  // Callouts pushed from the writer portal can end with an empty paragraph (<p>&nbsp;</p>) that adds dead
+  // space under the text. CSS cannot match "contains only a non-breaking space", so remove those here (removing, not hiding, keeps the last real paragraph as :last-child).
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.article-body .callout > p').forEach(function (p) {
+      if (!p.querySelector('img, iframe, a, em, strong') && p.textContent.replace(/[\s\u00a0]+/g, '') === '') {
+        p.remove();
+      }
+    });
+  });
+
   // announcement
   document.addEventListener('DOMContentLoaded', async function () {
 
