@@ -9091,3 +9091,11 @@ section.hero.hero-error .lead { color: #3d4266 !important; }
 .panel-page .subscriptions-subscribe .button:hover, .panel-page .subscriptions-subscribe button:hover { background: #e8ebf9; }
 .profile-activity-contribution, .profile-contribution { background: #f7f8fc; border-radius: 4px; }
 body > main:has(.panel-page), body > main:has(.hero-error) { background: #f5f5f7; }
+
+/* Stage 6c: one card per account page, matching page grey */
+.activities-page .activities-info, .profile-page .profile-content { background: transparent !important; box-shadow: none !important; padding: 0; }
+.activities-page article.requests, .profile-page article.profile { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30,24,50,.06); }
+.panel-page, .activities-page, .profile-page { background: #f5f5f7; }
+.activities-page .activities-content h2, .profile-page .profile-section-title, .profile-page .profile-content h2 { margin-top: 0; font-weight: 700; font-size: 1.75rem; }
+.profile-activity-contribution, .profile-contribution { background: #f7f8fc; border: 0; padding: 20px 24px; margin: 12px 0 24px; }
+.activities-page .no-activities { background: #f7f8fc; border-radius: 4px; padding: 24px; }
