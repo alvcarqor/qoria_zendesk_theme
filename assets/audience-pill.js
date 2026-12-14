@@ -75,7 +75,6 @@
 
   /* Where the pill goes for each kind of article link. Each rule: link selector, then how to place the pill. */
   var RULES = [
-    { sel: "zd-autocomplete a[href]", place: function (a, p) { a.appendChild(p); }, extra: "audience-pill-suggest" },
     { sel: ".search-results-list .search-result-title a", place: function (a, p) {
         var li = a.closest("li");
         if (li && li.querySelector(".audience-pill")) return;
@@ -87,7 +86,55 @@
     { sel: "a.article-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".article-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } }
   ];
 
+  /* Search-as-you-type dropdown. Zendesk draws it as <zd-autocomplete-multibrand role="option"> rows with a title
+   * and breadcrumbs only: no link and no article id. So we run the same search for the typed text through the
+   * Help Center API (same-origin, follows the reader's access), match each row to an article by its title, and
+   * put the pill at the end of the title. Rows we can't match get no pill. */
+  var suggestCache = {};
+  function normTitle(t) { return String(t || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  function suggestLookup(query) {
+    if (!suggestCache[query]) {
+      suggestCache[query] = fetch("/api/v2/help_center/articles/search.json?per_page=50&query=" + encodeURIComponent(query), { credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var byTitle = {};
+          ((d && d.results) || []).forEach(function (a) {
+            var key = normTitle(a.title || a.name);
+            var found = slugFrom(a.label_names);
+            if (key && !(key in byTitle)) byTitle[key] = found;
+          });
+          return byTitle;
+        })
+        .catch(function () { return {}; });
+    }
+    return suggestCache[query];
+  }
+  function scanSuggestions() {
+    var rows = document.querySelectorAll('zd-autocomplete [role="option"]');
+    if (!rows.length) return;
+    var input = document.querySelector('input[type="search"], input[name="query"]');
+    var query = input && input.value ? input.value.trim() : "";
+    Array.prototype.forEach.call(rows, function (row) {
+      var title = row.querySelector("zd-autocomplete-title-multibrand");
+      if (!title) return;
+      var key = normTitle(title.textContent.replace(/\s*$/, ""));
+      var pill = row.querySelector(".audience-pill");
+      if (pill) { key = normTitle(Array.prototype.filter.call(title.childNodes, function (n) { return n !== pill; }).map(function (n) { return n.textContent; }).join("")); }
+      if (row.getAttribute("data-aud-title") === key) return;
+      row.setAttribute("data-aud-title", key);
+      if (pill) pill.parentNode.removeChild(pill);
+      if (!query) return;
+      suggestLookup(query).then(function (byTitle) {
+        var found = byTitle[key];
+        if (found && row.isConnected && row.getAttribute("data-aud-title") === key && !row.querySelector(".audience-pill")) {
+          title.appendChild(makePill(found, false, "audience-pill-suggest"));
+        }
+      });
+    });
+  }
+
   function scan() {
+    scanSuggestions();
     RULES.forEach(function (rule) {
       var links = document.querySelectorAll(rule.sel + ":not([data-aud])");
       Array.prototype.forEach.call(links, function (a) {

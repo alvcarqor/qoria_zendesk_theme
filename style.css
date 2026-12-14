@@ -8606,3 +8606,6 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 /* Refresh 1.22.6: article page audience pill sits beside "Updated ..." in the hero */
 .hero-article .audience-pill-meta { margin: 0 0 0 16px; font-size: 14px; padding: 6px 13px 6px 11px; }
 .hero-article .row:nth-of-type(2) > div { min-height: 110px; }
+
+/* Refresh 1.22.12: audience pill at the end of a search-as-you-type result title */
+zd-autocomplete .audience-pill-suggest { display: inline-flex; margin: 0 0 0 10px; vertical-align: middle; }
