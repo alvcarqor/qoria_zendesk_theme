@@ -8510,3 +8510,7 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .article-body a.image-with-lightbox:hover::after { opacity: 1; transform: scale(1.08); }
 /* highlight.js paints the code area slate (#364255); let the navy card show through so the block is one colour */
 .article-body pre:has(> code) code.hljs, .article-body pre code.hljs { background: transparent; }
+
+/***** Refresh 1.22.3: nested numbered lists use letters (a, b, c), then roman numerals (i, ii, iii) *****/
+.article-body :is(ul, ol) ol { list-style-type: lower-alpha; }
+.article-body :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
