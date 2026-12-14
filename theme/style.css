@@ -9352,3 +9352,15 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-subcard, .rd-subcard:visited, .rd-subcard .rd-subcard-title { color: #1d1e1c; }
 .rd-subcard .rd-subcard-count { color: #4a4655; }
 @media (max-width: 767px) { .rd-group .rd-row.subsection-article-link { padding: 14px 16px; } }
+
+/* Stage 10b: section page hierarchy - strong group headers, lighter article rows */
+.rd-group-head { background: #f7f8fc; padding: 22px 28px; min-height: 76px; }
+.rd-group-head:hover { background: #eef0fa; }
+.rd-group-name { font-size: 1.625rem; letter-spacing: -0.01em; }
+.rd-group-head .rd-chip { background: #fff; }
+.rd-group .rd-row.subsection-article-link { font-size: 1.0625rem; font-weight: 600; padding: 15px 28px 15px 64px; }
+.rd-group .rd-row.subsection-article-link .rd-row-title { font-weight: 500; }
+.rd-group .rd-row .internal-article-icon { font-size: 0.875rem; color: #6b72a8; }
+.rd-group .rd-row.subsection-article-link .internal-article-icon { color: #6b72a8; }
+.rd-group-foot { padding-left: 64px; }
+@media (max-width: 767px) { .rd-group-head { padding: 16px 18px; } .rd-group-name { font-size: 1.25rem; } .rd-group .rd-row.subsection-article-link { padding: 14px 16px; } }
