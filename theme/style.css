@@ -9467,3 +9467,15 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 /* Stage 14b: every hint/message element in the request form, not just forms.input_hint */
 #new-request-form [data-garden-id*="hint"], #new-request-form [data-garden-id*="message"] { color: #4a4655 !important; font-weight: 500 !important; }
 #new-request-form [aria-invalid="true"] ~ [data-garden-id*="message"] { color: var(--rd-rose) !important; }
+
+/* Stage 15: single request page - avatar beside the author, tighter card, visible Details heading */
+.request-detail-page .request-main { padding: 12px 28px 28px; }
+.request-detail-page .request-main .comment-list { padding: 0; margin: 0; }
+.request-detail-page .request-main .comment-wrapper { padding: 20px 0; }
+.request-detail-page .request-main .comment-info { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.request-detail-page .request-main .comment-author { display: contents; }
+.request-detail-page .request-main .comment-info .avatar.comment-avatar { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+.request-detail-page .request-main .comment-info .comment-meta { grid-column: 2; grid-row: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0; }
+.request-detail-page .request-main .comment-info .comment-body, .request-detail-page .request-main .comment-info .attachments { grid-column: 2; margin: 6px 0 0; }
+.request-detail-page .request-sidebar .collapsible-sidebar-title { display: block !important; margin: 0; padding: 18px 24px 10px; font-size: 1.25rem; font-weight: 700; color: #1d1e1c; }
+@media (max-width: 767px) { .request-detail-page .request-main { padding: 8px 18px 22px; } }
