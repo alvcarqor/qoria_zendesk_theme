@@ -9269,3 +9269,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-products > .container.promoted-products { width: 90%; max-width: 1280px; margin: 0 auto; padding: 0; }
 .rd-products .promoted-products .products-list { margin: 0; width: 100%; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
 .rd-cat-head { min-height: 64px; }
+
+/* Stage 7e: footer in brand indigo */
+.footer { background: var(--rd-indigo); }
+.footer::before { background: linear-gradient(90deg, #71b591 0 25%, #ecbc40 25% 50%, #b44e56 50% 75%, #cfe9da 75% 100%); }
+.footer h6 a:has(i) { background: rgba(255, 255, 255, 0.16); }
