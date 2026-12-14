@@ -68,6 +68,8 @@
     var pill = document.createElement("span");
     pill.className = "audience-pill" + (extra ? " " + extra : "");
     pill.textContent = large ? "For " + shown(slug) : shown(slug);
+    /* The audience's name as a plain key (e.g. "it-admins"), so the stylesheet can colour each audience. */
+    pill.setAttribute("data-aud-key", shown(slug).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
     return pill;
   }
 

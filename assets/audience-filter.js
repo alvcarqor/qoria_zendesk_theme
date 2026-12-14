@@ -208,6 +208,7 @@
       b.type = "button";
       b.className = "audience-filter-btn";
       b.setAttribute("data-audience", name);
+      if (name) b.setAttribute("data-aud-key", name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""));
       b.setAttribute("aria-pressed", "false");
       b.textContent = name || "All";
       b.addEventListener("click", function () { choose(name); });

@@ -7887,3 +7887,22 @@ body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/***** Refresh 1.11.4: audience pills in three soft colours (by audience name; any other audience keeps the amber) *****/
+.audience-pill[data-aud-key="it-admins"], .audience-pill[data-aud-key="it-administrators"] { background: #fbe3a6; color: #5c4200; }
+.audience-pill[data-aud-key="teachers"] { background: #cfeee0; color: #14573c; }
+.audience-pill[data-aud-key="school-leaders"] { background: #e3d9f6; color: #4a2d82; }
+/* The filter buttons carry the same colour as a small dot */
+.audience-filter-btn[data-aud-key]::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: baseline;
+  background: #f2c464;
+}
+.audience-filter-btn[data-aud-key="it-admins"]::before, .audience-filter-btn[data-aud-key="it-administrators"]::before { background: #f0c050; }
+.audience-filter-btn[data-aud-key="teachers"]::before { background: #6cc9a0; }
+.audience-filter-btn[data-aud-key="school-leaders"]::before { background: #a98be0; }
