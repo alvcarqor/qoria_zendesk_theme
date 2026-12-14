@@ -82,7 +82,11 @@
               </table>
               {{pagination}}
             {{else}}
-              <p class="no-activities">{{t 'no_contributions'}}</p>
+              <div class="rd-empty">
+                <div class="rd-empty-title">No contributions yet</div>
+                <p>When you post or comment, it will show up here.</p>
+                <a class="rd-cta" href="/">Back to the help centre</a>
+              </div>
             {{/if}}
           </div>
         </div>
