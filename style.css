@@ -9072,3 +9072,22 @@ body > main:has(.hero-error) .site-search { text-align: center; padding-top: 48p
 .profile-activity-contribution, .profile-contribution { border-bottom: 1.5px solid #f0f0f2; }
 .profile-page .profile-sorters .dropdown-toggle { border-radius: 4px; }
 .no-activities, .no-activity { color: #3d4266; font-weight: 500; padding: 24px 0; }
+
+/* Stage 6b: readable hero text and flatter cards on account pages */
+section.hero.hero-user-profile, section.hero.hero-activities, section.hero.hero-error { color: #1d1e1c; }
+section.hero.hero-user-profile :is(.h1, h1, h1 a, .meta-data, .breadcrumbs, .breadcrumbs li, .breadcrumbs a),
+section.hero.hero-activities :is(.h1, h1, .breadcrumbs, .breadcrumbs li, .breadcrumbs a),
+section.hero.hero-error :is(.h1, p.h1, .lead) { color: #1d1e1c !important; }
+section.hero.hero-user-profile .meta-data, section.hero.hero-activities .breadcrumbs a { color: #3d4266 !important; }
+section.hero.hero-activities .breadcrumbs li:last-child, section.hero.hero-activities .breadcrumbs li:last-child a { font-weight: 700; color: #1d1e1c !important; }
+section.hero.hero-user-profile .split-button > a, section.hero.hero-user-profile .split-button > button, section.hero.hero-user-profile .user-profile-actions a { border-radius: 4px; }
+section.hero.hero-error .lead { color: #3d4266 !important; }
+.activities-content, .activities-body, .profile-content, .profile-body, .activities-info { box-shadow: none !important; background: transparent !important; }
+.activities-page .activities-info, .profile-page .profile-content { background: #fff !important; box-shadow: 0 2px 8px rgba(30,24,50,.06) !important; }
+.activities-info .activities-content, .profile-content .profile-body { padding: 0; }
+.panel-page table a { text-decoration: none; font-weight: 600; color: var(--rd-indigo); }
+.panel-page table a:hover { text-decoration: underline; }
+.panel-page .subscriptions-subscribe .button, .panel-page .subscriptions-subscribe button { background: #fff; border: 2px solid var(--rd-charcoal); color: #1d1e1c; border-radius: 4px; font-weight: 700; }
+.panel-page .subscriptions-subscribe .button:hover, .panel-page .subscriptions-subscribe button:hover { background: #e8ebf9; }
+.profile-activity-contribution, .profile-contribution { background: #f7f8fc; border-radius: 4px; }
+body > main:has(.panel-page), body > main:has(.hero-error) { background: #f5f5f7; }
