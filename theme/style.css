@@ -8367,3 +8367,46 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .article-body blockquote { padding: 16px 22px 6px 58px; }
 .article-body blockquote > :first-child { margin-top: 0; }
 .article-body blockquote::before { top: 12px; }
+
+/***** Refresh 1.21.0: article body stage 2 - accordions and tabs (theme CSS only; script.js behaviour untouched) *****/
+/* accordion: each item is a rounded card; the toggle (the theme's own + glyph) moves to a round button on the right */
+.article-body .accordion { margin: 16px 0; }
+.article-body .accordion__item {
+  border-radius: 16px; margin: 10px 0; background: #fff; overflow: hidden;
+  box-shadow: 0 0 0 1px #e5e9f2; transition: box-shadow 200ms ease;
+}
+.article-body .accordion__item::before { display: none; }
+.article-body .accordion__item:not(.collapsed) { box-shadow: 0 0 0 2px #515ba5, 0 8px 22px rgba(81, 91, 165, 0.16); }
+.article-body .accordion__item-title {
+  margin-left: 0; width: 100%; padding: 14px 18px; font-family: inherit; font-size: 1.0625rem; font-weight: 600;
+  line-height: 1.4; text-align: left; cursor: pointer; color: #0f172a; background-color: #fff; border-radius: 0;
+}
+.article-body .accordion__item-title:hover { background-color: #f7f8fc; }
+.article-body .accordion__item-title:focus-visible { outline: 2px solid #515ba5; outline-offset: -3px; }
+.article-body .accordion__item-title::before {
+  order: 2; margin: 0 0 0 auto; padding-left: 0; width: 30px; height: 30px; flex: none; line-height: 30px; font-size: 14px;
+  border-radius: 50%; background: #f1f5f9; color: #515ba5;
+}
+.article-body .accordion__item-title--active { background-color: #f4f6fb; color: #2f3561; }
+.article-body .accordion__item-title--active::before { background: #515ba5; color: #fff; }
+.article-body .accordion__item-content { padding: 14px 18px 18px; background-color: #fff; border-top: 1px solid #eef0f6; }
+.article-body .accordion__item.collapsed .accordion__item-content { background-color: #fff; }
+
+/* tabs: pill menu + rounded panel; works for both the plain and the coloured portal variants */
+.article-body .tabs { margin: 20px 0; }
+.article-body .tabs-menu { gap: 8px; margin-bottom: 12px; }
+.article-body .tabs-menu .tabs-link,
+.article-body .tabs--colored-2 .tabs-menu .tabs-link {
+  margin: 0; padding: 8px 18px; border: 0; border-radius: 999px; font-size: 0.9375rem; font-weight: 600;
+  color: #334155; background: #f1f5f9; text-decoration: none;
+}
+.article-body .tabs-menu .tabs-link:hover,
+.article-body .tabs--colored-2 .tabs-menu .tabs-link:hover { background: #e2e8f0; color: #0f172a; }
+.article-body .tabs-menu .tabs-link:focus-visible { outline: 2px solid #515ba5; outline-offset: 2px; }
+.article-body .tabs-menu .tabs-link.is-active,
+.article-body .tabs--colored-2 .tabs-menu .tabs-link.is-active,
+.article-body .tabs-menu .tabs-link.is-active:hover { background: #515ba5; color: #fff; }
+.article-body .tabs .tab { border: 1px solid #e5e9f2; border-radius: 16px; padding: 16px 20px; background: #fff; }
+.article-body .tabs .tab > :last-child { margin-bottom: 0; }
+/* a tab panel or accordion body that holds a table or callout: keep the inner frames flat */
+.article-body .tabs .tab .accordion { margin-bottom: 0; }
