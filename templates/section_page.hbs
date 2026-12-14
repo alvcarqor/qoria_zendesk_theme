@@ -1,4 +1,4 @@
-<section class="section hero hero-category">
+<section class="section hero hero-category hero-section">
   <div class="container">
     <div class="row">
       <div class="">
@@ -21,72 +21,139 @@
   </div>
 </section>
 
+<div id="main-content" class="rd-page rd-section-page">
+  <div class="container rd-layout">
 
-<div id="main-content" class="panel-page">
-  <!-- subcategories -->
-  {{#if section.sections}}
-    <section class="section bg-neutral">
-      <div class="container knowledge-base subcategories">
-       <div class="section-panel">
-        <div class="section-panel-head">
-          <h2><span class="section-panel-icon"><i class="far fa-folder-open" aria-hidden="true"></i></span><span>Subsections</span></h2>
+    <!-- side menu: jump-TOC for the groups; choosing one opens it -->
+    <nav class="rd-side" aria-label="{{section.name}}">
+      <p class="rd-side-label">{{section.name}}</p>
+      <ul class="rd-side-list">
+        {{#if section.articles}}
+          <li data-target="rd-grp-general">
+            <a href="#rd-grp-general" class="rd-side-link">
+              <span class="rd-dot" aria-hidden="true"></span>
+              <span class="rd-side-name">General</span>
+            </a>
+          </li>
+        {{/if}}
+        {{#each section.sections}}
+          <li data-target="rd-grp-{{id}}">
+            <a href="#rd-grp-{{id}}" class="rd-side-link">
+              <span class="rd-dot" aria-hidden="true"></span>
+              <span class="rd-side-name">{{name}}</span>
+              {{#if article_count}}<span class="rd-count">{{article_count}}</span>{{/if}}
+            </a>
+          </li>
+        {{/each}}
+      </ul>
+    </nav>
+
+    <div class="rd-main">
+      <div class="rd-toolbar">
+        <div class="rd-toolbar-title"><span class="rd-bar" aria-hidden="true"></span><h2>Articles in this section</h2></div>
+        <div class="rd-toolbar-buttons">
+          <button type="button" class="rd-btn" data-rd-all="open">Expand all</button>
+          <button type="button" class="rd-btn" data-rd-all="close">Collapse all</button>
         </div>
-        <div class="categories-list row row-cols-md-3">
-          {{#each section.sections}}
-            <div class="single-category">
-              <div class="category-thumbnail bg-subtle">
-                <div class="category-icon">
-                  <i class="far fa-folder" aria-hidden="true"></i>
-                </div>
-                <div class="category-copy">
-                  <a href="{{url}}" class="category-link">
-                    <span class="category-title">{{name}}</span>
-                    {{#if description}}
-                      <span class="category-description">{{excerpt description}}</span>
-                    {{/if}}
-                  </a>
-                </div>
-              </div>
-            </div>
-          {{/each}}
-        </div>
-       </div>
       </div>
-    </section>
-  {{/if}}
-  {{pagination "section.sections"}}
 
-  {{#if section.articles}}
-    <section class="section">
-      <div class="container knowledge-base subcategories">
-       <div class="section-panel">
-        <div class="section-panel-head">
-          <h2><span class="section-panel-icon"><i class="far fa-file-alt" aria-hidden="true"></i></span><span>Articles</span></h2>
-        </div>
-        <div class="categories-list row row-cols-md-3 article-cards">
-          {{#each section.articles}}
-            <div class="single-category {{#if promoted}} article-promoted{{/if}}">
-              <div class="category-thumbnail bg-neutral">
-                <div class="category-icon">
-                  <img src="{{../settings.promoted_icon}}">
-                </div>
-                <div class="category-copy">
-                  <a href="{{url}}" class="category-link">
-                    <span class="category-title{{#if internal}} category-title-internal{{/if}}">{{title}}</span>
-                    {{#if internal}}
-                      <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>
-                    {{/if}}
-                    <span class="category-description">{{excerpt snippet}}</span>
+      {{#if section.articles}}
+        <div class="rd-group" id="rd-grp-general">
+          <button type="button" class="rd-group-head" aria-expanded="true">
+            <svg class="rd-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            <span class="rd-group-name">General</span>
+          </button>
+          <div class="rd-group-body"><div class="rd-group-inner">
+            <ul class="rd-rows">
+              {{#each section.articles}}
+                <li>
+                  <a href="{{url}}" class="subsection-article-link rd-row" title="{{title}}">
+                    <i class="far fa-file-alt rd-row-icon" aria-hidden="true"></i>
+                    <span class="rd-row-title">{{title}}</span>
+                    <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}" {{#unless internal}}hidden{{/unless}}></i>
+                    <span class="rd-row-date">{{date edited_at}}</span>
                   </a>
-                </div>
-              </div>
-            </div>
-          {{/each}}
+                </li>
+              {{/each}}
+            </ul>
+          </div></div>
         </div>
-       </div>
-      </div>
-    </section>
-  {{/if}}
+      {{/if}}
 
-  {{pagination "section.articles"}}
+      {{#each section.sections}}
+        <div class="rd-group" id="rd-grp-{{id}}">
+          <button type="button" class="rd-group-head" aria-expanded="true">
+            <svg class="rd-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            <span class="rd-group-name">{{name}}</span>
+            {{#if article_count}}<span class="rd-chip">{{article_count}} articles</span>{{/if}}
+          </button>
+          <div class="rd-group-body"><div class="rd-group-inner">
+            {{#if articles}}
+              <ul class="rd-rows rd-rows-short">
+                {{#each articles}}
+                  <li>
+                    <a href="{{url}}" class="subsection-article-link rd-row" title="{{title}}">
+                      <i class="far fa-file-alt rd-row-icon" aria-hidden="true"></i>
+                      <span class="rd-row-title">{{title}}</span>
+                      <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}" {{#unless internal}}hidden{{/unless}}></i>
+                      <span class="rd-row-date">{{date edited_at}}</span>
+                    </a>
+                  </li>
+                {{/each}}
+              </ul>
+            {{/if}}
+            <div class="rd-group-foot"><a href="{{url}}" class="rd-more">Open {{name}} &rarr;</a></div>
+          </div></div>
+        </div>
+      {{/each}}
+
+      {{pagination "section.sections"}}
+      {{pagination "section.articles"}}
+    </div>
+  </div>
 </div>
+
+<script>
+// Collapsible groups + jump-TOC. Groups start open until about 8 rows are showing; the rest start collapsed.
+(function () {
+  var palette = ['#545ea0', '#71b591', '#ecbc40', '#b44e56', '#3e384b'];
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.rd-group'));
+  var items = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-side-list li'), function (li) { items[li.getAttribute('data-target')] = li; });
+  var rows = 0;
+  var k = 0;
+  groups.forEach(function (g, i) {
+    var c = g.id === 'rd-grp-general' ? '#3e384b' : palette[k++ % palette.length];
+    g.style.setProperty('--c', c);
+    if (items[g.id]) items[g.id].style.setProperty('--c', c);
+    var shownRows = Math.min(g.querySelectorAll('.rd-rows li').length, 5);
+    g.querySelectorAll('.rd-rows-short li').forEach(function (li, n) { if (n >= 5) li.hidden = true; });
+    var open = i === 0 || rows + shownRows <= 8;
+    rows += shownRows;
+    set(g, open);
+  });
+  function set(g, open) {
+    g.classList.toggle('is-open', open);
+    g.querySelector('.rd-group-head').setAttribute('aria-expanded', open ? 'true' : 'false');
+    g.querySelector('.rd-group-body').toggleAttribute('inert', !open);
+  }
+  groups.forEach(function (g) {
+    g.querySelector('.rd-group-head').addEventListener('click', function () { set(g, !g.classList.contains('is-open')); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rd-all]'), function (b) {
+    b.addEventListener('click', function () { groups.forEach(function (g) { set(g, b.getAttribute('data-rd-all') === 'open'); }); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-side-link'), function (a) {
+    a.addEventListener('click', function () {
+      var g = document.getElementById(a.getAttribute('href').slice(1));
+      if (g) set(g, true);
+    });
+  });
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('rd-group')) set(t, true); }
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { var li = items[e.target.id]; if (li) li.classList.toggle('is-active', e.isIntersecting); });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  groups.forEach(function (g) { io.observe(g); });
+})();
+</script>
