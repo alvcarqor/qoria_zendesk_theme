@@ -9435,3 +9435,17 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .pagination a.pagination-next-link { background: var(--rd-green); color: #1d1e1c; border-radius: 4px; padding: 9px 20px; font-weight: 700; font-size: 1rem; min-height: 0; }
 .pagination a.pagination-next-link:hover { background: var(--rd-green-dark); color: #1d1e1c; }
 .pagination a.pagination-first-link:hover, .pagination a.pagination-last-link:hover, .pagination a.pagination-prev-link:hover { background: #e8ebf9; color: #1d1e1c; }
+
+/* Stage 13: My requests list (Zendesk Garden bundle, so attribute selectors) */
+.requests-container [data-rd-dup], .requests-container [data-test-id="requests-list-title"] { display: none; }
+.requests-container table a, .requests-container table a:visited { text-decoration: none !important; color: #1d1e1c; font-weight: 700; }
+.requests-container table a:hover { color: var(--rd-indigo); text-decoration: underline !important; }
+.requests-container [data-rd-status] { border-radius: 999px !important; padding: 2px 12px !important; font-weight: 700 !important; border: 0 !important; color: #1d1e1c !important; background: #f0eff3 !important; display: inline-flex; align-items: center; gap: 7px; }
+.requests-container [data-rd-status]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rd-charcoal); flex: none; }
+.requests-container [data-rd-status="open"], .requests-container [data-rd-status="new"] { background: #fbf3d9 !important; }
+.requests-container [data-rd-status="open"]::before, .requests-container [data-rd-status="new"]::before { background: var(--rd-mustard); }
+.requests-container [data-rd-status="pending"] { background: #e6e9f6 !important; }
+.requests-container [data-rd-status="pending"]::before { background: var(--rd-indigo); }
+.requests-container [data-rd-status="solved"] { background: #e6f3ec !important; }
+.requests-container [data-rd-status="solved"]::before { background: var(--rd-green); }
+.requests-container [data-rd-status] * { color: #1d1e1c !important; }
