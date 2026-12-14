@@ -7793,3 +7793,23 @@ section.hero-home .h1 {
 /* Level 3: articles are white rows */
 .section-panel .subsection-article-link { background: #fff; border-radius: 10px; }
 .section-panel .subsection-article-link:hover { background: #eceefa; outline: 0; }
+
+/***** Refresh 1.10.3: long article titles in subsection cards (title gets the full row, pill drops underneath) *****/
+.section-panel .subsection-article-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.section-panel .subsection-article-link .subsection-article-icon { grid-column: 1; grid-row: 1; }
+.section-panel .subsection-article-link .subsection-article-title {
+  grid-column: 2;
+  grid-row: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.section-panel .subsection-article-link .internal-article-icon { grid-column: 3; grid-row: 1; }
+.section-panel .subsection-article-link .audience-pill { grid-column: 2; grid-row: 2; justify-self: start; margin: 6px 0 0; }
