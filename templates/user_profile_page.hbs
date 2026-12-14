@@ -1,44 +1,33 @@
 <section class="section hero hero-user-profile">
-  <div class="container">
-    <div class="row">
-      <div class="">
-      </div>
-    </div>
-    <div class="row">
-      <div>
+  <div class="container rd-profile-hero">
+    <div class="rd-profile-id">
+      <img class="rd-profile-avatar" src="{{user.avatar_url}}" alt="">
+      <div class="rd-profile-text">
         <h1 title="{{user.name}}" class="h1">
-            {{#if user.url}}
-              <a href="{{user.url}}" target="_zendesk_lotus" title="{{t 'open_user_in_support'}}">{{user.name}}</a>
-            {{else}}
-              {{user.name}}
-            {{/if}}
-          </h1>
+          {{#if user.url}}
+            <a href="{{user.url}}" target="_zendesk_lotus" title="{{t 'open_user_in_support'}}">{{user.name}}</a>
+          {{else}}
+            {{user.name}}
+          {{/if}}
+        </h1>
+        <div class="metadata-left">
+          {{#if last_activity_at}}
+            <span class="meta-data">{{t 'last_activity'}} {{date last_activity_at timeago=true}}</span>
+          {{else}}
+            <span class="meta-data">{{t 'no_activity_yet'}}</span>
+          {{/if}}
+          {{#if member_since}}
+            <span class="meta-data">{{t 'member_since'}} {{date member_since format='medium'}}</span>
+          {{/if}}
+        </div>
       </div>
     </div>
-    <div class="row">
-      <div class="col metadata-left">
-        {{#if last_activity_at}}
-          <span class="meta-data">{{t 'last_activity'}} {{date last_activity_at timeago=true}}</span>
-        {{else}}
-          <span class="meta-data">{{t 'no_activity_yet'}}</span>
-        {{/if}}
-        {{#if member_since}}
-          <span class="meta-data">{{t 'member_since'}} {{date member_since format='medium'}}</span>
-        {{/if}}
-      </div>
-      <div class="col metadata-right">
-        {{actions class='user-profile-actions split-button'}}
-        <div class="community-follow">{{subscribe}}</div>
-      </div>
+    <div class="metadata-right">
+      {{actions class='user-profile-actions split-button'}}
+      <div class="community-follow">{{subscribe}}</div>
     </div>
   </div>
 </section>
-
-
-
-
-
-
 
 <div class="profile-page panel-page">
 <div class="container">
@@ -119,7 +108,7 @@
 
                   {{#if activities}}
 
-                    <h2 class="profile-section-title">{{t 'activity_overview'}}</h2>
+                    <h2 class="profile-section-title rd-h2">Recent activity</h2>
 
                     <ul class="profile-activity-list">
                       
