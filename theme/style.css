@@ -7455,3 +7455,135 @@ section.hero-home .h1 {
   padding-top: 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.35);
 }
+
+/***** Refresh 1.7.0: home page (promoted, categories, products, headings, help strip) *****/
+/* Section headings: smaller, bolder, short gradient underline */
+.knowledge-base > h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 28px;
+}
+.knowledge-base > h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #515ba5, #58b78e);
+}
+#main-content > .section:first-of-type { padding-top: 40px; }
+
+/* Promoted articles: cards */
+.promoted-articles .articles-list .single-article .article-border {
+  height: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e6eaf3 !important;
+  border-radius: var(--refresh-radius);
+  padding: 24px !important;
+  box-shadow: var(--refresh-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.promoted-articles .articles-list .single-article .article-border:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--refresh-shadow-hover);
+}
+.promoted-articles .article-thumbnail { margin-bottom: 0; }
+.promoted-articles .article-thumbnail .article-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eceefa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.promoted-articles .article-thumbnail .article-icon img { width: 22px; height: auto; }
+
+/* Categories: always a grey band with white rounded cards, icon tile and arrow */
+#main-content .section:has(.categories) { background-color: #f1f5f9; }
+#main-content .section:has(.categories) .category-thumbnail {
+  align-items: center;
+  box-sizing: border-box;
+  background-color: #fff;
+  border-radius: var(--refresh-radius);
+  padding: 22px 64px 22px 22px;
+  box-shadow: 0 2px 10px rgba(20, 24, 60, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#main-content .section:has(.categories) .category-thumbnail:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--refresh-shadow-hover);
+}
+.categories .category-thumbnail .category-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #e3f4ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.categories .category-thumbnail .category-icon img { width: 26px; height: auto; }
+.categories .category-thumbnail::after {
+  content: "\f061";
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 400;
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eceefa;
+  color: var(--refresh-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Other products: tinted band, rounded cards, icon tile */
+#main-content .section:has(.promoted-products) { background-color: #f3f4fb; }
+.single-product .single-product-inner {
+  border: 1px solid #e6eaf3;
+  border-radius: var(--refresh-radius);
+  overflow: hidden;
+  box-shadow: var(--refresh-shadow);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.single-product .single-product-inner:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--refresh-shadow-hover);
+}
+.single-product .single-product-inner:before { height: 6px; }
+.single-product .single-product-inner .product-thumbnail { padding: 22px 24px 24px; }
+.single-product .single-product-inner .product-thumbnail .product-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #eceefa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.single-product .single-product-inner .product-thumbnail .product-icon img { width: 24px; height: auto; }
+
+/* "Can't find what you're looking for?" strip (home page) */
+.help-strip { padding: 56px 0 72px; text-align: center; }
+.help-strip h2 { font-size: 1.75rem; font-weight: 600; margin: 0 0 8px; }
+.help-strip p { margin: 0 0 24px; font-size: 1.0625rem; color: #4b5170; }
+.help-strip-buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.help-strip .button { border-radius: 999px; padding: 14px 28px; font-size: 0.9375rem; }
+.help-strip .button-secondary {
+  background: transparent;
+  color: var(--refresh-indigo);
+  border: 2px solid var(--refresh-indigo);
+  padding: 12px 26px;
+}
+.help-strip .button-secondary:hover, .help-strip .button-secondary:focus {
+  background: var(--refresh-indigo);
+  color: #fff;
+}
