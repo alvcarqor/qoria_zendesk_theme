@@ -9463,3 +9463,7 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-quick-path { font-size: 0.8125rem; color: #4a4655; font-weight: 500; }
 #new-request-form [data-garden-id="forms.input_hint"] { color: #4a4655; font-weight: 500; }
 @media (max-width: 767px) { .request-page .rd-request-layout { gap: 24px; } .rd-quick { flex-basis: 100%; } }
+
+/* Stage 14b: every hint/message element in the request form, not just forms.input_hint */
+#new-request-form [data-garden-id*="hint"], #new-request-form [data-garden-id*="message"] { color: #4a4655 !important; font-weight: 500 !important; }
+#new-request-form [aria-invalid="true"] ~ [data-garden-id*="message"] { color: var(--rd-rose) !important; }
