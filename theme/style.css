@@ -8609,3 +8609,10 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 
 /* Refresh 1.22.12: audience pill at the end of a search-as-you-type result title */
 zd-autocomplete .audience-pill-suggest { display: inline-flex; margin: 0 0 0 10px; vertical-align: middle; }
+
+/* Refresh 1.22.14: keyboard keys (<kbd>) and highlights (<mark>), per the Option B kit */
+.article-body kbd {
+  font-family: inherit; font-size: .85em; font-weight: 600; line-height: 1.4; white-space: nowrap;
+  background: #fff; color: inherit; border: 1px solid #cfd4e4; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px;
+}
+.article-body mark { background: #fff0d2; color: inherit; border-radius: 4px; padding: 0 4px; }
