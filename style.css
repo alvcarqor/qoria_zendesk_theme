@@ -7851,3 +7851,9 @@ body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 
   grid-column: 1 / -1; grid-row: 3; margin-top: 8px; font-size: 0.9375rem; line-height: 1.45; color: #4b5170;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
+
+/***** Refresh 1.11.2: link buttons keep their colour once the link has been visited (a:visited was turning white button text dark) *****/
+.button:visited { color: #0f172a; }
+.button-primary:visited, .button-primary:hover:visited { color: #fff; }
+.help-strip .button-secondary:visited { color: var(--refresh-indigo); }
+.help-strip .button-secondary:hover:visited, .help-strip .button-secondary:focus:visited { color: #fff; }
