@@ -9099,3 +9099,23 @@ body > main:has(.panel-page), body > main:has(.hero-error) { background: #f5f5f7
 .activities-page .activities-content h2, .profile-page .profile-section-title, .profile-page .profile-content h2 { margin-top: 0; font-weight: 700; font-size: 1.75rem; }
 .profile-activity-contribution, .profile-contribution { background: #f7f8fc; border: 0; padding: 20px 24px; margin: 12px 0 24px; }
 .activities-page .no-activities { background: #f7f8fc; border-radius: 4px; padding: 24px; }
+
+/* Stage 6d: flat tables and compact activity items */
+.activities-page article.requests *:not(button):not(.button):not(img), .profile-page article.profile *:not(button):not(.button):not(img) { box-shadow: none !important; }
+.activities-page article.requests { padding-bottom: 32px; margin-bottom: 0; }
+.activities-page .activities-content, .activities-page .activities-body { padding: 0; margin: 0; }
+.panel-page table { border-collapse: collapse; border-spacing: 0; width: 100%; }
+.panel-page table :is(thead, tbody, tr, th, td) { border-radius: 0 !important; }
+.panel-page table thead th { background: #eceefa; border: 0; border-bottom: 1.5px solid #d9d9df; padding: 14px 16px; }
+.panel-page table tbody tr, .panel-page table.table--striped tbody tr:nth-child(odd), .panel-page table.table--striped tbody tr:nth-child(even) { background: #fff !important; }
+.panel-page table tbody td { border: 0; border-bottom: 1.5px solid #f0f0f2; padding: 14px 16px; background: transparent; vertical-align: middle; }
+.panel-page table tbody tr:hover td { background: #e8ebf9; }
+.panel-page table a, .panel-page table a:visited { color: var(--rd-indigo); }
+.profile-activity { margin: 0; padding: 20px 0; border-bottom: 1.5px solid #f0f0f2; }
+.profile-activity:last-child { border-bottom: 0; }
+.profile-activity-header { margin-bottom: 10px; }
+.profile-activity-contribution, .profile-contribution { background: #f7f8fc; border: 0; border-left: 4px solid var(--rd-indigo); border-radius: 4px; padding: 14px 20px !important; margin: 0 0 0 48px; }
+.profile-contribution > *, .profile-contribution-header, .profile-contribution-body, .profile-contribution-title { margin-top: 0; margin-bottom: 6px; padding: 0; }
+.profile-contribution-title { font-size: 1.125rem; font-weight: 700; }
+.profile-contribution nav { margin: 0 0 6px; }
+.profile-contribution .meta-group { margin-top: 8px; }
