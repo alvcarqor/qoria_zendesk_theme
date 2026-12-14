@@ -8275,3 +8275,21 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
   background: #fff;
 }
 .request-detail-page .comment-fields .ck.ck-sticky-panel__content { border: 0; box-shadow: none; }
+
+/***** Refresh 1.18.5: request reply box - every divider the same pale colour, no side borders on the editor layers *****/
+.request-detail-page .comment-fields .ck.ck-editor,
+.request-detail-page .comment-fields .ck.ck-editor__top,
+.request-detail-page .comment-fields .ck.ck-editor__main,
+.request-detail-page .comment-fields .ck.ck-sticky-panel,
+.request-detail-page .comment-fields .ck.ck-sticky-panel__content,
+.request-detail-page .comment-fields .ck.ck-toolbar {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+}
+.request-detail-page .comment-fields .ck.ck-toolbar {
+  border-top-color: #dbe1ec !important;
+  border-bottom-color: #dbe1ec !important;
+}
+.request-detail-page .comment-attachments, .request-detail-page .comment-attachments * { border-color: #dbe1ec; }
+.request-detail-page .comment-attachments > * { border-bottom-width: 0; }
