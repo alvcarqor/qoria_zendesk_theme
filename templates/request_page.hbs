@@ -1,7 +1,20 @@
-<div class="container">
-  <div class="request-breadcrumbs">{{breadcrumbs}}</div>
+<section class="section hero hero-request">
+  <div class="container">
+    <div class="row">
+      <div class="">
+        {{breadcrumbs}}
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h1 title="{{request.subject}}" class="request-title h1">{{request.subject}}</h1>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h1 class="request-title">{{request.subject}}</h1>
+<div class="request-page request-detail-page panel-page">
+<div class="container">
 
   <div id="main-content" class="request-container">
     <section class="request-main">
@@ -264,4 +277,5 @@
       </div>
     </section>
   </div>
+</div>
 </div>
