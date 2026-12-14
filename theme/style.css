@@ -8461,8 +8461,6 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 
 /* code */
 .article-body pre:has(> code) { border-radius: 14px; background-color: #0f172a; color: #e2e8f0; }
-.article-body pre:has(> code) .code-copy-button { background-color: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 6px 14px; color: #e2e8f0; font-size: 0.75rem; font-weight: 600; top: 12px; right: 12px; }
-.article-body pre:has(> code) .code-copy-button:hover { background-color: rgba(255, 255, 255, 0.22); }
 .article-body :not(pre) > code { background: #eceefa; color: #2f3561; border: 0; border-radius: 6px; padding: 2px 7px; }
 
 /* description list (dt/dd pairs) as a two-column rounded grid, and the horizontal rule */
@@ -8476,3 +8474,34 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .article-body hr { border: 0; border-top: 1px solid #e5e9f2; margin: 2rem 0; }
 .article-body figure { margin: 20px 0; }
 .article-body pre:has(> code) > code { display: block; }
+
+/***** Refresh 1.22.1: code badge (language + copy), framed images, responsive tables, clickable images *****/
+/* the badge is added by highlightjs-badge.min.js once article_page.hbs passes it real options */
+.article-body pre:has(> code) { padding-top: 16px; }
+.article-body pre.code-badge-pre { padding-top: 48px; }
+.article-body pre.code-badge-pre .code-badge {
+  top: 10px; right: 12px; padding: 4px 6px 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); opacity: 1; align-items: center;
+}
+.article-body pre.code-badge-pre .code-badge:hover { background: rgba(255, 255, 255, 0.2); }
+.article-body pre.code-badge-pre .code-badge-language { color: #c7d2fe; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 6px; }
+.article-body pre.code-badge-pre .code-badge-copy-icon { color: #e2e8f0; font-size: 0.95rem; padding: 4px 8px; margin: 0; cursor: pointer; }
+.article-body pre.code-badge-pre .code-badge-copy-icon:hover { color: #fff; }
+
+/* Screenshot Studio frames are styled inline on the <img> itself (class qoria-frame): leave their look alone */
+.article-body figure img.qoria-frame { box-shadow: none; }
+.article-body p > img.qoria-frame { max-width: 100%; }
+
+/* responsive (scroll) tables sit in a div with overflow:auto, which would clip the shadow */
+.article-body .table-scroll { border-radius: 16px; }
+.article-body .table-scroll table:is(.wysiwyg-table, .table) { box-shadow: none; min-width: 640px; }
+
+/* clickable (lightbox) images: a visible "expand" button, stronger on hover */
+.article-body a.image-with-lightbox { position: relative; }
+.article-body a.image-with-lightbox::after {
+  content: "\f065"; font-family: "Font Awesome 6 Pro"; font-weight: 400; position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.95); color: #515ba5;
+  box-shadow: 0 2px 8px rgba(28, 29, 27, 0.25); font-size: 15px; opacity: 0.85; transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.article-body a.image-with-lightbox:hover::after { opacity: 1; transform: scale(1.08); }
+/* highlight.js paints the code area slate (#364255); let the navy card show through so the block is one colour */
+.article-body pre:has(> code) code.hljs, .article-body pre code.hljs { background: transparent; }
