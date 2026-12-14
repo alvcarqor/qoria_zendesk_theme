@@ -7729,3 +7729,64 @@ section.hero-home .h1 {
   box-shadow: 0 0 0 3px rgba(81, 91, 165, 0.22);
   outline: none;
 }
+
+/***** Refresh 1.10.0: category page (grey page, section panels with nested subsection cards, hero chips) *****/
+/* Hero: description, count chips, solid white search box */
+.hero-category .page-header-description { font-size: 1.125rem; max-width: 720px; line-height: 1.5; }
+.category-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
+.category-stats:empty { display: none; }
+.category-stats span {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.hero-category .search-transparent input[type=search] {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: 0 12px 40px rgba(20, 24, 60, 0.18);
+}
+/* Page: light grey, with a clear gap under the hero */
+#main-content .category-panels { background-color: #f1f5f9; padding-top: 64px; padding-bottom: 40px; }
+#main-content .category-panels .container.subcategories { padding-top: 0; padding-bottom: 28px; }
+/* Level 1: a section is a white panel */
+.section-panel {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--refresh-shadow);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.section-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px 20px; flex-wrap: wrap; }
+.section-panel-head h2 { margin: 0; font-size: 1.625rem; font-weight: 700; line-height: 1.2; }
+.section-panel-head h2 a { display: flex; align-items: center; gap: 16px; color: inherit; }
+.section-panel-head h2 a:hover { color: var(--refresh-indigo); text-decoration: none; }
+.section-panel-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--refresh-indigo);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+.section-panel-head .see-all-articles { width: auto; margin: 0; padding: 7px 16px; font-size: 0.875rem; }
+/* Thin line ties the subsection cards to their section */
+.section-panel-body { margin-left: 25px; padding-left: 29px; border-left: 2px solid #dfe3f3; display: flex; flex-direction: column; gap: 20px; }
+@media (max-width: 767px) {
+  .section-panel { padding: 20px; }
+  .section-panel-body { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+/* Level 2: subsections are tinted cards with a folder tile */
+.section-panel .subsection-card { background: #f4f6fb; border: 0; box-shadow: none; border-radius: 14px; padding: 18px; }
+.section-panel .subsection-head .category-icon { width: 38px; height: 38px; border-radius: 10px; margin-right: 12px; }
+.section-panel .subsection-head .category-icon i { color: #3aa57c; font-size: 18px; }
+/* Level 3: articles are white rows */
+.section-panel .subsection-article-link { background: #fff; border-radius: 10px; }
+.section-panel .subsection-article-link:hover { background: #eceefa; outline: 0; }
