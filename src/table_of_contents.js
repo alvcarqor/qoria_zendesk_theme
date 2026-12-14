@@ -48,26 +48,36 @@ document.addEventListener("DOMContentLoaded", function(event) {
             // Only headings that have a TOC entry; indexes must match tocAnchors
             const tocHeadings = headings.filter((h) => !h.classList.contains("no-toc"));
 
-            const obFunc = (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const index = tocHeadings.indexOf(entry.target);
-                        if (index === -1) return;
-                        tocAnchors.forEach((tab) => {
-                            tab.classList.remove("active", "current");
-                        });
-                        tocAnchors[index].classList.add("active", "current");
-                        mobileHeader.innerText = tocAnchors[index].innerText;
-                    }
-                })
+            // Scroll-spy: active item = last heading that has reached the top
+            // of the viewport (below the sticky header); at page bottom, the last one.
+            const SPY_OFFSET = 120;
+            let spyTicking = false;
+            let spyCurrent = -1;
+            const updateActive = () => {
+                spyTicking = false;
+                if (!tocHeadings.length) return;
+                let index = 0;
+                tocHeadings.forEach((h, i) => {
+                    if (h.getBoundingClientRect().top <= SPY_OFFSET) index = i;
+                });
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+                if (atBottom && window.scrollY > 0) index = tocHeadings.length - 1;
+                if (index === spyCurrent || !tocAnchors[index]) return;
+                spyCurrent = index;
+                tocAnchors.forEach((tab) => tab.classList.remove("active", "current"));
+                tocAnchors[index].classList.add("active", "current");
+                mobileHeader.innerText = tocAnchors[index].innerText;
             };
-            const obOption = {
-                rootMargin: "0px 0% -20%",
-                threshold: 1
+            const requestSpy = () => {
+                if (!spyTicking) {
+                    spyTicking = true;
+                    window.requestAnimationFrame(updateActive);
+                }
             };
-
-            const observer = new IntersectionObserver(obFunc, obOption);
-            tocHeadings.forEach((hTwo) => observer.observe(hTwo));
+            window.addEventListener("scroll", requestSpy, { passive: true });
+            window.addEventListener("resize", requestSpy);
+            window.addEventListener("hashchange", requestSpy);
+            updateActive();
             
             document.getElementById("tableOfContents").classList.remove("visibility-hidden");
         }
