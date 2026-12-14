@@ -9334,3 +9334,13 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-subcard { position: relative; padding-right: 44px; }
 .rd-subcard::after { content: "\2192"; position: absolute; right: 18px; top: 20px; font-weight: 700; color: #6b72a8; transition: transform .15s ease, color .15s ease; }
 .rd-subcard:hover::after { transform: translateX(3px); color: #1d1e1c; }
+
+/* Stage 9g: each category section sits in its own white panel */
+.rd-block { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); padding: 28px 32px 32px; gap: 20px; }
+.rd-block .rd-chip { background: #f5f5f7; box-shadow: none; }
+.rd-block .rd-subcard { background: #f7f8fc; box-shadow: none; }
+.rd-block .rd-subcard:hover { background: #fff; box-shadow: 0 10px 24px rgba(30, 24, 50, 0.12); }
+.rd-block .rd-rows { box-shadow: none; border-radius: 0; border-top: 1.5px solid #f0f0f2; background: transparent; margin: 0 -8px; }
+.rd-block .rd-rows li:last-child { border-bottom: 1.5px solid #f0f0f2; }
+.rd-main { gap: 28px; }
+@media (max-width: 767px) { .rd-block { padding: 20px 18px 22px; } }
