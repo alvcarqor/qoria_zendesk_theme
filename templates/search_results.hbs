@@ -265,3 +265,13 @@
   </div>
 </div>
 </div>
+
+<script>
+// Shorter update dates in the result cards: "Last updated 10 March 2026 at 11:46" becomes "10 Mar 2026".
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.search-results-list .meta-data'), function (el) {
+    var m = el.textContent.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (m) el.textContent = parseInt(m[1], 10) + ' ' + m[2].slice(0, 3) + ' ' + m[3];
+  });
+})();
+</script>
