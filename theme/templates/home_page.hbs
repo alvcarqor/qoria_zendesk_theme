@@ -1,5 +1,6 @@
 <h1 class="visibility-hidden">{{ help_center.name }}</h1>
 
+<div class="home-band">
 <section class="section hero hero-home" style="margin-bottom: 0;">
   <div class="container">
     <div class="row">
@@ -20,6 +21,7 @@
     </div>
   </div> 
 </section>
+</div>
 
 <div id="main-content">
 
@@ -84,6 +86,12 @@
                   <span class="category-title">{{name}}</span>
                   <span class="category-description">{{excerpt description}}</span>
                 </a>
+                {{#if sections}}
+                <ul class="category-chips">
+                  {{#each sections}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}
+                  <li class="category-chips-all"><a href="{{url}}">View all</a></li>
+                </ul>
+                {{/if}}
               </div>
             </div>
           </div>
