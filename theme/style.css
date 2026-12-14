@@ -7423,6 +7423,33 @@ section.hero-home .h1 {
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(20, 24, 60, 0.25);
 }
-/* Footer: links get a visible hover */
+/* Footer: bold links with an arrow, social icons in outlined circles, copyright under a divider */
 .footer a { text-underline-offset: 3px; }
 .footer a:hover { text-decoration: underline; }
+.footer hr { display: none; }
+.footer h6 { font-weight: 700; font-size: 1rem; }
+.footer h6 a:not(:has(i))::after {
+  content: "\f061";
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 400;
+  font-size: 0.85em;
+  margin-left: 8px;
+}
+.footer h6 a:has(i) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  transition: background-color 0.12s ease-in-out;
+}
+.footer h6 a:has(i):hover { background: rgba(255, 255, 255, 0.18); text-decoration: none; }
+.footer h6 a:has(i) i { margin: 0 !important; }
+.footer .copyright {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
