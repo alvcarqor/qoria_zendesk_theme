@@ -278,3 +278,42 @@ document.addEventListener('DOMContentLoaded', (event) => {
   if (tot) { var n = parseInt(tot.textContent, 10); if (!isNaN(n)) tot.textContent = n + (n === 1 ? ' comment' : ' comments'); }
 })();
 </script>
+
+<section class="section rd-related" id="rd-related" hidden>
+  <div class="container">
+    <div class="rd-sec-head"><span class="rd-bar" aria-hidden="true"></span><h2>Related articles</h2></div>
+    <div class="rd-related-grid" id="rd-related-grid"></div>
+  </div>
+</section>
+
+<script>
+// Related articles: other articles in the same section, via the Help Center API.
+(function () {
+  var box = document.getElementById('rd-related');
+  var m = location.pathname.match(/\/articles\/(\d+)/);
+  if (!box || !m || !window.fetch) return;
+  var aid = m[1];
+  var lang = document.documentElement.lang || 'en-us';
+  var base = '/api/v2/help_center/' + lang;
+  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); }
+  get(base + '/articles/' + aid + '.json').then(function (d) {
+    return get(base + '/sections/' + d.article.section_id + '/articles.json?per_page=8&sort_by=updated_at&sort_order=desc');
+  }).then(function (d) {
+    var list = (d.articles || []).filter(function (a) { return String(a.id) !== aid && !a.draft; }).slice(0, 3);
+    if (!list.length) return;
+    var grid = document.getElementById('rd-related-grid');
+    var crumbs = Array.prototype.map.call(document.querySelectorAll('.breadcrumbs li'), function (li) { return li.textContent.trim(); }).filter(Boolean);
+    var path = crumbs.slice(1, -1).join(' \u203A ');
+    list.forEach(function (a) {
+      var el = document.createElement('a');
+      el.className = 'rd-related-card';
+      el.href = a.html_url;
+      var t = document.createElement('span'); t.className = 'rd-related-title'; t.textContent = a.title;
+      el.appendChild(t);
+      if (path) { var p = document.createElement('span'); p.className = 'rd-related-path'; p.textContent = path; el.appendChild(p); }
+      grid.appendChild(el);
+    });
+    box.hidden = false;
+  }).catch(function () {});
+})();
+</script>
