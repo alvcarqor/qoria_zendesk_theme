@@ -8410,3 +8410,8 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .article-body .tabs .tab > :last-child { margin-bottom: 0; }
 /* a tab panel or accordion body that holds a table or callout: keep the inner frames flat */
 .article-body .tabs .tab .accordion { margin-bottom: 0; }
+
+/***** Refresh 1.21.1: tab panels fade in when switching (height animation is in script.js) *****/
+@keyframes tab-fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.article-body .tabs--switching > .tab:not(.is-hidden) { animation: tab-fade-in 250ms ease; }
+@media (prefers-reduced-motion: reduce) { .article-body .tabs--switching > .tab:not(.is-hidden) { animation: none; } }
