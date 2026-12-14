@@ -7938,3 +7938,9 @@ body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 
 .search-page .search-result-title a { color: var(--refresh-indigo); }
 .search-page .search-result-title a:visited { color: var(--refresh-indigo); }
 .search-page .no-results .action-prompt { margin-top: 12px; }
+
+/***** Refresh 1.12.1: search results spacing (sidebar padding was doubled, dead space under the list, softer audience button borders) *****/
+.search-page .search-results-sidebar .sidebar-section { padding: 0; background: transparent; }
+.search-page .search-results-list { margin-bottom: 0; }
+.search-page .search-results { align-content: flex-start; }
+.search-page .audience-filter-btn { border-width: 1px; }
