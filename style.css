@@ -7587,3 +7587,7 @@ section.hero-home .h1 {
   background: var(--refresh-indigo);
   color: #fff;
 }
+/* Promoted articles container: same side padding as Categories and Products (it carries the wider-gutter class) */
+@media (max-width: 1279px) {
+  .container.promoted-articles { padding-left: 8px; padding-right: 8px; }
+}
