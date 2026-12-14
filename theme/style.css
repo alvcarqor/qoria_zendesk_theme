@@ -9314,3 +9314,11 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-cta { font-size: 1rem; padding: 10px 22px; }
 .rd-strip { height: 4px; }
 .rd-section.rd-contact { padding-top: 48px; padding-bottom: 48px; }
+
+/* Stage 9d: contact band sits in the content column on the category page */
+.rd-page { padding-bottom: 72px; }
+.rd-contact-inline { margin-top: 8px; }
+.rd-contact-inline .rd-contact-row { padding: 28px 36px; }
+.rd-contact-inline .rd-contact-title { font-size: 1.5rem; }
+.rd-contact-inline .rd-cta { padding: 12px 26px; }
+.rd-contact-inline .rd-strip { height: 5px; }

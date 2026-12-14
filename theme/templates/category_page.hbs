@@ -80,23 +80,18 @@
           <a href="{{url}}" class="rd-more">Open {{name}} &rarr;</a>
         </section>
       {{/each}}
+      <div class="rd-contact-card rd-contact-inline">
+        <div class="rd-contact-row">
+          <span class="rd-contact-title">Can&rsquo;t find what you need?</span>
+          <div class="rd-contact-btns">
+            <a class="rd-cta" href="{{page_path 'new_request'}}">Submit a request</a>
+          </div>
+        </div>
+        <div class="rd-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
     </div>
   </div>
 </div>
-
-<section class="rd-section rd-contact">
-  <div class="container">
-    <div class="rd-contact-card">
-      <div class="rd-contact-row">
-        <span class="rd-contact-title">Can&rsquo;t find what you need?</span>
-        <div class="rd-contact-btns">
-          <a class="rd-cta" href="{{page_path 'new_request'}}">Submit a request</a>
-        </div>
-      </div>
-      <div class="rd-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    </div>
-  </div>
-</section>
 
 <script>
 // Side menu = jump-TOC. Empty sections are dropped from page and menu; colours are assigned to what is left,
