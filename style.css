@@ -7428,7 +7428,9 @@ section.hero-home .h1 {
 .footer a:hover { text-decoration: underline; }
 .footer hr { display: none; }
 .footer h6 { font-weight: 700; font-size: 1rem; }
-.footer h6 a:not(:has(i))::after {
+.footer .container { padding-top: 56px; }
+.footer h6 a:not(:has(i))::after,
+.footer ul > a > li > h6::after {
   content: "\f061";
   font-family: "Font Awesome 6 Pro";
   font-weight: 400;
