@@ -6439,6 +6439,12 @@ code.hljs {
 .search-results-list {
   margin-bottom: 25px;
 }
+/* .search-results is a flex row on desktop: without this a short list sits beside the heading, pushed right. */
+.search-results > .search-results-subheading,
+.search-results > .search-results-list {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
 .search-results-list > li {
   padding: 24px 0;
 }
