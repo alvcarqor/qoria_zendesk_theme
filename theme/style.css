@@ -9364,3 +9364,4 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-group .rd-row.subsection-article-link .internal-article-icon { color: #6b72a8; }
 .rd-group-foot { padding-left: 64px; }
 @media (max-width: 767px) { .rd-group-head { padding: 16px 18px; } .rd-group-name { font-size: 1.25rem; } .rd-group .rd-row.subsection-article-link { padding: 14px 16px; } }
+.rd-group-foot[hidden]{display:none}

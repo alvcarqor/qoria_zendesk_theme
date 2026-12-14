@@ -145,6 +145,12 @@
     if (items[g.id]) items[g.id].style.setProperty('--c', c);
     var shownRows = Math.min(g.querySelectorAll('.rd-rows li').length, 5);
     g.querySelectorAll('.rd-rows-short li').forEach(function (li, n) { if (n >= 5) li.hidden = true; });
+    var foot = g.querySelector('.rd-group-foot'), chip = g.querySelector('.rd-chip');
+    if (foot && chip) {
+      var total = parseInt(chip.textContent, 10) || 0;
+      var visible = Array.prototype.filter.call(g.querySelectorAll('.rd-rows li'), function (li) { return !li.hidden; }).length;
+      if (total && visible >= total) foot.hidden = true;
+    }
     var open = i === 0 || rows + shownRows <= 8;
     rows += shownRows;
     set(g, open);
