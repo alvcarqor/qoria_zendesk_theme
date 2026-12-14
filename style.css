@@ -8969,3 +8969,67 @@ zd-autocomplete [role="option"] { border-bottom: 1.5px solid #f0f0f2; color: #1d
 zd-autocomplete [role="option"]:hover, zd-autocomplete [role="option"][aria-selected="true"], zd-autocomplete [role="option"][data-selected="true"] { background: #e8ebf9 !important; }
 zd-autocomplete-title-multibrand { color: #1d1e1c !important; font-weight: 500; }
 zd-autocomplete-title-multibrand * { color: #1d1e1c !important; }
+
+/* ==========================================================================
+   Redesign 2.0.0 – stage 5 (submit a request, my requests, single request)
+   The form and the request list are drawn by Zendesk's bundles, so this is CSS only.
+   ========================================================================== */
+/* Dropdown: no dark left bar on the selected row */
+zd-autocomplete [role="option"] { border-left: 0 !important; box-shadow: none !important; }
+
+/* Hero (shared by the three pages) */
+section.hero-request { background: var(--rd-tint) !important; overflow: visible; padding: 36px 0 44px; margin-bottom: 0; }
+section.hero-request::before { display: none !important; }
+section.hero-request > .container { color: var(--rd-charcoal); }
+section.hero-request .h1 { position: relative; margin: 18px 0 0; padding-left: 24px; color: #1d1e1c; font-size: 2.875rem; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; background: none; text-shadow: none; }
+section.hero-request .h1::before { content: ""; position: absolute; left: 0; top: 0.1em; bottom: 0.1em; width: 8px; border-radius: 2px; background: var(--rd-indigo); }
+.request-detail-page ~ * .h1, section.hero-request:has(+ .request-detail-page) .h1 { font-size: 2.375rem; }
+.hero-request .breadcrumbs, .hero-request .breadcrumbs a, .hero-request .breadcrumbs li { color: #3d4266; font-size: 0.875rem; font-weight: 600; }
+.hero-request .breadcrumbs li:last-child, .hero-request .breadcrumbs li:last-child a { color: #1d1e1c; font-weight: 700; }
+.hero-request .breadcrumbs li + li::before { color: #6b72a8; opacity: 1; }
+
+/* Grey page */
+.request-page, section.hero-request + .bg-subtle { background-color: #f5f5f7; }
+body > main:has(.request-page), body > main:has(.hero-request) { background-color: #f5f5f7; }
+
+/* Submit a request: the form is one white card with a green top edge */
+.request-page .container.request { background: none; box-shadow: none; padding: 0; }
+.request-page #request-container { max-width: 800px; background: #fff; border-radius: 4px; border-top: 6px solid var(--rd-green); box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); padding: 36px 40px 40px; }
+#new-request-form [data-garden-id="forms.input"], #new-request-form [data-garden-id="dropdowns.combobox"], #new-request-form [data-garden-id="forms.faux_input"] {
+  background-color: #fff; border: 2px solid #d9d9df; border-radius: 4px;
+}
+#new-request-form [data-garden-id="forms.input"]:not(textarea) { min-height: 48px; }
+#new-request-form [data-garden-id="forms.input"]:focus, #new-request-form [data-garden-id="forms.input"]:focus-visible,
+#new-request-form [data-garden-id="dropdowns.combobox"]:focus-within, #new-request-form [data-garden-id="forms.faux_input"]:focus-within { border-color: var(--rd-indigo); box-shadow: 0 0 0 3px #e1e7ff; }
+#new-request-form [role="toolbar"] { background-color: #eceefa; border-radius: 4px 4px 0 0; }
+#new-request-form [contenteditable] { background-color: #fff; border-radius: 0 0 4px 4px; }
+#new-request-form label, #new-request-form [data-garden-id="forms.input_label"] { font-weight: 700; color: #1d1e1c; }
+#new-request-form [data-garden-id="forms.file_upload"] { border: 2px dashed #b9bee0; background: #f4f6ff; border-radius: 4px; color: #3d4266; font-weight: 600; }
+#new-request-form button[type="submit"] { background-color: var(--rd-green); border-color: var(--rd-green); color: var(--rd-charcoal); border-radius: 4px; min-height: 52px; padding: 0 36px; font-size: 1.0625rem; }
+#new-request-form button[type="submit"]:hover { background-color: var(--rd-green-dark); border-color: var(--rd-green-dark); }
+
+/* My requests: white panels, tinted table header, row hover */
+.requests-container .sidebar-section.request-filter-container, .requests-container article.requests { border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); }
+.requests-container table thead th, .requests-container [role="columnheader"] { background: #eceefa; color: #3d4266; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 0; }
+.requests-container table tbody tr { border-bottom: 1.5px solid #f0f0f2; }
+.requests-container table tbody tr:hover { background: #e8ebf9; }
+.requests-container table tbody td { border: 0; }
+.requests-container table a { color: #1d1e1c; font-weight: 700; }
+.requests-container aside.sidebar > div:first-of-type { border: 2px solid #d9d9df; border-radius: 4px; }
+.requests-container aside.sidebar > div:first-of-type:focus-within { border-color: var(--rd-indigo); }
+
+/* Single request: conversation card, buttons, details card */
+.request-detail-page .request-main, .request-detail-page .request-sidebar { border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); }
+.request-detail-page .request-sidebar { border-top: 6px solid var(--rd-mustard); }
+@media (min-width: 1024px) { .request-detail-page .request-sidebar { border-top: 6px solid var(--rd-mustard); } }
+.request-detail-page .comment-list > li + li { border-top: 1.5px solid #f0f0f2; }
+.request-detail-page .comment-body { font-size: 1.0625rem; line-height: 1.65; font-weight: 500; color: #334155; }
+.request-detail-page .comment-author, .request-detail-page .comment-author a { font-weight: 700; }
+.request-detail-page .request-details dt { font-weight: 700; color: #3d4266; }
+.request-detail-page .status-label { border-radius: 999px; font-weight: 700; }
+.request-detail-page .comment-show-container, .request-detail-page .comment-fields { border: 2px solid #d9d9df; border-radius: 4px; background: #fff; }
+.request-detail-page .comment-form-controls .button, .request-detail-page .comment-form-controls input[type=submit] { background-color: var(--rd-green); border-color: var(--rd-green); color: var(--rd-charcoal); border-radius: 4px; min-height: 52px; font-weight: 700; }
+.request-detail-page .comment-form-controls .button:hover { background-color: var(--rd-green-dark); border-color: var(--rd-green-dark); }
+.request-detail-page .mark-as-solved { background: #fff; border: 2px solid var(--rd-charcoal); color: #1d1e1c; border-radius: 4px; min-height: 52px; font-weight: 700; }
+.request-detail-page .mark-as-solved:hover { background: #e8ebf9; }
+@media (max-width: 767px) { section.hero-request .h1 { font-size: 2rem; } .request-page #request-container { padding: 24px 20px 28px; } }
