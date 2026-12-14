@@ -8833,7 +8833,8 @@ section.hero-article > .container { color: var(--rd-charcoal); }
 }
 .rd-article-section .article-sidebar { flex: 0 1 300px; min-width: 260px; max-width: none; margin: 0; position: static; }
 .rd-article-section .article-sidebar .sidebar-sticky { top: 24px; }
-.rd-article-section .article-sidebar .table-of-contents-container { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); }
+.rd-article-section .article-sidebar .sidebar-section { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); padding: 20px 16px 12px; }
+.rd-article-section .article-sidebar .table-of-contents-container { background: none; box-shadow: none; border-radius: 0; }
 .rd-article-section .article-container .search-container-mobile { flex: 1 1 100%; }
 
 /* Title + meta row */
@@ -8879,13 +8880,17 @@ section.hero-article > .container { color: var(--rd-charcoal); }
 /* ---- Components: square corners ---- */
 .article-body .callout, .article-body .callout.callout--dashed { border-radius: 4px; border: 1.5px solid #c9d1de; }
 .article-body .callout__title em { border-radius: 4px; }
-.article-body .callout--info { border-color: #9fd3e3; }
-.article-body .callout--success { border-color: #9fd8bb; }
-.article-body .callout--warning { border-color: #f0cf8a; }
-.article-body .callout--warning:has(.fa-star) { border-color: #bcc2e6; }
-.article-body .callout--danger { border-color: #f0aaaa; }
-.article-body .callout--attachment { border-color: #bcc2e6; }
-.article-body .callout--transparent { border-color: #c9d1de; }
+/* typed callouts: compound selectors so they beat .callout.callout--dashed above */
+.article-body .callout.callout--info { border-color: #9fd3e3; }
+.article-body .callout.callout--success { border-color: #9fd8bb; }
+.article-body .callout.callout--warning { border-color: #f0cf8a; }
+.article-body .callout.callout--warning:has(.fa-star) { border-color: #bcc2e6; }
+.article-body .callout.callout--danger { border-color: #f0aaaa; }
+.article-body .callout.callout--attachment { border-color: #bcc2e6; }
+.article-body .callout.callout--transparent { border-color: #c9d1de; }
+/* table hover: clearer row tint (same as the page row hover) */
+.article-body table.table--hover tbody tr:hover :is(td, th), .article-body .table--hover tbody tr:hover :is(td, th) { background: #e8ebf9; }
+.article-body .table--hover tbody tr :is(td, th) { transition: background-color 0.12s ease; }
 .article-body blockquote { border-radius: 4px; }
 .article-body .accordion__item { border-radius: 4px; }
 .article-body .tabs-menu .tabs-link, .article-body .tabs--colored-2 .tabs-menu .tabs-link { border-radius: 4px; }
