@@ -1,10 +1,13 @@
-/* Audience filter for the search results page.
- * Adds an "Audience" block to the results sidebar. Choosing an audience asks the Help Center search API for articles
- * that match the same search words AND carry the label "audience:<name>", and shows those instead of the normal list.
- * "All" puts the normal list back. Articles without an audience label are only ever shown under "All".
+/* Audience filter: a row of buttons under the search box (home page) and above the results (search page).
  *
- * Why the API and not just hiding results: Zendesk only renders one page of results, so hiding would miss matches
- * on later pages. The API is same-origin, so restricted articles follow the reader's own access.
+ *  - Home and other pages: picking an audience is remembered for the visit, and the search carries it to the results
+ *    page, which opens already filtered.
+ *  - Results page: picking an audience asks the Help Center search API for articles matching the same search words
+ *    AND carrying the label "audience:<name>", and shows those instead of the normal list. "All" puts the normal
+ *    list back. Articles with no audience label only appear under "All".
+ *
+ * Why the API and not hiding results: Zendesk only renders one page of results, so hiding would miss matches on
+ * later pages. The API is same-origin, so restricted articles follow the reader's own access.
  *
  * To change which audiences are offered, edit AUDIENCES below (the text after "audience:" on the label; matching
  * ignores case). It should list the same names as the portal's Audiences setting.
@@ -12,30 +15,66 @@
 (function () {
   var AUDIENCES = ["IT admins", "Teachers", "School leaders"];
   var PER_PAGE = 15;
-
-  if (!/\/search(\/|$|\?)/.test(location.pathname)) return;
+  var STORE = "qoriaAudience";
 
   var qs = new URLSearchParams(location.search);
+  var onResults = /\/search(\/|$|\?)/.test(location.pathname);
   var query = qs.get("query") || "";
-  if (!query) return;
   var localeMatch = /\/hc\/([^/]+)\//.exec(location.pathname);
   var locale = localeMatch ? localeMatch[1] : "";
+
+  function stored() { try { return sessionStorage.getItem(STORE) || ""; } catch (e) { return ""; } }
+  function store(v) { try { if (v) sessionStorage.setItem(STORE, v); else sessionStorage.removeItem(STORE); } catch (e) { /* private mode: fine */ } }
+  function known(name) {
+    var n = String(name || "").toLowerCase();
+    return AUDIENCES.filter(function (a) { return a.toLowerCase() === n; })[0] || "";
+  }
 
   var current = "";       // the audience chosen, "" = All
   var page = 1;
   var token = 0;          // bumped on every request so a slow, older answer can't overwrite a newer one
-  var original = null;    // the page as Zendesk rendered it, kept so "All" can put it back
-  var links = [];
+  var original = null;    // the results as Zendesk rendered them, kept so "All" can put them back
+  var rows = [];          // every button row on the page (there can be more than one)
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-
   /* The API wraps matched words in <em>. Keep only those tags; everything else stays escaped text. */
   function snippet(s) { return esc(s).replace(/&lt;(\/?)em&gt;/g, "<$1em>"); }
 
+  function addStyle() {
+    var s = document.createElement("style");
+    s.textContent =
+      ".audience-filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}" +
+      ".audience-filter-label{font-weight:600;margin-right:4px}" +
+      ".audience-filter-btn{padding:8px 18px;border-radius:999px;border:2px solid #c5cbd8;background:#fff;color:#14183c;font:inherit;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer}" +
+      ".audience-filter-btn:hover{border-color:#4a54a6}" +
+      ".audience-filter-btn:focus-visible{outline:3px solid #f2c464;outline-offset:2px}" +
+      ".audience-filter-btn[aria-pressed=true]{background:#4a54a6;border-color:#4a54a6;color:#fff}" +
+      ".audience-filter-note{margin:0 0 12px}";
+    document.head.appendChild(s);
+  }
+
+  /* ---- search forms: carry the choice, and say so in the box ---- */
+  function forms() { return document.querySelectorAll("form[role=search], form.search"); }
+  function syncForms() {
+    Array.prototype.forEach.call(forms(), function (f) {
+      var h = f.querySelector("input[name=audience]");
+      if (current) {
+        if (!h) { h = document.createElement("input"); h.type = "hidden"; h.name = "audience"; f.appendChild(h); }
+        h.value = current;
+      } else if (h && h.parentNode) h.parentNode.removeChild(h);
+      var box = f.querySelector("input[type=search], input[name=query]");
+      if (box) {
+        if (box.getAttribute("data-aud-ph") === null) box.setAttribute("data-aud-ph", box.getAttribute("placeholder") || "");
+        box.setAttribute("placeholder", current ? "Search articles for " + current : box.getAttribute("data-aud-ph"));
+      }
+    });
+  }
+
+  /* ---- results page ---- */
   function list() { return document.querySelector(".search-results-list"); }
   function heading() { return document.querySelector(".search-results-subheading"); }
   function zendeskPager() { return document.querySelector("nav.pagination, .pagination"); }
@@ -49,12 +88,21 @@
       (date ? '<div class="search-result-meta-container"><span class="meta-data">Last updated ' + esc(date) + "</span></div>" : "") +
       "</article></li>";
   }
-
   function removeMore() {
     var old = document.getElementById("audience-filter-more");
     if (old && old.parentNode) old.parentNode.removeChild(old);
   }
-
+  function ensureList() {
+    var ul = list();
+    if (ul) return ul;
+    /* A search with no results has no list: make one so an audience can still show matches. */
+    var host = document.getElementById("main-content") || document.querySelector(".search-results-container");
+    if (!host) return null;
+    ul = document.createElement("ul");
+    ul.className = "search-results-list";
+    host.appendChild(ul);
+    return ul;
+  }
   function restore() {
     token++;
     removeMore();
@@ -62,9 +110,8 @@
     if (original && ul) { ul.innerHTML = original.list; if (h) h.textContent = original.heading; }
     if (pager) pager.style.display = "";
   }
-
   function load(append) {
-    var ul = list(), h = heading();
+    var ul = ensureList(), h = heading();
     if (!ul) return;
     var mine = ++token;
     var url = "/api/v2/help_center/articles/search.json?query=" + encodeURIComponent(query) +
@@ -74,8 +121,7 @@
       .then(function (r) { if (!r.ok) throw new Error("search " + r.status); return r.json(); })
       .then(function (d) {
         if (mine !== token) return;
-        var results = d.results || [];
-        var html = results.map(resultHtml).join("");
+        var html = (d.results || []).map(resultHtml).join("");
         if (append) ul.insertAdjacentHTML("beforeend", html);
         else ul.innerHTML = html || '<li><p class="search-result-description">No articles for this audience match your search. Choose All to see every result.</p></li>';
         if (h) h.textContent = (d.count || 0) + (d.count === 1 ? " result" : " results") + " for “" + query + "”, for " + current;
@@ -97,73 +143,76 @@
         restore();
         mark("");
         var note = document.createElement("p");
-        note.className = "search-result-description";
+        note.className = "search-result-description audience-filter-note";
         note.textContent = "Couldn't apply the audience filter just now. Showing all results.";
         ul.parentNode.insertBefore(note, ul);
         setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 6000);
       });
   }
 
+  /* ---- the button rows ---- */
   function mark(value) {
     current = value;
-    links.forEach(function (a) {
-      var on = a.getAttribute("data-audience") === value;
-      a.classList.toggle("active", on);
-      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    store(value);
+    rows.forEach(function (row) {
+      Array.prototype.forEach.call(row.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-audience") === value ? "true" : "false");
+      });
     });
-    var u = new URL(location.href);
-    if (value) u.searchParams.set("audience", value); else u.searchParams.delete("audience");
-    history.replaceState(null, "", u.toString());
+    syncForms();
+    if (onResults) {
+      var u = new URL(location.href);
+      if (value) u.searchParams.set("audience", value); else u.searchParams.delete("audience");
+      history.replaceState(null, "", u.toString());
+    }
   }
-
   function choose(value) {
     if (value === current) return;
     mark(value);
+    if (!onResults || !query) return;
     page = 1;
     if (value) load(false); else restore();
   }
+  function makeRow() {
+    var row = document.createElement("div");
+    row.className = "audience-filter";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "Audience");
+    var label = document.createElement("span");
+    label.className = "audience-filter-label";
+    label.textContent = onResults ? "Audience:" : "I'm looking for help as:";
+    row.appendChild(label);
+    [""].concat(AUDIENCES).forEach(function (name) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "audience-filter-btn";
+      b.setAttribute("data-audience", name);
+      b.setAttribute("aria-pressed", "false");
+      b.textContent = name || "All";
+      b.addEventListener("click", function () { choose(name); });
+      row.appendChild(b);
+    });
+    rows.push(row);
+    return row;
+  }
 
   function build() {
-    var side = document.querySelector(".search-results-sidebar .sidebar-section");
-    var ul = list();
-    if (!side || !ul || side.querySelector(".audience-filter")) return;
-    original = { list: ul.innerHTML, heading: heading() ? heading().textContent : "" };
-
-    var section = document.createElement("section");
-    section.className = "filters-in-section audience-filter";
-    section.setAttribute("aria-labelledby", "filter-audience");
-    var title = document.createElement("h5");
-    title.className = "sidenav-title";
-    title.id = "filter-audience";
-    title.textContent = "Audience";
-    var items = document.createElement("ul");
-    items.className = "multibrand-filter-list";
-    section.appendChild(title);
-    section.appendChild(items);
-
-    [""].concat(AUDIENCES).forEach(function (name) {
-      var li = document.createElement("li");
-      var a = document.createElement("a");
-      a.className = "sidenav-item";
-      a.href = "#";
-      a.setAttribute("data-audience", name);
-      var span = document.createElement("span");
-      span.className = "sidenav-subitem filter-name";
-      span.textContent = name || "All";
-      a.appendChild(span);
-      a.addEventListener("click", function (e) { e.preventDefault(); choose(name); });
-      links.push(a);
-      li.appendChild(a);
-      items.appendChild(li);
-    });
-    side.insertBefore(section, side.firstChild);
-    mark("");
-
-    var wanted = qs.get("audience");
-    if (wanted) {
-      var hit = AUDIENCES.filter(function (n) { return n.toLowerCase() === wanted.toLowerCase(); })[0];
-      if (hit) choose(hit);
+    addStyle();
+    if (onResults) {
+      var container = document.querySelector(".search-results-container");
+      if (!container || !container.parentNode || !query) return; // nothing to filter without search words
+      if (list()) original = { list: list().innerHTML, heading: heading() ? heading().textContent : "" };
+      else if (heading()) original = { list: "", heading: heading().textContent };
+      container.parentNode.insertBefore(makeRow(), container);
+    } else {
+      var home = document.querySelector(".site-search");
+      if (!home) { current = known(stored()); syncForms(); return; }
+      home.appendChild(makeRow());
     }
+    var wanted = known(qs.get("audience")) || (onResults ? "" : known(stored()));
+    mark("");
+    if (wanted) choose(wanted);
+    else if (!onResults) syncForms();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
