@@ -78,16 +78,21 @@
 
   });
 
+  // Shrink the sticky header on scroll. Two thresholds (hysteresis): shrinking makes the page ~16px
+  // shorter, which can push scrollY back across a single threshold near the bottom of a short page
+  // and make the header flip on/off repeatedly (jitter).
   window.addEventListener('scroll', function() {
     const navbar = document.getElementById('headerInner');
-    const scrollThreshold = 200; 
+    if (!navbar) return;
+    const shrinkAbove = 220;
+    const growBelow = 120;
 
-    if (window.scrollY > scrollThreshold) {
+    if (window.scrollY > shrinkAbove) {
       navbar.classList.add('shrink');
-    } else {
+    } else if (window.scrollY < growBelow) {
       navbar.classList.remove('shrink');
     }
-  });
+  }, { passive: true });
 
   // announcement
   document.addEventListener('DOMContentLoaded', async function () {
