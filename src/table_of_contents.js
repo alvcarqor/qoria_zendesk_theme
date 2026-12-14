@@ -67,6 +67,14 @@ document.addEventListener("DOMContentLoaded", function(event) {
                 tocAnchors.forEach((tab) => tab.classList.remove("active", "current"));
                 tocAnchors[index].classList.add("active", "current");
                 mobileHeader.innerText = tocAnchors[index].innerText;
+                // Keep the active item visible inside a scrolling TOC (never scrolls the page)
+                if (tocContainer.scrollHeight > tocContainer.clientHeight) {
+                    const cRect = tocContainer.getBoundingClientRect();
+                    const aRect = tocAnchors[index].getBoundingClientRect();
+                    if (aRect.top < cRect.top || aRect.bottom > cRect.bottom) {
+                        tocContainer.scrollTop += (aRect.top - cRect.top) - (tocContainer.clientHeight - aRect.height) / 2;
+                    }
+                }
             };
             const requestSpy = () => {
                 if (!spyTicking) {

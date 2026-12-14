@@ -4970,6 +4970,15 @@ code.hljs {
   font-weight: 600;
   color: #000;
 }
+/* Long TOCs scroll inside the sticky sidebar instead of running off screen */
+.table-of-contents-container .table-of-contents {
+  max-height: calc(100vh - 300px);
+  max-height: calc(100dvh - 300px);
+  min-height: 120px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: relative;
+}
 /***** My activities *****/
 .my-activities-nav {
   background-color: rgb(242.25, 242.25, 242.25);
