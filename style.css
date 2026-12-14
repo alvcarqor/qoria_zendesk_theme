@@ -8220,3 +8220,14 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 
 /***** Refresh 1.18.1: avatars keep their proportions (a non-square photo was being squashed into the fixed square) *****/
 .user-avatar, .avatar img, .menu-profile-avatar, .comment-avatar img { object-fit: cover; object-position: center; }
+
+/***** Refresh 1.18.2: avatars in flex rows (reply box) must not be squeezed narrower than they are tall *****/
+.avatar, .comment-avatar { flex: 0 0 auto; }
+.avatar img, .comment-avatar img, .user-avatar {
+  flex: 0 0 auto;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+.comment-form .avatar { flex-shrink: 0; }
+.comment-form .comment-avatar img, .comment-form .avatar .user-avatar { width: 40px; height: 40px; }
