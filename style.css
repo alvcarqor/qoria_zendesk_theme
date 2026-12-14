@@ -7954,4 +7954,21 @@ section.hero-request { padding-bottom: 2rem; margin-bottom: 0; }
 section.hero-request + .bg-subtle { padding-top: 48px !important; padding-bottom: 56px; }
 body:has(.hero-request + .bg-subtle) .footer { margin-top: 0; }
 body > main:has(.hero-request) { background-color: #f1f5f9; }
-.requests-container > div, .requests-container > aside, .requests-container > section { border-radius: var(--refresh-radius); }
+
+/***** Refresh 1.13.1: My requests panels (Views / Filters / main list are white rounded panels like the other pages) *****/
+.requests-container { gap: 28px; align-items: flex-start; }
+.requests-container .sidebar-section.request-filter-container {
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+}
+.requests-container .sidebar .sidebar-contents { gap: 20px; }
+.requests-container .sidebar input[type=search],
+.requests-container .sidebar input[type=text] {
+  border-radius: var(--refresh-radius-sm);
+  background: #fff;
+}
+.requests-container article.requests {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+}
