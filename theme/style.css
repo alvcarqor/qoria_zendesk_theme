@@ -8434,10 +8434,15 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
   border-top: 0; border-bottom: 2px solid #515ba5; border-color: #515ba5 !important; border-width: 0 0 2px 0;
 }
 .article-body table:is(.wysiwyg-table, .table) tbody tr:first-child td { border-top: 0; }
-.article-body table:is(.wysiwyg-table, .table) tbody td:first-child { font-weight: 600; color: #2f3561; background: #f7f8fc; }
-.article-body table.table--striped tbody tr:nth-child(even) td:not(:first-child) { background: #fafbfe; }
-.article-body table.table--striped tbody tr:nth-child(odd) td:not(:first-child) { background: #fff; }
-.article-body table.table--hover tbody tr:hover td { background: #f4f6fb; }
+/* a header COLUMN is opt-in: the writer marks the first-column cells as header cells (<th> inside <tbody>) */
+.article-body table:is(.wysiwyg-table, .table) tbody th {
+  background: #f7f8fc; color: #2f3561; font-size: inherit; font-weight: 600; text-transform: none; letter-spacing: normal;
+  border-top: 1px solid #eef0f6; border-bottom: 0; border-width: 1px 0 0 0;
+}
+.article-body table:is(.wysiwyg-table, .table) tbody tr:first-child th { border-top: 0; }
+.article-body table.table--striped tbody tr:nth-child(even) td { background: #fafbfe; }
+.article-body table.table--striped tbody tr:nth-child(odd) td { background: #fff; }
+.article-body table.table--hover tbody tr:hover :is(td, th) { background: #f4f6fb; }
 .article-body .tabs .tab table:is(.wysiwyg-table, .table), .article-body .accordion__item-content table:is(.wysiwyg-table, .table) { box-shadow: none; }
 
 /* caption pills (tables and images): the portal paints them grey inline */
