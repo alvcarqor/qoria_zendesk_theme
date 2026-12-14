@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
   var m = location.pathname.match(/\/articles\/(\d+)/);
   if (!box || !m || !window.fetch) return;
   var aid = m[1];
-  var lang = document.documentElement.lang || 'en-us';
+  var lang = (document.documentElement.lang || 'en-gb').toLowerCase();
   var base = '/api/v2/help_center/' + lang;
   function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : Promise.reject(); }); }
   get(base + '/articles/' + aid + '.json').then(function (d) {
