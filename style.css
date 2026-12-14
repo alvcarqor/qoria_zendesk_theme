@@ -9486,3 +9486,12 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 /* Stage 15c: empty-state button is a button, not an underlined link, with air above it */
 .rd-empty .rd-cta, .rd-empty a.rd-cta:hover, .rd-empty a.rd-cta:visited { text-decoration: none !important; }
 .rd-empty .rd-cta { display: inline-block; margin-top: 18px; }
+
+/* Stage 16: search no-results matches the other empty states (mustard bar, centred, home link as a button) */
+.search-page .no-results { border-top: 6px solid var(--rd-mustard); padding: 40px 32px 44px; text-align: center; align-items: center; }
+.search-page .no-results .search-results-subheading { font-size: 1.375rem; font-weight: 700; color: #1d1e1c; margin: 0 0 10px; }
+.search-page .no-results .search-results-subheading a, .search-page .no-results .search-results-subheading a:visited { color: var(--rd-indigo); text-decoration: underline; text-underline-offset: 3px; }
+.search-page .no-results .action-prompt { margin: 0; font-size: 1.0625rem; line-height: 1.5; color: #4a4655; font-weight: 500; }
+.search-page .no-results .action-prompt + .action-prompt { margin-top: 22px; }
+.search-page .no-results .action-prompt a, .search-page .no-results .action-prompt a:visited { display: inline-block; background: var(--rd-green); color: #1d1e1c; font-weight: 700; border-radius: 4px; padding: 11px 22px; text-decoration: none; }
+.search-page .no-results .action-prompt a:hover { background: var(--rd-green-dark); }
