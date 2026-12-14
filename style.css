@@ -7944,3 +7944,7 @@ body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 
 .search-page .search-results-list { margin-bottom: 0; }
 .search-page .search-results { align-content: flex-start; }
 .search-page .audience-filter-btn { border-width: 1px; }
+
+/***** Refresh 1.12.2: short search pages (main has a 65vh minimum, so grey must fill it; "No results" panel full width) *****/
+body > main:has(.search-page) { background-color: #f1f5f9; }
+.search-page .no-results { flex: 1 1 100%; max-width: 100%; }
