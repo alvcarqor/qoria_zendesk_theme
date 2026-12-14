@@ -41,9 +41,21 @@
     return cache[id];
   }
 
+  /* Article id from a link. Search results link through a tracking address
+   * (/hc/xx/search/click?data=...) whose "data" holds the real article address, so unpack that first. */
   function idOf(href) {
-    var m = /\/articles\/(\d+)/.exec(href || "");
-    return m ? m[1] : null;
+    href = href || "";
+    var m = /\/articles\/(\d+)/.exec(href);
+    if (m) return m[1];
+    var d = /[?&]data=([^&]+)/.exec(href);
+    if (d) {
+      try {
+        var text = atob(decodeURIComponent(d[1]).split("--")[0]);
+        m = /\/articles\/(\d+)/.exec(text);
+        if (m) return m[1];
+      } catch (e) { /* not a link we can read: no pill */ }
+    }
+    return null;
   }
 
   function makePill(slug, large, extra) {
@@ -55,8 +67,8 @@
 
   /* Where the pill goes for each kind of article link. Each rule: link selector, then how to place the pill. */
   var RULES = [
-    { sel: "zd-autocomplete a[href*='/articles/']", place: function (a, p) { a.appendChild(p); }, extra: "audience-pill-suggest" },
-    { sel: ".search-results-list a[href*='/articles/']", place: function (a, p) {
+    { sel: "zd-autocomplete a[href]", place: function (a, p) { a.appendChild(p); }, extra: "audience-pill-suggest" },
+    { sel: ".search-results-list .search-result-title a", place: function (a, p) {
         var li = a.closest("li");
         if (li && li.querySelector(".audience-pill")) return;
         var h = a.closest(".search-result-title") || a.parentNode;
