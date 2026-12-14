@@ -65,9 +65,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
         <div class="rd-article-meta">
           <div class="metadata-left">
             {{#is article.created_at article.edited_at}}
-              <span class="meta-data">{{t 'updated'}} {{date article.created_at timeago=true}}</span>
+              <span class="meta-data">{{t 'updated'}} {{date article.created_at}}</span>
             {{else}}
-              <span class="meta-data">{{t 'updated'}} {{date article.edited_at timeago=true}}</span>
+              <span class="meta-data">{{t 'updated'}} {{date article.edited_at}}</span>
             {{/is}}
           </div>
           <div class="metadata-right">
@@ -243,8 +243,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
                   <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon far fa-chevron-down"></i>
                   <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon far fa-times"></i>
                 </button>
-                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-desktop">Table of contents</h4>
-                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-mobile" id="tocHeading">Table of contents</h4>
+                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-desktop">On this page</h4>
+                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-mobile" id="tocHeading">On this page</h4>
                 <div class="table-of-contents">
                 </div>
                 <div class="article-return-to-top">
@@ -271,3 +271,40 @@ document.addEventListener('DOMContentLoaded', (event) => {
     </div>
   </div>
 </section>
+
+<section class="section rd-related" id="rd-related" hidden data-article-id="{{article.id}}" data-section-id="{{article.section.id}}" data-path="{{article.category.name}} &rsaquo; {{article.section.name}}">
+  <div class="container">
+    <div class="rd-sec-head"><span class="rd-bar" aria-hidden="true"></span><h2>Related articles</h2></div>
+    <div class="rd-related-grid" id="rd-related-grid"></div>
+  </div>
+</section>
+
+<script>
+// Related articles: other articles in the same section, via the Help Center API.
+(function () {
+  var box = document.getElementById('rd-related');
+  if (!box || !window.fetch) return;
+  var aid = box.getAttribute('data-article-id'), sid = box.getAttribute('data-section-id');
+  if (!sid) return;
+  var lang = document.documentElement.lang || 'en-us';
+  fetch('/api/v2/help_center/' + lang + '/sections/' + sid + '/articles.json?per_page=8&sort_by=updated_at&sort_order=desc')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (d) {
+      var list = (d.articles || []).filter(function (a) { return String(a.id) !== aid && !a.draft; }).slice(0, 3);
+      if (!list.length) return;
+      var grid = document.getElementById('rd-related-grid');
+      var path = box.getAttribute('data-path');
+      list.forEach(function (a) {
+        var el = document.createElement('a');
+        el.className = 'rd-related-card';
+        el.href = a.html_url;
+        var t = document.createElement('span'); t.className = 'rd-related-title'; t.textContent = a.title;
+        var p = document.createElement('span'); p.className = 'rd-related-path'; p.innerHTML = path;
+        el.appendChild(t); el.appendChild(p);
+        grid.appendChild(el);
+      });
+      box.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
