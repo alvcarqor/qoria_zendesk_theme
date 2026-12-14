@@ -10,6 +10,8 @@ permissions:
 
 jobs:
   deploy:
+    # Safety: only ever deploy the live theme from main, even if this workflow is run by hand on another branch
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code

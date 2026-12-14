@@ -1,0 +1,28 @@
+name: Sync Redesign to Zendesk (second theme)
+# Builds the "staging-redesign" branch from the theme folder of redesign-v2.
+# Connect a SECOND theme in Zendesk to staging-redesign. The live theme follows "staging" and is not touched by this.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - redesign-v2
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/redesign-v2'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push Theme folder to staging-redesign Branch
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: theme
+          branch: staging-redesign
+          clean: true
