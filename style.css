@@ -8098,3 +8098,31 @@ body [role="listbox"] {
 .hero-error .button:visited { color: var(--refresh-indigo); }
 .hero-error .button:hover, .hero-error .button:focus { background: var(--refresh-indigo); color: #fff; }
 .hero-error .button:hover:visited { color: #fff; }
+
+/***** Refresh 1.16.0: Following page (hero ends cleanly, grey page, white rounded sidebar + list panels) *****/
+section.hero-activities { padding-bottom: 2rem; margin-bottom: 0; }
+.activities-page { background-color: #f1f5f9; padding-top: 48px; padding-bottom: 56px; }
+body > main:has(.activities-page) { background-color: #f1f5f9; }
+.activities-page .activities-container { gap: 28px; align-items: flex-start; }
+.activities-page .activities-sidebar .sidebar-section {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  padding: 28px;
+}
+.activities-page .activities-sidebar .filters-in-section + .filters-in-section { margin-top: 28px; }
+.activities-page .activities-sidebar .sidenav-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 8px; }
+.activities-page .activities-sidebar a.current,
+.activities-page .activities-sidebar a.active { background-color: #eceefa; border-radius: 10px; font-weight: 600; }
+.activities-page .activities-sidebar li a { border-radius: 10px; }
+.activities-page article.requests {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  margin-bottom: 0;
+}
+.activities-page .table--striped tbody tr:nth-child(odd) { background-color: #f4f6fb; }
+.activities-page .table--striped tbody tr:nth-child(even) { background-color: transparent; }
+.activities-page .table--striped td:first-child, .activities-page .table--striped th:first-child { border-radius: 12px 0 0 12px; }
+.activities-page .table--striped td:last-child, .activities-page .table--striped th:last-child { border-radius: 0 12px 12px 0; }
+.activities-page .subscriptions-subscribe button { width: auto; border-radius: 999px; padding: 12px 24px; }
