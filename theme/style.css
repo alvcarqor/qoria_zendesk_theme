@@ -9427,3 +9427,11 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .search-page .audience-filter { margin-top: -12px; margin-bottom: 22px; }
 .search-page .search-result-title { font-size: 1.1875rem; }
 .search-page .search-results-subheading { font-size: 1.125rem; font-weight: 600; color: #3d4266; }
+
+/* Stage 12b: pagination - green Next, white chips for the rest */
+.pagination { text-align: left; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 24px 0; }
+.pagination-next, .pagination-prev, .pagination-first, .pagination-last { display: inline-flex; }
+.pagination a.pagination-first-link, .pagination a.pagination-last-link, .pagination a.pagination-prev-link { background: #fff; color: #1d1e1c; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); border-radius: 4px; padding: 9px 16px; font-weight: 700; font-size: 1rem; min-height: 0; }
+.pagination a.pagination-next-link { background: var(--rd-green); color: #1d1e1c; border-radius: 4px; padding: 9px 20px; font-weight: 700; font-size: 1rem; min-height: 0; }
+.pagination a.pagination-next-link:hover { background: var(--rd-green-dark); color: #1d1e1c; }
+.pagination a.pagination-first-link:hover, .pagination a.pagination-last-link:hover, .pagination a.pagination-prev-link:hover { background: #e8ebf9; color: #1d1e1c; }
