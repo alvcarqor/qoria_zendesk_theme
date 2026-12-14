@@ -87,6 +87,9 @@
 // Side menu = jump-TOC. Empty sections are dropped from page and menu; colours are assigned to what is left,
 // so a block and its menu dot always match; the menu highlights the block being read.
 (function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-chip, .rd-subcard-count'), function (el) {
+    if (el.textContent.trim() === '1 articles') el.textContent = '1 article';
+  });
   var palette = ['#545ea0', '#71b591', '#ecbc40', '#b44e56', '#3e384b'];
   var blocks = Array.prototype.slice.call(document.querySelectorAll('.rd-block'));
   var items = {};

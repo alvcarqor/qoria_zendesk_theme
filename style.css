@@ -8808,3 +8808,93 @@ section.hero-category .h1::before { content: ""; position: absolute; left: 0; to
   .rd-row, .rd-group .rd-row { padding-left: 16px; padding-right: 16px; flex-wrap: wrap; }
   .rd-group-foot { padding-left: 16px; }
 }
+/* Short section/category pages: grey runs down to the footer */
+body > main:has(.rd-page) { background: #f5f5f7; }
+
+/* ==========================================================================
+   Redesign 2.0.0 – stage 3 (article page + article components)
+   Article = white card (title + meta + body + votes) beside a sticky aside (search, TOC, help card).
+   Components keep their Refresh classes; corners go square and callouts get a visible tinted border.
+   ========================================================================== */
+/* Hero: breadcrumbs only, tinted */
+section.hero-article { background: var(--rd-tint) !important; overflow: visible; padding: 28px 0; margin-bottom: 0; }
+section.hero-article::before { display: none !important; }
+section.hero-article > .container { color: var(--rd-charcoal); }
+.hero-article .breadcrumbs, .hero-article .breadcrumbs a, .hero-article .breadcrumbs li { color: #3d4266; font-size: 0.875rem; font-weight: 600; }
+.hero-article .breadcrumbs li:last-child, .hero-article .breadcrumbs li:last-child a { color: #1d1e1c; font-weight: 700; }
+.hero-article .breadcrumbs li + li::before { color: #6b72a8; opacity: 1; }
+
+/* Layout */
+.rd-article-section { background: #f5f5f7; padding: 40px 0 72px; }
+.rd-article-section .article-container { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; flex-direction: row; }
+.rd-article-section .article {
+  flex: 1 1 640px; min-width: 0; max-width: 800px; margin: 0; padding: 44px 52px 48px;
+  background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06);
+}
+.rd-article-section .article-sidebar { flex: 0 1 300px; min-width: 260px; max-width: none; margin: 0; position: static; }
+.rd-article-section .article-sidebar .sidebar-sticky { top: 24px; }
+.rd-article-section .article-sidebar .table-of-contents-container { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); }
+.rd-article-section .article-container .search-container-mobile { flex: 1 1 100%; }
+
+/* Title + meta row */
+.rd-article-head { display: flex; align-items: stretch; gap: 16px; }
+.rd-article-head .rd-bar { height: auto; align-self: stretch; background: var(--rd-indigo); }
+.rd-article-head .article-title { margin: 0; font-size: 2.5rem; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; color: #1d1e1c; background: none; padding: 0; text-shadow: none; }
+.rd-article-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; margin: 20px 0 28px; padding-bottom: 22px; border-bottom: 1.5px solid #f0f0f2; font-size: 0.875rem; font-weight: 600; color: #4a4655; }
+.rd-article-meta .meta-data { font-size: 0.875rem; font-weight: 600; border: 0; padding: 0; margin: 0; }
+.rd-article-meta .metadata-left { gap: 14px; flex-wrap: wrap; }
+
+/* Body text */
+.article-body p, .article-body li { font-size: 1.0625rem; line-height: 1.7; font-weight: 500; color: #2b2d3a; }
+.article-body a { color: #2f4a9e; text-decoration: underline; }
+.article-body h2 { font-weight: 700; letter-spacing: -0.01em; }
+
+/* Was this helpful? -> Yes / No buttons */
+.article-footer { margin-top: 44px; }
+.article-votes { border: 0; border-top: 1.5px solid #f0f0f2; padding: 28px 0 0; justify-content: flex-start; gap: 14px 20px; }
+.article-votes-question { font-size: 1.125rem; font-weight: 700; margin: 0; }
+.article-votes-controls { margin-top: 0; gap: 12px; }
+.article-votes .article-vote {
+  font-family: "Quicksand", system-ui, sans-serif; font-size: 0; font-weight: 700; transform: none; margin: 0;
+  background: #fff; color: #1d1e1c; border: 2px solid #d9d9df; border-radius: 4px; padding: 9px 22px; min-height: 44px; cursor: pointer;
+}
+.article-votes .article-vote::before { content: none; }
+.article-votes .article-vote-up::after { content: "Yes"; font-size: 0.9375rem; }
+.article-votes .article-vote-down::after { content: "No"; font-size: 0.9375rem; }
+.article-votes .article-vote:hover, .article-votes .article-vote:focus { background: #e8ebf9; border-color: var(--rd-indigo); color: #1d1e1c; }
+.article-votes .article-vote-voted { background: #e6f3ec; border-color: var(--rd-green); font-weight: 700; }
+
+/* Help card in the aside */
+.rd-help-card { background: #fff; border-radius: 4px; border-top: 6px solid var(--rd-mustard); box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.rd-help-title { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.rd-help-card .button { align-self: flex-start; }
+
+@media (max-width: 767px) {
+  .rd-article-section .article-container { flex-direction: column; }
+  .rd-article-section .article { padding: 24px 20px 28px; flex-basis: auto; width: 100%; }
+  .rd-article-section .article-sidebar { order: -1; width: 100%; }
+  .rd-article-head .article-title { font-size: 1.875rem; }
+}
+
+/* ---- Components: square corners ---- */
+.article-body .callout, .article-body .callout.callout--dashed { border-radius: 4px; border: 1.5px solid #c9d1de; }
+.article-body .callout__title em { border-radius: 4px; }
+.article-body .callout--info { border-color: #9fd3e3; }
+.article-body .callout--success { border-color: #9fd8bb; }
+.article-body .callout--warning { border-color: #f0cf8a; }
+.article-body .callout--warning:has(.fa-star) { border-color: #bcc2e6; }
+.article-body .callout--danger { border-color: #f0aaaa; }
+.article-body .callout--attachment { border-color: #bcc2e6; }
+.article-body .callout--transparent { border-color: #c9d1de; }
+.article-body blockquote { border-radius: 4px; }
+.article-body .accordion__item { border-radius: 4px; }
+.article-body .tabs-menu .tabs-link, .article-body .tabs--colored-2 .tabs-menu .tabs-link { border-radius: 4px; }
+.article-body .tabs .tab { border-radius: 4px; }
+.article-body table:is(.wysiwyg-table, .table), .article-body .table-scroll { border-radius: 4px; }
+.article-body figure img, .article-body img.image-with-shadow, .article-body img.image-with-border { border-radius: 4px; }
+.article-body pre:has(> code) { border-radius: 4px; }
+.article-body :not(pre) > code, .article-body kbd { border-radius: 4px; }
+[dir=ltr] .article-body ol.list-colored > li { border-radius: 4px; }
+[dir=ltr] .article-body ol.list-colored > li::before { border-radius: 4px; }
+.article-body iframe, .article-body .embed-wrapper iframe { border-radius: 4px; }
+[dir=ltr] .article-body .callout { border-left-width: 1.5px; }

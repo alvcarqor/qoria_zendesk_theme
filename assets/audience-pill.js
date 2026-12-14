@@ -157,7 +157,7 @@
       title.setAttribute("data-aud", "1");
       audienceFor(self).then(function (slug) {
         if (!slug) return;
-        var meta = document.querySelector(".hero-article .metadata-left");
+        var meta = document.querySelector(".article .metadata-left, .hero-article .metadata-left");
         if (meta) meta.appendChild(makePill(slug, true, "audience-pill-meta"));
         else title.parentNode.insertBefore(makePill(slug, true, "audience-pill-large"), title);
       });
