@@ -7355,3 +7355,6 @@ zd-summary-block {
 /* Pill sits on the title line in tiles and promoted articles; description drops to its own line */
 a.article-link .article-title, a.category-link .category-title { display: inline-block; margin-right: 8px; vertical-align: middle; }
 a.article-link .article-description, a.category-link .category-description { display: block; }
+/* Higher specificity than the thumbnail rules so the pill really sits on the title line */
+.article-thumbnail .article-copy a.article-link .article-title, .category-thumbnail .category-copy a.category-link .category-title { display: inline-block; margin-right: 8px; vertical-align: middle; width: auto; max-width: calc(100% - 1.5em); }
+.article-thumbnail .article-copy a.article-link .article-description, .category-thumbnail .category-copy a.category-link .category-description { display: block; }
