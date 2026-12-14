@@ -8300,3 +8300,65 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .activities-page .contributions-table th { border-bottom: 0; font-weight: 600; }
 .activities-page .contributions-table td:not(:first-child), .activities-page .contributions-table th:not(:first-child) { white-space: nowrap; }
 .activities-page .no-activities { margin: 0; padding: 24px; background: #f4f6fb; border-radius: 12px; }
+
+/***** Refresh 1.20.0: article body stage 1 - headings, lists, callouts, blockquote (theme CSS only, portal classes unchanged) *****/
+.article-body h1 { font-size: 2.125rem; font-weight: 600; line-height: 1.2; margin: 0.5rem 0 0.9rem; }
+.article-body h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.25; margin: 2.25rem 0 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e5e9f2; }
+.article-body h3 { font-size: 1.3rem; font-weight: 600; color: #2f3561; margin: 1.75rem 0 0.6rem; }
+.article-body h4 { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #515ba5; margin: 1.5rem 0 0.5rem; }
+.article-body > h2:first-child, .article-body > h3:first-child { margin-top: 0; }
+
+/* plain lists: keep native markers (accessible), recolour by level */
+.article-body ul > li::marker { color: #53b88f; }
+.article-body ul ul { list-style-type: circle; }
+.article-body ul ul > li::marker { color: #515ba5; }
+.article-body ul ul ul { list-style-type: square; }
+.article-body ul ul ul > li::marker { color: #94a3b8; }
+.article-body ol > li::marker { color: #515ba5; font-weight: 700; }
+.article-body li { margin: 6px 0; }
+
+.article-body ul.list-bullet, .article-body ol.list-colored { list-style: none; padding-left: 0; margin-left: 0; }
+/* styled numbered list (portal: ol.list-colored) = step rows with a number tile */
+[dir=ltr] .article-body ol.list-colored > li { border: 1px solid #e5e9f2; border-radius: 12px; padding: 10px 16px 10px 54px; margin: 9px 0; }
+[dir=ltr] .article-body ol.list-colored > li::before {
+  content: counter(list); left: 14px; top: 11px; width: 28px; height: 28px; border-radius: 9px;
+  background: #515ba5; color: #fff; text-align: center; line-height: 28px; font-size: 0.875rem; font-weight: 700;
+}
+.article-body ol.list-colored > li > ol, .article-body ol.list-colored > li > ul { margin: 6px 0 0 4px; }
+
+/* styled check list (portal: ul.list-bullet) = green check circle */
+[dir=ltr] .article-body ul.list-bullet > li { padding-left: 34px; margin-bottom: 10px; }
+[dir=ltr] .article-body ul.list-bullet > li::before { color: #1c7c54; font-size: 1.15em; top: 0.05em; }
+
+/* callouts: white card, soft shadow, tinted icon tile (the Font Awesome <em> in the title becomes the tile) */
+.article-body .callout.callout--dashed, .article-body .callout {
+  position: relative; border: 0; border-radius: 16px; background-color: #fff; color: #334155;
+  box-shadow: 0 4px 16px rgba(28, 29, 27, 0.1); padding: 16px 18px 16px 72px; margin: 24px 0; min-height: 70px;
+}
+[dir=ltr] .article-body .callout { border-left: 0; }
+.article-body .callout__title { font-size: 1.0625rem; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+.article-body .callout__title strong { font-weight: 700; }
+.article-body .callout__title em {
+  position: absolute; left: 18px; top: 16px; width: 38px; height: 38px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 0; line-height: 0; background: #eceefa; color: #515ba5;
+}
+.article-body .callout__title em::before { font-size: 18px; line-height: 1; }
+.article-body .callout--info .callout__title em { background: #d8f1f8; color: #0a6b80; }
+.article-body .callout--warning .callout__title em { background: #fff0d2; color: #9a5b00; }
+.article-body .callout--warning:has(.fa-star) .callout__title em { background: #eceefa; color: #515ba5; }
+.article-body .callout--danger .callout__title em { background: #fde2e2; color: #b42323; }
+.article-body .callout--success .callout__title em { background: #d9f4e7; color: #1c7c54; }
+.article-body .callout--transparent .callout__title em { background: #eef1f6; color: #475569; }
+.article-body .callout--attachment .callout__title em { background: #e8eaf6; color: #515ba5; }
+.article-body .callout p { color: inherit; }
+.article-body .callout .callout__title { color: #0f172a; }
+.article-body .callout > p:last-child:has(> br:only-child) { display: none; }
+.article-body .tabs .tab .callout, .article-body .accordion__item-content .callout { box-shadow: none; border: 1px solid #e5e9f2; }
+
+/* blockquote: soft card with a quote mark */
+.article-body blockquote {
+  position: relative; border: 0; border-radius: 16px; background: #f4f6fb; box-shadow: none; color: #334155;
+  padding: 18px 22px 8px 58px; margin: 20px 0;
+}
+.article-body blockquote::before { content: "\201C"; position: absolute; left: 20px; top: 6px; font-size: 52px; line-height: 1; color: #515ba5; font-weight: 700; }
+.article-body blockquote > :last-child { margin-bottom: 8px; }
