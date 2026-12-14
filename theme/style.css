@@ -7824,3 +7824,30 @@ section.hero-home .h1 {
 #main-content .section .subcategories .section-panel .category-thumbnail:hover { background-color: #eef0f9; }
 .section-panel .subcategories .category-icon i,
 .section-panel .category-thumbnail .category-icon i { color: #3aa57c; font-size: 20px; }
+
+/***** Refresh 1.11.1: panel headings, article cards (title / pill / excerpt stacked, lock beside the title), footer gap *****/
+.section-panel-head h2 { display: flex; align-items: center; gap: 16px; }
+/* Grey pages run right down to the footer (the footer has a white 60px margin above it) */
+body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 0; }
+/* Article cards: icon top-left, text stacked */
+#main-content .section .subcategories .article-cards .category-thumbnail,
+#main-content .section .subcategories .section-direct-articles .category-thumbnail { align-items: flex-start; }
+.article-cards a.category-link, .section-direct-articles a.category-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: start;
+}
+.article-cards a.category-link .category-title, .section-direct-articles a.category-link .category-title {
+  grid-column: 1; grid-row: 1; margin: 0; font-size: 1.0625rem; line-height: 1.3;
+}
+.article-cards a.category-link .internal-article-icon, .section-direct-articles a.category-link .internal-article-icon {
+  grid-column: 2; grid-row: 1; margin: 3px 0 0;
+}
+.article-cards a.category-link .audience-pill, .section-direct-articles a.category-link .audience-pill {
+  grid-column: 1 / -1; grid-row: 2; justify-self: start; margin: 8px 0 0;
+}
+.article-cards a.category-link .category-description, .section-direct-articles a.category-link .category-description {
+  grid-column: 1 / -1; grid-row: 3; margin-top: 8px; font-size: 0.9375rem; line-height: 1.45; color: #4b5170;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
