@@ -7364,3 +7364,65 @@ a.article-link .article-description, a.category-link .category-description { dis
 /* Higher specificity than the thumbnail rules so the pill really sits on the title line */
 .article-thumbnail .article-copy a.article-link .article-title, .category-thumbnail .category-copy a.category-link .category-title { display: inline-block; margin-right: 8px; vertical-align: middle; width: auto; max-width: calc(100% - 1.5em); }
 .article-thumbnail .article-copy a.article-link .article-description, .category-thumbnail .category-copy a.category-link .category-description { display: block; }
+
+/***** Refresh 1.6.0: shared foundation (colours, corners, shadows, focus, buttons, search, hero, footer) *****/
+:root {
+  --refresh-indigo: #515ba5;
+  --refresh-indigo-dark: #454D8C;
+  --refresh-radius: 16px;
+  --refresh-radius-sm: 12px;
+  --refresh-shadow: 0 4px 18px rgba(20, 24, 60, 0.08);
+  --refresh-shadow-hover: 0 14px 32px rgba(20, 24, 60, 0.14);
+}
+/* Keyboard focus: one visible ring everywhere (inputs keep their own style below) */
+a:focus-visible, button:focus-visible, [role=button]:focus-visible, summary:focus-visible {
+  outline: 3px solid #f2c464;
+  outline-offset: 2px;
+}
+/* Buttons: rounder, same colours */
+.button, .button-primary, .button-outline, .pagination-next-link, .pagination-prev-link, .pagination-first-link, .pagination-last-link,
+.search input[type=submit], .comment-form-controls input[type=submit], .article-subscribe button, .section-subscribe button,
+.subscriptions-subscribe button, .community-follow button, .split-button button, .requests-table-toolbar .organization-subscribe button {
+  border-radius: var(--refresh-radius-sm);
+}
+/* Search box: rounded, clear focus ring (replaces the thin coloured border) */
+.search input[type=search] {
+  border-radius: var(--refresh-radius-sm);
+  transition: box-shadow 0.12s ease-in-out, border-color 0.12s ease-in-out;
+}
+.search input[type=search]:focus {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px rgba(81, 91, 165, 0.22);
+  outline: none;
+}
+/* Home search: Search button is the main action */
+.search-home input[type=submit] {
+  background-color: var(--refresh-indigo);
+  color: #fff;
+}
+.search-home input[type=submit]:hover, .search-home input[type=submit]:focus, .search-home input[type=submit]:active {
+  background-color: var(--refresh-indigo-dark);
+  color: #fff;
+}
+/* Home: search card softer and rounded */
+.site-search {
+  border-radius: var(--refresh-radius);
+  box-shadow: 0 12px 40px rgba(20, 24, 60, 0.12) !important;
+}
+/* Home hero: dark fade at the bottom of the photo, title bar with rounded corners */
+section.hero-home { position: relative; }
+section.hero-home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 24, 60, 0.45), rgba(20, 24, 60, 0) 65%);
+  pointer-events: none;
+}
+section.hero-home > .container { position: relative; z-index: 1; }
+section.hero-home .h1 {
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(20, 24, 60, 0.25);
+}
+/* Footer: links get a visible hover */
+.footer a { text-underline-offset: 3px; }
+.footer a:hover { text-decoration: underline; }
