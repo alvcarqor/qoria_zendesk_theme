@@ -102,13 +102,23 @@
                 {{/each}}
               </ul>
             {{/if}}
-            <div class="rd-group-foot"><a href="{{url}}" class="rd-more">Open {{name}} &rarr;</a></div>
+            <div class="rd-group-foot"><a href="{{url}}" class="rd-more">{{#if article_count}}See all {{article_count}} articles{{else}}Open {{name}}{{/if}} &rarr;</a></div>
           </div></div>
         </div>
       {{/each}}
 
       {{pagination "section.sections"}}
       {{pagination "section.articles"}}
+
+      <div class="rd-contact-card rd-contact-inline">
+        <div class="rd-contact-row">
+          <span class="rd-contact-title">Can&rsquo;t find what you need?</span>
+          <div class="rd-contact-btns">
+            <a class="rd-cta" href="{{page_path 'new_request'}}">Submit a request</a>
+          </div>
+        </div>
+        <div class="rd-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
     </div>
   </div>
 </div>
@@ -118,6 +128,10 @@
 (function () {
   Array.prototype.forEach.call(document.querySelectorAll('.rd-chip, .rd-subcard-count'), function (el) {
     if (el.textContent.trim() === '1 articles') el.textContent = '1 article';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-row-date'), function (el) {
+    var m = el.textContent.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (m) el.textContent = parseInt(m[1], 10) + ' ' + m[2].slice(0, 3) + ' ' + m[3];
   });
   var palette = ['#545ea0', '#71b591', '#ecbc40', '#b44e56', '#3e384b'];
   var groups = Array.prototype.slice.call(document.querySelectorAll('.rd-group'));
