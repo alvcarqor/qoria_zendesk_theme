@@ -1,0 +1,144 @@
+<section class="section hero hero-category">
+  <div class="container">
+    <div class="row">
+      <div class="">
+        {{breadcrumbs}}
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h1 title="{{category.name}}" class="category-title h1">{{category.name}}</h1>
+        {{#if category.description}}
+          <p class="page-header-description">{{category.description}}</p>
+        {{/if}}
+        <div class="category-stats"></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col">
+        {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="main-content">
+  <!-- sections: one white panel each; subsection cards and article rows nest inside -->
+  <section class="section category-panels">
+    {{#each sections}}
+      {{#if sections }}
+        <div class="container knowledge-base subcategories">
+          <div class="section-panel">
+            <div class="section-panel-head">
+              <h2><a href="{{url}}"><span class="section-panel-icon"><i class="far fa-folder-open" aria-hidden="true"></i></span><span>{{name}}</span></a></h2>
+              <a href="{{url}}" class="see-all-articles">Show all</a>
+            </div>
+            <div class="section-panel-body">
+              <div class="categories-list row row-cols-md-3 subsection-cards">
+                {{#each sections}}
+                  <div class="single-category">
+                    <div class="subsection-card bg-subtle">
+                      <a href="{{url}}" class="subsection-head">
+                        <span class="category-icon"><i class="far fa-folder" aria-hidden="true"></i></span>
+                        <span class="category-title">{{name}}</span>
+                      </a>
+                      {{#if articles}}
+                        <ul class="subsection-articles">
+                          {{#each articles}}
+                            <li>
+                              <a href="{{url}}" class="subsection-article-link" title="{{title}}">
+                                <i class="fa far fa-file-alt subsection-article-icon" aria-hidden="true"></i>
+                                <span class="subsection-article-title">{{title}}</span>
+                                {{#if internal}}
+                                  <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>
+                                {{/if}}
+                              </a>
+                            </li>
+                          {{/each}}
+                        </ul>
+                      {{/if}}
+                    </div>
+                  </div>
+                {{/each}}
+              </div>
+
+              {{#if articles}}
+                <div class="categories-list row row-cols-md-3 section-direct-articles">
+                  {{#each articles}}
+                    <div class="single-category {{#if promoted}} article-promoted{{/if}}">
+                      <div class="category-thumbnail bg-subtle">
+                        <div class="category-icon">
+                          <img src="{{../../settings.promoted_icon}}">
+                        </div>
+                        <div class="category-copy">
+                          <a href="{{url}}" class="category-link">
+                            <span class="category-title{{#if internal}} category-title-internal{{/if}}">{{title}}</span>
+                            {{#if internal}}
+                              <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>
+                            {{/if}}
+                            <span class="category-description">{{excerpt snippet}}</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  {{/each}}
+                </div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+      {{else}}
+          {{#if articles}}
+            <div class="container knowledge-base subcategories">
+              <div class="section-panel">
+                <div class="section-panel-head">
+                  <h2><a href="{{url}}"><span class="section-panel-icon"><i class="far fa-folder-open" aria-hidden="true"></i></span><span>{{name}}</span></a></h2>
+                  <a href="{{url}}" class="see-all-articles">Show all</a>
+                </div>
+                <div class="section-panel-body">
+                  <div class="categories-list row row-cols-md-3 section-direct-articles">
+                    {{#each articles}}
+                      <div class="single-category {{#if promoted}} article-promoted{{/if}}">
+                        <div class="category-thumbnail bg-subtle">
+                          <div class="category-icon">
+                            <img src="{{../../settings.promoted_icon}}">
+                          </div>
+                          <div class="category-copy">
+                            <a href="{{url}}" class="category-link">
+                              <span class="category-title{{#if internal}} category-title-internal{{/if}}">{{title}}</span>
+                              {{#if internal}}
+                                <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>
+                              {{/if}}
+                              <span class="category-description">{{excerpt snippet}}</span>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    {{/each}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          {{/if}}
+      {{/if}}
+    {{/each}}
+  </section>
+</div>
+
+<script>
+// Hero chips: how many sections and subsections the page shows. Counted from the page, so they always match it.
+(function () {
+  var box = document.querySelector('.category-stats');
+  if (!box) return;
+  var parts = [
+    [document.querySelectorAll('.section-panel').length, 'section', 'sections'],
+    [document.querySelectorAll('.subsection-card').length, 'subsection', 'subsections']
+  ];
+  parts.forEach(function (p) {
+    if (!p[0]) return;
+    var chip = document.createElement('span');
+    chip.textContent = p[0] + ' ' + (p[0] === 1 ? p[1] : p[2]);
+    box.appendChild(chip);
+  });
+})();
+</script>

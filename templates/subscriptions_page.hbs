@@ -1,0 +1,106 @@
+<section class="section hero hero-activities">
+  <div class="container">
+    <div class="row">
+      <div class="">
+        {{breadcrumbs}}
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h1 title="{{t 'following'}}" class="following-title h1">{{t 'following'}}</h1>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="activities-page panel-page">
+<div class="container">
+  <div class="activities-container" id="activities-container">
+    <aside class="activities-sidebar sidebar" aria-labelledby="section-activities-title">
+      <div class="sidebar-sticky activity-filter-container sidebar-contents">
+        <div class="sidebar-section">
+          <section class="filters-in-section collapsible-sidebar" aria-labelledby="activities">
+            <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="">
+              <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon far fa-chevron-down"></i>
+              <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon far fa-times"></i>
+            </button>
+            
+            <h4 class="collapsible-sidebar-title sidenav-title" id="activities">Activities</h4>
+            <div class="collapsible-sidebar-body">
+              <ul>
+                <li>{{link 'contributions'}}</li>
+                <li>
+                  <a href="{{page_path 'following'}}" class="current active" aria-current="page">{{ t 'following' }}</a>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="filters-in-section collapsible-sidebar" aria-labelledby="filter-type">
+            <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="">
+              <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon far fa-chevron-down"></i>
+              <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon far fa-times"></i>
+            </button>
+          
+            <h4 class="collapsible-sidebar-title sidenav-title" id="filter-type">Filter by type</h4>
+            <div class="collapsible-sidebar-body">
+              <ul>
+                {{#each filters}}
+                  {{#if selected}}
+                    <li class=""><a href="{{url}}" class="current active" aria-current="page">{{name}}</a></li>
+                  {{else}}
+                    <li><a href="{{url}}">{{name}}</a></li>
+                  {{/if}}
+                {{/each}}
+              </ul>
+            </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <article id="main-content" class="requests">
+      <section class="activities-info">
+        <div class="activities-content">
+          <div class="activities-body">
+            <h2>{{ t 'following' }}</h2>
+            {{#if subscriptions}}
+              <table class="table table--striped">
+                <thead>
+                  <tr>
+                    <th>{{t 'title'}}</th>
+                    <th>{{t 'type'}}</th>
+                    <th>{{t 'subscription'}}</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{#each subscriptions}}
+                    <tr>
+                      <td>
+                        {{#is type 'user'}}
+                          <img class="user-avatar" src="{{avatar_url}}" alt="">
+                        {{/is}}
+                        <a href="{{url}}" title="{{title}}" class="striped-list-title">
+                          {{excerpt title characters=60}}
+                        </a>
+                      </td>
+                      <td>{{name}}</td>
+                      <td>{{following}}</td>
+                      <td class="subscriptions-subscribe">
+                        {{subscribe}}
+                      </td>
+                    </tr>
+                  {{/each}}
+                </tbody>
+              </table>
+            {{pagination}}
+            {{else}}
+              <p class="no-activities">{{t 'not_following'}}</p>
+            {{/if}}
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+</div>
+</div>

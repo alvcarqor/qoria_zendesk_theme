@@ -1,0 +1,522 @@
+{
+  "name": "Qoria Redesign v2",
+  "author": "Katie Sutcliffe",
+  "version": "1.22.14",
+  "api_version": 4,
+  "default_locale": "en-us",
+  "settings": [
+    {
+      "label": "brand_group_label",
+      "variables": [
+        {
+          "identifier": "logo",
+          "type": "file",
+          "description": "logo_description",
+          "label": "logo_label"
+        },
+        {
+          "identifier": "logo_inverse",
+          "type": "file",
+          "description": "logo_inverse_description",
+          "label": "logo_inverse_label"
+        },
+        {
+          "identifier": "favicon",
+          "type": "file",
+          "description": "favicon_description",
+          "label": "favicon_label"
+        }
+      ]
+    },
+    {
+      "label": "header_group_label",
+      "variables": [
+        {
+          "identifier": "show_brand_name",
+          "description": "show_brand_name_description",
+          "label": "show_brand_name_label",
+          "type": "checkbox",
+          "value": true
+        },
+        {
+          "identifier": "status_page_url",
+          "type": "text",
+          "description": "status_page_url_description",
+          "label": "status_page_url_label",
+          "value": "https://status.smoothwall.com/"
+        },
+        {
+          "identifier": "header_link_1_url",
+          "type": "text",
+          "description": "header_link_1_url_description",
+          "label": "header_link_1_url_label",
+          "value": ""
+        },
+        {
+          "identifier": "header_link_1_label",
+          "type": "text",
+          "description": "header_link_1_label_description",
+          "label": "header_link_1_label",
+          "value": ""
+        },
+        {
+          "identifier": "banner_message",
+          "type": "text",
+          "description": "banner_message_description",
+          "label": "banner_message_label",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "label": "images_group_label",
+      "variables": [
+        {
+          "identifier": "knowledge_base_banner",
+          "type": "file",
+          "description": "knowledge_base_banner_description",
+          "label": "knowledge_base_banner_label"
+        },
+        {
+          "identifier": "category_icon",
+          "type": "file",
+          "description": "category_icon_description",
+          "label": "category_icon_label"
+        },
+        {
+          "identifier": "promoted_icon",
+          "type": "file",
+          "description": "promoted_icon_description",
+          "label": "promoted_icon_label"
+        },
+        {
+          "identifier": "tiled_bg",
+          "type": "file",
+          "description": "tiled_bg_description",
+          "label": "tiled_bg_label"
+        }
+      ]
+    },
+    {
+      "label": "search_group_label",
+      "variables": [
+        {
+          "identifier": "instant_search",
+          "type": "checkbox",
+          "description": "instant_search_description",
+          "label": "instant_search_label",
+          "value": true
+        },
+        {
+          "identifier": "scoped_kb_search",
+          "type": "checkbox",
+          "description": "scoped_kb_search_description",
+          "label": "scoped_kb_search_label",
+          "value": true
+        }
+      ]
+    },
+    {
+      "label": "home_group_label",
+      "variables": [
+        {
+          "identifier": "welcome_message",
+          "type": "text",
+          "description": "welcome_message_description",
+          "label": "welcome_message_label",
+          "value": "Welcome to the Qoria Help Center"
+        },
+        {
+          "identifier": "promoted_articles_title",
+          "type": "text",
+          "description": "promoted_articles_title_description",
+          "label": "promoted_articles_title_label",
+          "value": "Promoted articles"
+        },
+        {
+          "identifier": "categories_title",
+          "type": "text",
+          "description": "categories_title_description",
+          "label": "categories_title_label",
+          "value": "Categories"
+        },
+        {
+          "identifier": "product_1_name",
+          "type": "text",
+          "description": "product_1_name_description",
+          "label": "product_1_name_label",
+          "value": "Classwize"
+        },
+        {
+          "identifier": "product_1_description",
+          "type": "text",
+          "description": "product_1_description_description",
+          "label": "product_1_description_label",
+          "value": "Classwize gives teachers real-time visibility and control over students' online activities in class."
+        },
+        {
+          "identifier": "product_1_link",
+          "type": "text",
+          "description": "product_1_link_description",
+          "label": "product_1_link_label",
+          "value": "https://help.classwize.net/"
+        },
+        {
+          "identifier": "product_1_icon",
+          "type": "file",
+          "description": "product_1_icon_description",
+          "label": "product_1_icon_label"
+        },
+        {
+          "identifier": "product_2_name",
+          "type": "text",
+          "description": "product_2_name_description",
+          "label": "product_2_name_label",
+          "value": "Classwize"
+        },
+        {
+          "identifier": "product_2_description",
+          "type": "text",
+          "description": "product_2_description_description",
+          "label": "product_2_description_label",
+          "value": "Classwize gives teachers real-time visibility and control over students' online activities in class."
+        },
+        {
+          "identifier": "product_2_link",
+          "type": "text",
+          "description": "product_2_link_description",
+          "label": "product_2_link_label",
+          "value": "https://help.classwize.net/"
+        },
+        {
+          "identifier": "product_2_icon",
+          "type": "file",
+          "description": "product_2_icon_description",
+          "label": "product_2_icon_label"
+        },
+        {
+          "identifier": "product_3_name",
+          "type": "text",
+          "description": "product_3_name_description",
+          "label": "product_3_name_label",
+          "value": "Classwize"
+        },
+        {
+          "identifier": "product_3_description",
+          "type": "text",
+          "description": "product_3_description_description",
+          "label": "product_3_description_label",
+          "value": "Classwize gives teachers real-time visibility and control over students' online activities in class."
+        },
+        {
+          "identifier": "product_3_link",
+          "type": "text",
+          "description": "product_3_link_description",
+          "label": "product_3_link_label",
+          "value": "https://help.classwize.net/"
+        },
+        {
+          "identifier": "product_3_icon",
+          "type": "file",
+          "description": "product_3_icon_description",
+          "label": "product_3_icon_label"
+        },
+        {
+          "identifier": "product_4_name",
+          "type": "text",
+          "description": "product_4_name_description",
+          "label": "product_4_name_label",
+          "value": "Classwize"
+        },
+        {
+          "identifier": "product_4_description",
+          "type": "text",
+          "description": "product_4_description_description",
+          "label": "product_4_description_label",
+          "value": "Classwize gives teachers real-time visibility and control over students' online activities in class."
+        },
+        {
+          "identifier": "product_4_link",
+          "type": "text",
+          "description": "product_4_link_description",
+          "label": "product_4_link_label",
+          "value": "https://help.classwize.net/"
+        },
+        {
+          "identifier": "product_4_icon",
+          "type": "file",
+          "description": "product_4_icon_description",
+          "label": "product_4_icon_label"
+        },
+        {
+          "identifier": "product_5_name",
+          "type": "text",
+          "description": "product_5_name_description",
+          "label": "product_5_name_label",
+          "value": "Classwize"
+        },
+        {
+          "identifier": "product_5_description",
+          "type": "text",
+          "description": "product_5_description_description",
+          "label": "product_5_description_label",
+          "value": "Classwize gives teachers real-time visibility and control over students' online activities in class."
+        },
+        {
+          "identifier": "product_5_link",
+          "type": "text",
+          "description": "product_5_link_description",
+          "label": "product_5_link_label",
+          "value": "https://help.classwize.net/"
+        },
+        {
+          "identifier": "product_5_icon",
+          "type": "file",
+          "description": "product_5_icon_description",
+          "label": "product_5_icon_label"
+        },
+        {
+          "identifier": "product_6_name",
+          "type": "text",
+          "description": "product_6_name_description",
+          "label": "product_6_name_label",
+          "value": "Classwize"
+        },
+        {
+          "identifier": "product_6_description",
+          "type": "text",
+          "description": "product_6_description_description",
+          "label": "product_6_description_label",
+          "value": "Classwize gives teachers real-time visibility and control over students' online activities in class."
+        },
+        {
+          "identifier": "product_6_link",
+          "type": "text",
+          "description": "product_6_link_description",
+          "label": "product_6_link_label",
+          "value": "https://help.classwize.net/"
+        },
+        {
+          "identifier": "product_6_icon",
+          "type": "file",
+          "description": "product_6_icon_description",
+          "label": "product_6_icon_label"
+        }
+      ]
+    },
+    {
+      "label": "article_page_group_label",
+      "variables": [
+        {
+          "identifier": "show_article_comments",
+          "type": "checkbox",
+          "description": "show_article_comments_description",
+          "label": "show_article_comments_label",
+          "value": true
+        },
+        {
+          "identifier": "show_article_sharing",
+          "type": "checkbox",
+          "description": "show_article_sharing_description",
+          "label": "show_article_sharing_label",
+          "value": true
+        },
+        {
+          "identifier": "show_article_cta",
+          "type": "checkbox",
+          "description": "show_article_cta_description",
+          "label": "show_article_cta_label",
+          "value": true
+        },
+        {
+          "identifier": "article_cta_bg",
+          "type": "file",
+          "description": "article_cta_bg_description",
+          "label": "article_cta_bg_label"
+        },
+        {
+          "identifier": "article_cta_heading",
+          "type": "text",
+          "description": "article_cta_heading_description",
+          "label": "article_cta_heading_label",
+          "value": "Need more help?"
+        },
+        {
+          "identifier": "article_cta_body",
+          "type": "text",
+          "description": "article_cta_body_description",
+          "label": "article_cta_body_label",
+          "value": "Still have questions? If you couldn't find the answer you needed, our friendly support team is here to help!"
+        },
+        {
+          "identifier": "article_cta_link",
+          "type": "text",
+          "description": "article_cta_link_description",
+          "label": "article_cta_link_label",
+          "value": ""
+        },
+        {
+          "identifier": "article_cta_link_label",
+          "type": "text",
+          "description": "article_cta_link_label_description",
+          "label": "article_cta_link_label",
+          "value": "Submit a request"
+        }
+      ]
+    },
+    {
+      "label": "footer_group_label",
+      "variables": [
+        {
+          "identifier": "website",
+          "type": "text",
+          "description": "website_description",
+          "label": "website_label",
+          "value": "https://qoria.com"
+        },
+        {
+          "identifier": "website_string",
+          "type": "text",
+          "description": "website_string_description",
+          "label": "website_string_label",
+          "value": "qoria.com"
+        },
+        {
+          "identifier": "contact_link",
+          "type": "text",
+          "description": "contact_link_description",
+          "label": "contact_link_label",
+          "value": "https://qoria.com/contact"
+        },
+        {
+          "identifier": "show_facebook_link",
+          "type": "checkbox",
+          "description": "show_facebook_link_description",
+          "label": "show_facebook_link_label",
+          "value": true
+        },
+        {
+          "identifier": "facebook_link",
+          "type": "text",
+          "description": "facebook_link_description",
+          "label": "facebook_link_label",
+          "value": "https://www.facebook.com/linewize/"
+        },
+        {
+          "identifier": "show_linkedin_link",
+          "type": "checkbox",
+          "description": "show_linkedin_link_description",
+          "label": "show_linkedin_link_label",
+          "value": true
+        },
+        {
+          "identifier": "linkedin_link",
+          "type": "text",
+          "description": "linkedin_link_description",
+          "label": "linkedin_link_label",
+          "value": "https://www.linkedin.com/company/linewize-usa/"
+        },
+        {
+          "identifier": "show_youtube_link",
+          "type": "checkbox",
+          "description": "show_youtube_link_description",
+          "label": "show_youtube_link_label",
+          "value": true
+        },
+        {
+          "identifier": "youtube_link",
+          "type": "text",
+          "description": "youtube_link_description",
+          "label": "youtube_link_label",
+          "value": "https://www.youtube.com/channel/UCz3yOmUS37o_KhE7ryHKOeA"
+        },
+        {
+          "identifier": "show_xitter_link",
+          "type": "checkbox",
+          "description": "show_xitter_link_description",
+          "label": "show_xitter_link_label",
+          "value": true
+        },
+        {
+          "identifier": "xitter_link",
+          "type": "text",
+          "description": "xitter_link_description",
+          "label": "xitter_link_label",
+          "value": "https://x.com/linewize"
+        },
+        {
+          "identifier": "copyright_message",
+          "type": "text",
+          "description": "copyright_message_description",
+          "label": "copyright_message_label",
+          "value": "Qoria Limited | All Rights Reserved"
+        }
+      ]
+    },
+    {
+      "label": "chat_group_label",
+      "variables": [
+        {
+          "identifier": "show_chat",
+          "type": "checkbox",
+          "description": "show_chat_description",
+          "label": "show_chat_label",
+          "value": false
+        },
+        {
+          "identifier": "chat_gated",
+          "type": "checkbox",
+          "description": "chat_gated_description",
+          "label": "chat_gated_label",
+          "value": false
+        },
+        {
+          "identifier": "chat_snippet",
+          "type": "text",
+          "description": "chat_snippet_description",
+          "label": "chat_snippet_label",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "label": "community_group_label",
+      "variables": [
+        {
+          "identifier": "show_follow_post",
+          "type": "checkbox",
+          "description": "show_follow_post_description",
+          "label": "show_follow_post_label",
+          "value": true
+        },
+        {
+          "identifier": "show_post_sharing",
+          "type": "checkbox",
+          "description": "show_post_sharing_description",
+          "label": "show_post_sharing_label",
+          "value": true
+        },
+        {
+          "identifier": "show_follow_topic",
+          "type": "checkbox",
+          "description": "show_follow_topic_description",
+          "label": "show_follow_topic_label",
+          "value": true
+        }
+      ]
+    },
+    {
+      "label": "requests_list_settings_group_label",
+      "variables": [
+        {
+          "identifier": "custom_filter_fields",
+          "type": "text",
+          "description": "custom_filter_fields_description",
+          "label": "custom_filter_fields_label",
+          "value": ""
+        }
+      ]
+    }
+  ]
+}
+
