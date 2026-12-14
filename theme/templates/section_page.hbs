@@ -22,18 +22,21 @@
 </section>
 
 
-<div id="main-content">
+<div id="main-content" class="panel-page">
   <!-- subcategories -->
   {{#if section.sections}}
     <section class="section bg-neutral">
       <div class="container knowledge-base subcategories">
-        <h2>Subcategories</h2>
+       <div class="section-panel">
+        <div class="section-panel-head">
+          <h2><span class="section-panel-icon"><i class="far fa-folder-open" aria-hidden="true"></i></span><span>Subsections</span></h2>
+        </div>
         <div class="categories-list row row-cols-md-3">
           {{#each section.sections}}
             <div class="single-category">
               <div class="category-thumbnail bg-subtle">
                 <div class="category-icon">
-                  <img src="{{../settings.category_icon}}">
+                  <i class="far fa-folder" aria-hidden="true"></i>
                 </div>
                 <div class="category-copy">
                   <a href="{{url}}" class="category-link">
@@ -47,6 +50,7 @@
             </div>
           {{/each}}
         </div>
+       </div>
       </div>
     </section>
   {{/if}}
@@ -55,7 +59,10 @@
   {{#if section.articles}}
     <section class="section">
       <div class="container knowledge-base subcategories">
-        <h2>Articles</h2>
+       <div class="section-panel">
+        <div class="section-panel-head">
+          <h2><span class="section-panel-icon"><i class="far fa-file-alt" aria-hidden="true"></i></span><span>Articles</span></h2>
+        </div>
         <div class="categories-list row row-cols-md-3">
           {{#each section.articles}}
             <div class="single-category {{#if promoted}} article-promoted{{/if}}">
@@ -76,6 +83,7 @@
             </div>
           {{/each}}
         </div>
+       </div>
       </div>
     </section>
   {{/if}}

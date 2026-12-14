@@ -7813,3 +7813,14 @@ section.hero-home .h1 {
 }
 .section-panel .subsection-article-link .internal-article-icon { grid-column: 3; grid-row: 1; }
 .section-panel .subsection-article-link .audience-pill { grid-column: 2; grid-row: 2; justify-self: start; margin: 6px 0 0; }
+
+/***** Refresh 1.11.0: section and subsection pages (same grey page and white panels as the category page) *****/
+#main-content.panel-page { background-color: #f1f5f9; padding-top: 64px; padding-bottom: 40px; }
+#main-content.panel-page .section { background-color: transparent; padding-top: 0; padding-bottom: 0; }
+#main-content.panel-page .container.subcategories { padding-top: 0; padding-bottom: 28px; }
+.section-panel .categories-list:last-child { margin-bottom: -16px; }
+/* Cards inside a panel are tinted, like the subsection cards on the category page */
+#main-content .section .subcategories .section-panel .category-thumbnail { background-color: #f4f6fb; border-color: transparent; box-shadow: none; }
+#main-content .section .subcategories .section-panel .category-thumbnail:hover { background-color: #eef0f9; }
+.section-panel .subcategories .category-icon i,
+.section-panel .category-thumbnail .category-icon i { color: #3aa57c; font-size: 20px; }
