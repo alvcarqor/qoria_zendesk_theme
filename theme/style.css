@@ -8231,3 +8231,29 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 }
 .comment-form .avatar { flex-shrink: 0; }
 .comment-form .comment-avatar img, .comment-form .avatar .user-avatar { width: 40px; height: 40px; }
+
+/***** Refresh 1.18.3: request reply box (CC row, toolbar, editor and file drop become one rounded card with soft dividers) *****/
+.request-detail-page .comment-fields {
+  border: 1px solid #dbe1ec;
+  border-radius: var(--refresh-radius-sm);
+  background: #f4f6fb;
+  overflow: hidden;
+}
+.request-detail-page .comment-fields:focus-within {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px #e1e7ff;
+}
+/* the outer edges of the inner boxes are now the card's edge: keep only the dividers between them */
+.request-detail-page .comment-fields > *,
+.request-detail-page .comment-fields .comment-ccs > *,
+.request-detail-page .comment-fields .comment-attachments > * {
+  border-left-width: 0;
+  border-right-width: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.request-detail-page .comment-fields > :first-child, .request-detail-page .comment-fields .comment-ccs > :first-child { border-top-width: 0; }
+.request-detail-page .comment-fields > :last-child, .request-detail-page .comment-attachments > :last-child { border-bottom-width: 0; }
+.request-detail-page .comment-fields [contenteditable] { outline: none; box-shadow: none; background: #fff; }
+.request-detail-page .comment-fields [role="toolbar"] { background: #eef1f8; }
+.request-detail-page .comment-attachments { border-top: 1px solid #dbe1ec; }
