@@ -1,128 +1,82 @@
 <h1 class="visibility-hidden">{{ help_center.name }}</h1>
 
-<div class="home-band">
-<section class="section hero hero-home" style="margin-bottom: 0;">
-  <div class="container">
-    <div class="row">
-      <div style="padding-right: 64px;">
-        <p class="h1">{{ settings.welcome_message }}</p>
+<div id="main-content" class="rd-home">
+
+<section class="rd-hero">
+  <div class="container rd-hero-grid">
+    <div class="rd-hero-main">
+      <p class="rd-hero-title"><span>How can we help</span><br><span class="rd-accent">you today?</span></p>
+      <div class="site-search">
+        <h2 class="visibility-hidden">{{ t 'search' }}</h2>
+        {{search instant=settings.instant_search class='search search-home' submit=true}}
       </div>
     </div>
+    {{#if promoted_articles}}
+    <aside class="rd-popular" aria-labelledby="rd-popular-title">
+      <h2 class="rd-popular-title" id="rd-popular-title">{{#if settings.promoted_articles_title}}{{settings.promoted_articles_title}}{{else}}{{t 'promoted_articles'}}{{/if}}</h2>
+      <ol class="rd-popular-list">
+        {{#each promoted_articles}}
+        <li>
+          <a class="article-link rd-popular-link" href="{{url}}">
+            <span class="rd-num" aria-hidden="true"></span>
+            <span class="article-title{{#if internal}} article-title-internal{{/if}}">{{title}}</span>
+            {{#if internal}}<i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>{{/if}}
+          </a>
+        </li>
+        {{/each}}
+      </ol>
+    </aside>
+    {{/if}}
   </div>
 </section>
 
-<!-- search bar -->
-<section class="section-null" style="padding-top: 0; padding-bottom: 0;">
+<section class="rd-section">
   <div class="container">
-    <div class="site-search">
-      <p class="h2 strong">How can we help you today?</p>
-      <h2 class="visibility-hidden">{{ t 'search' }}</h2>
-      {{search instant=settings.instant_search class='search search-home' submit=true}}
+    <div class="rd-sec-head"><span class="rd-bar" style="background:#545ea0"></span><h2>{{#if settings.categories_title}}{{settings.categories_title}}{{else}}{{ t 'categories' }}{{/if}}</h2></div>
+    <div class="rd-cat-grid">
+      {{#each categories}}
+      {{#if ../has_multiple_categories}}
+      <div class="rd-cat" data-cat-id="{{id}}">
+        <div class="rd-cat-head">
+          <span class="rd-cat-icon" aria-hidden="true"></span>
+          <a class="rd-cat-title" href="{{url}}">{{name}}</a>
+          <span class="rd-cat-count" hidden></span>
+        </div>
+        <p class="rd-cat-desc">{{excerpt description}}</p>
+        {{#if sections}}
+        <ul class="rd-cat-chips">
+          {{#each sections}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}
+        </ul>
+        {{/if}}
+      </div>
+      {{else}}
+      {{#each sections}}
+      <div class="rd-cat">
+        <div class="rd-cat-head">
+          <span class="rd-cat-icon" aria-hidden="true"></span>
+          <a class="rd-cat-title" href="{{url}}">{{name}}</a>
+        </div>
+        <p class="rd-cat-desc">{{excerpt description}}</p>
+      </div>
+      {{/each}}
+      {{/if}}
+      {{/each}}
     </div>
-  </div> 
+    {{pagination}}
+  </div>
 </section>
-</div>
 
-<div id="main-content">
+<section class="rd-section" id="rd-recent-section" hidden>
+  <div class="container">
+    <div class="rd-sec-head"><span class="rd-bar" style="background:#71b591"></span><h2>Recently updated</h2></div>
+    <div class="rd-recent-grid" id="rd-recent"></div>
+  </div>
+</section>
 
-    {{#if promoted_articles}}
-
-    <section class="section">
-      <div class="container knowledge-base promoted-articles g-2">
-        <!-- promoted articles -->
-        {{#if settings.promoted_articles_title}}
-        <h2>{{settings.promoted_articles_title}}</h2>
-        {{else}}
-        <h2>{{t 'promoted_articles'}}</h2>
-        {{/if}}
-        <div class="articles-list row row-cols-md-3">
-          {{#each promoted_articles}}
-          
-          <div class="single-article">
-            <div class="article-border">
-              <div class="article-thumbnail">
-                <div class="article-icon">
-                  <img src="{{../settings.promoted_icon}}">
-                </div>
-                <div class="article-copy">
-                  <a class="article-link" href="{{url}}">
-                    <span class="article-title{{#if internal}} article-title-internal{{/if}}">{{title}}</span>
-                    {{#if internal}}
-                      <i class="fa far fa-lock-alt internal-article-icon" title="{{t 'internal'}}"></i>
-                    {{/if}}
-                    <span class="article-description">{{snippet}}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          {{/each}}
-        </div>
-      </div>
-    </section>
-
-
-    {{/if}}
-
-
-    <section class="section">
-      <div class="container knowledge-base categories">
-        <!-- categories -->
-        {{#if settings.categories_title}}
-        <h2>{{settings.categories_title}}</h2>
-        {{else}}
-        <h2>{{ t 'categories' }}</h2>
-        {{/if}}
-        <div class="categories-list row row-cols-md-3">
-          {{#each categories}}
-          {{#if ../has_multiple_categories}}
-          <div class="single-category">
-            <div class="category-thumbnail">
-              <div class="category-icon">
-                <img src="{{../settings.category_icon}}">
-              </div>
-              <div class="category-copy">
-                <a class="category-link" href="{{url}}">
-                  <span class="category-title">{{name}}</span>
-                  <span class="category-description">{{excerpt description}}</span>
-                </a>
-                {{#if sections}}
-                <ul class="category-chips">
-                  {{#each sections}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}
-                  <li class="category-chips-all"><a href="{{url}}">View all</a></li>
-                </ul>
-                {{/if}}
-              </div>
-            </div>
-          </div>
-          {{else}}
-          {{#each sections}}
-          <div class="category-container">
-            <div class="category-thumbnail">
-              <div class="category-icon">
-                <img src="{{../../settings.category_icon}}">
-              </div>
-              <div class="category-copy">
-                <a class="category-link" href="{{url}}">
-                  <span class="category-title">{{name}}</span>
-                  <span class="category-description">{{excerpt description}}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          {{/each}}
-          {{/if}}
-          {{/each}}
-          {{pagination}}
-        </div>
-      </div>
-    </section>
-
-
-    <section class="section">
+<section class="rd-section rd-products">
       <div class="container knowledge-base promoted-products">
         <!-- other knowledge bases -->
-        <h2>Help with other Qoria products</h2>
+        <div class="rd-sec-head"><span class="rd-bar" style="background:#ecbc40"></span><h2>Help with other Qoria products</h2></div>
         <div class="products-list row row-cols-md-3">
           {{ #if settings.product_1_name }}
           <!-- Knowledge Base Card 1 -->
@@ -242,17 +196,105 @@
       </div>
     </section>
 
-    <section class="help-strip">
-      <div class="container">
-        <h2>Can&rsquo;t find what you&rsquo;re looking for?</h2>
-        <p>Our support team is happy to help.</p>
-        <div class="help-strip-buttons">
-          <a class="button button-primary" href="{{page_path 'new_request'}}">Submit a request</a>
-          {{#if settings.contact_link}}
-          <a class="button button-secondary" href="{{settings.contact_link}}">Contact us</a>
-          {{/if}}
+<section class="rd-section rd-contact">
+  <div class="container">
+    <div class="rd-contact-card">
+      <div class="rd-contact-row">
+        <span class="rd-contact-title">Can&rsquo;t find what you need?</span>
+        <div class="rd-contact-btns">
+          <a class="rd-cta" href="{{page_path 'new_request'}}">Submit a request</a>
+          {{#if settings.contact_link}}<a class="rd-cta rd-cta-outline" href="{{settings.contact_link}}">Contact us</a>{{/if}}
         </div>
       </div>
-    </section>
+      <div class="rd-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
 
 </div>
+
+<script>
+(function () {
+  var COLORS = ['#545ea0', '#71b591', '#b44e56', '#ecbc40', '#3e8f6c', '#3e384b'];
+  var TINTS = ['#eceefa', '#e6f3ec', '#f7e8e9', '#fbf3d9', '#e3f1ea', '#eae8ee'];
+  var INKS = ['#fff', '#1d1e1c', '#fff', '#1d1e1c', '#fff', '#fff'];
+  var lang = (document.documentElement.lang || 'en-gb').toLowerCase();
+  var colorByCat = {};
+  function plural(n) { return n + (n === 1 ? ' article' : ' articles'); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-cat'), function (card, i) {
+    var k = i % COLORS.length;
+    card.style.setProperty('--c', COLORS[k]);
+    card.style.setProperty('--t', TINTS[k]);
+    card.style.setProperty('--ink', INKS[k]);
+    var title = card.querySelector('.rd-cat-title');
+    var icon = card.querySelector('.rd-cat-icon');
+    if (title && icon) {
+      var name = title.textContent.trim();
+      icon.textContent = (name.split(/\s+/).pop() || name).charAt(0).toUpperCase();
+      colorByCat[name] = COLORS[k];
+    }
+    var chips = card.querySelector('.rd-cat-chips');
+    if (chips && title) {
+      var items = chips.children;
+      if (items.length > 3) {
+        var extra = items.length - 3;
+        for (var n = items.length - 1; n >= 3; n--) chips.removeChild(items[n]);
+        var li = document.createElement('li');
+        li.className = 'rd-more';
+        var a = document.createElement('a');
+        a.href = title.getAttribute('href');
+        a.textContent = '+' + extra + ' more';
+        li.appendChild(a);
+        chips.appendChild(li);
+      }
+    }
+    var id = card.getAttribute('data-cat-id');
+    var pill = card.querySelector('.rd-cat-count');
+    if (id && pill && window.fetch) {
+      fetch('/api/v2/help_center/' + lang + '/categories/' + id + '/articles.json?per_page=1', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) { if (d && d.count >= 0) { pill.textContent = plural(d.count); pill.hidden = false; } })
+        .catch(function () {});
+    }
+  });
+
+  var grid = document.getElementById('rd-recent');
+  var sec = document.getElementById('rd-recent-section');
+  if (grid && sec && window.fetch) {
+    fetch('/api/v2/help_center/' + lang + '/articles.json?sort_by=updated_at&sort_order=desc&per_page=6&include=sections,categories', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var secs = {}, cats = {};
+        (d.sections || []).forEach(function (s) { secs[s.id] = s; });
+        (d.categories || []).forEach(function (c) { cats[c.id] = c; });
+        var list = d.articles || [];
+        if (!list.length) return;
+        list.forEach(function (art) {
+          var s = secs[art.section_id], c = s ? cats[s.category_id] : null;
+          var path = [c && c.name, s && s.name].filter(Boolean).join(' \u203A ');
+          var a = document.createElement('a');
+          a.className = 'rd-recent-card';
+          a.href = art.html_url;
+          a.style.setProperty('--c', (c && colorByCat[c.name]) || '#3e384b');
+          var left = document.createElement('span');
+          left.className = 'rd-recent-text';
+          var t = document.createElement('span');
+          t.className = 'rd-recent-title';
+          t.textContent = art.title;
+          var p = document.createElement('span');
+          p.className = 'rd-recent-path';
+          p.textContent = path;
+          left.appendChild(t); left.appendChild(p);
+          var when = document.createElement('span');
+          when.className = 'rd-recent-when';
+          when.textContent = new Date(art.updated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          a.appendChild(left); a.appendChild(when);
+          grid.appendChild(a);
+        });
+        sec.hidden = false;
+      })
+      .catch(function () {});
+  }
+})();
+</script>
