@@ -9482,3 +9482,7 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 
 /* Stage 15b: Ticket details heading lines up with the labels below it */
 .request-detail-page .request-sidebar .collapsible-sidebar-title { padding-left: 0 !important; padding-right: 0 !important; }
+
+/* Stage 15c: empty-state button is a button, not an underlined link, with air above it */
+.rd-empty .rd-cta, .rd-empty a.rd-cta:hover, .rd-empty a.rd-cta:visited { text-decoration: none !important; }
+.rd-empty .rd-cta { display: inline-block; margin-top: 18px; }
