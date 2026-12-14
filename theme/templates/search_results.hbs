@@ -7,13 +7,12 @@
     </div>
     <div class="row">
       <div>
-        <p class="h1 strong">How can we help you today?</p>
-        <p class="page-header-description">Search our knowledge base for answers to common questions</p>
+        <p class="h1 strong">Search results</p>
       </div>
     </div>
     <div class="row">
       <div class="col">
-        {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
+        <div class="rd-search-box">{{search scoped=settings.scoped_kb_search submit=true class="search search-home"}}</div>
       </div>
     </div>
   </div>
