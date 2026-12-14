@@ -35,3 +35,27 @@
   
   renderRequestList(props, container);
 </script>
+
+<script>
+// The request list is rendered by Zendesk's React bundle after load. Tag each status badge by its text so CSS can colour it,
+// and hide the duplicate "My requests" heading inside the card.
+(function () {
+  var box = document.getElementById('renderRequestList');
+  if (!box) return;
+  var map = { open: 'open', new: 'new', pending: 'pending', hold: 'hold', 'on-hold': 'hold', 'on hold': 'hold', solved: 'solved', closed: 'closed' };
+  var heroTitle = (document.querySelector('.hero-request h1') || {}).textContent || '';
+  function tidy() {
+    Array.prototype.forEach.call(box.querySelectorAll('[data-garden-id="typography.ellipsis"]'), function (el) {
+      var key = map[(el.textContent || '').trim().toLowerCase()];
+      if (!key) return;
+      var pill = el.closest('[data-garden-id^="tags"]');
+      if (pill && pill.getAttribute('data-rd-status') !== key) pill.setAttribute('data-rd-status', key);
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('h1, h2, h3'), function (h) {
+      if (h.textContent.trim() === heroTitle.trim() && !h.hasAttribute('data-rd-dup')) h.setAttribute('data-rd-dup', '');
+    });
+  }
+  new MutationObserver(tidy).observe(box, { childList: true, subtree: true });
+  tidy();
+})();
+</script>
