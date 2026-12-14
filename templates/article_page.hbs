@@ -14,17 +14,20 @@ document.addEventListener('DOMContentLoaded', (event) => {
     badgeScript.src = "{{asset 'highlightjs-badge.min.js'}}";
     document.head.appendChild(badgeScript);
 
+    // The badge plugin (language label + copy button) needs an options object. The old code passed an
+    // undefined `options` variable, which threw an error, so the badge never appeared.
+    const options = { copyIconClass: 'fa-regular fa-copy', checkIconClass: 'fa-solid fa-check' };
+    const addBadges = function() { window.highlightJsBadge(options); };
+
     script.onload = function(){
       document.querySelectorAll('pre>code').forEach((el) => {
         hljs.highlightElement(el);
-        if (typeof window.highlightJsBadge !== 'undefined') {
-          window.highlightJsBadge(options);
-        } else {
-          badgeScript.onload = function() {
-            window.highlightJsBadge(options);
-          }
-        }
       });
+      if (typeof window.highlightJsBadge !== 'undefined') {
+        addBadges();
+      } else {
+        badgeScript.onload = addBadges;
+      }
     }
   }
 
