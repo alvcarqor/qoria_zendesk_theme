@@ -65,9 +65,9 @@ document.addEventListener('DOMContentLoaded', (event) => {
         <div class="rd-article-meta">
           <div class="metadata-left">
             {{#is article.created_at article.edited_at}}
-              <span class="meta-data">{{t 'updated'}} {{date article.created_at timeago=true}}</span>
+              <span class="meta-data">{{t 'updated'}} {{date article.created_at}}</span>
             {{else}}
-              <span class="meta-data">{{t 'updated'}} {{date article.edited_at timeago=true}}</span>
+              <span class="meta-data">{{t 'updated'}} {{date article.edited_at}}</span>
             {{/is}}
           </div>
           <div class="metadata-right">
@@ -243,8 +243,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
                   <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon far fa-chevron-down"></i>
                   <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon far fa-times"></i>
                 </button>
-                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-desktop">Table of contents</h4>
-                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-mobile" id="tocHeading">Table of contents</h4>
+                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-desktop">On this page</h4>
+                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-mobile" id="tocHeading">On this page</h4>
                 <div class="table-of-contents">
                 </div>
                 <div class="article-return-to-top">
@@ -271,3 +271,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var tot = document.querySelector('.comment-total');
+  if (tot) { var n = parseInt(tot.textContent, 10); if (!isNaN(n)) tot.textContent = n + (n === 1 ? ' comment' : ' comments'); }
+})();
+</script>
