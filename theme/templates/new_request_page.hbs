@@ -15,8 +15,14 @@
 
 <div class="request-page panel-page">
 <div class="container request">
-  <div class="" id="request-container">
-    <div id="new-request-form" class="request-form"></div>
+  <div class="rd-request-layout">
+    <div class="" id="request-container">
+      <div id="new-request-form" class="request-form"></div>
+    </div>
+    <aside class="rd-quick" id="rd-quick" hidden aria-labelledby="rd-quick-title">
+      <h2 class="rd-quick-title" id="rd-quick-title">Quick answers first</h2>
+      <div class="rd-quick-list" id="rd-quick-list"></div>
+    </aside>
   </div>
 </div>
 </div>
@@ -52,4 +58,38 @@
   };
 
   renderNewRequestForm(settings, props, container);
+</script>
+
+<script>
+// "Quick answers first": promoted articles (falling back to recently updated ones), via the Help Center API.
+(function () {
+  var box = document.getElementById('rd-quick');
+  if (!box || !window.fetch) return;
+  var lang = (document.documentElement.lang || 'en-gb').toLowerCase();
+  fetch('/api/v2/help_center/' + lang + '/articles.json?sort_by=updated_at&sort_order=desc&per_page=100&include=sections,categories')
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (d) {
+      var all = (d.articles || []).filter(function (a) { return !a.draft; });
+      var list = all.filter(function (a) { return a.promoted; });
+      if (list.length < 4) list = list.concat(all.filter(function (a) { return !a.promoted; }));
+      list = list.slice(0, 4);
+      if (!list.length) return;
+      var secs = {}, cats = {};
+      (d.sections || []).forEach(function (s) { secs[s.id] = s; });
+      (d.categories || []).forEach(function (c) { cats[c.id] = c; });
+      var wrap = document.getElementById('rd-quick-list');
+      list.forEach(function (a) {
+        var el = document.createElement('a');
+        el.className = 'rd-quick-row';
+        el.href = a.html_url;
+        var t = document.createElement('span'); t.className = 'rd-quick-name'; t.textContent = a.title;
+        el.appendChild(t);
+        var s = secs[a.section_id], c = s && cats[s.category_id];
+        if (s) { var p = document.createElement('span'); p.className = 'rd-quick-path'; p.textContent = (c ? c.name + ' \u203A ' : '') + s.name; el.appendChild(p); }
+        wrap.appendChild(el);
+      });
+      box.hidden = false;
+    })
+    .catch(function () {});
+})();
 </script>
