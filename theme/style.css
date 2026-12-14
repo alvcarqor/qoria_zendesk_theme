@@ -8698,3 +8698,5 @@ html { scroll-behavior: smooth; }
 #main-content .section:has(.promoted-products) { background-color: #fff; }
 .single-product .single-product-inner { border: 1px solid #e3e5ee; box-shadow: none; }
 .help-strip { background: var(--rd-tint); }
+/* "View all" lines up with the chip edges and stays on the chips' row when it fits */
+.category-chips .category-chips-all a { padding-left: 4px; padding-right: 4px; }
