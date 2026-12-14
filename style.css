@@ -9274,3 +9274,14 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .footer { background: var(--rd-indigo); }
 .footer::before { background: linear-gradient(90deg, #71b591 0 25%, #ecbc40 25% 50%, #b44e56 50% 75%, #cfe9da 75% 100%); }
 .footer h6 a:has(i) { background: rgba(255, 255, 255, 0.16); }
+
+/* Stage 7f: footer on the light hero tint */
+.footer { background: var(--rd-tint); color: #1d1e1c; }
+.footer::before { background: linear-gradient(90deg, #71b591 0 25%, #ecbc40 25% 50%, #b44e56 50% 75%, #545ea0 75% 100%); }
+.footer a, .footer a:visited, .footer h6, .footer h6 a { color: #1d1e1c; }
+.footer img { filter: brightness(0); opacity: .85; }
+.footer h6 a:has(i) { border-color: rgba(61, 66, 102, 0.55); background: transparent; color: #3d4266; }
+.footer h6 a:has(i) i { color: #3d4266; }
+.footer h6 a:has(i):hover { background: rgba(84, 94, 160, 0.14); }
+.footer .copyright { color: #4a4655; border-top-color: rgba(61, 66, 102, 0.25); }
+.footer .copyright a { color: #4a4655; }
