@@ -19,6 +19,7 @@
 
   var qs = new URLSearchParams(location.search);
   var onResults = /\/search(\/|$|\?)/.test(location.pathname);
+  var onArticle = /\/articles\/\d+/.test(location.pathname);  // article pages always search everything
   var query = qs.get("query") || "";
   var localeMatch = /\/hc\/([^/]+)\//.exec(location.pathname);
   var locale = localeMatch ? localeMatch[1] : "";
@@ -64,16 +65,17 @@
   /* ---- search forms: carry the choice, and say so in the box ---- */
   function forms() { return document.querySelectorAll("form[role=search], form.search"); }
   function syncForms() {
+    var chosen = onArticle ? "" : current;
     Array.prototype.forEach.call(forms(), function (f) {
       var h = f.querySelector("input[name=audience]");
-      if (current) {
+      if (chosen) {
         if (!h) { h = document.createElement("input"); h.type = "hidden"; h.name = "audience"; f.appendChild(h); }
-        h.value = current;
+        h.value = chosen;
       } else if (h && h.parentNode) h.parentNode.removeChild(h);
       var box = f.querySelector("input[type=search], input[name=query]");
       if (box) {
         if (box.getAttribute("data-aud-ph") === null) box.setAttribute("data-aud-ph", box.getAttribute("placeholder") || "");
-        box.setAttribute("placeholder", current ? "Search articles for " + current : box.getAttribute("data-aud-ph"));
+        box.setAttribute("placeholder", chosen ? "Search articles for " + chosen : box.getAttribute("data-aud-ph"));
       }
     });
   }
