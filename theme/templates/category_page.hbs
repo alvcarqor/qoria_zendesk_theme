@@ -122,7 +122,7 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll('.rd-row-date'), function (el) {
     var m = el.textContent.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
-    if (m) el.textContent = m[1] + ' ' + m[2].slice(0, 3) + ' ' + m[3];
+    if (m) el.textContent = parseInt(m[1], 10) + ' ' + m[2].slice(0, 3) + ' ' + m[3];
   });
   if (window.fetch) shown.forEach(function (b) {
     var id = b.id.replace('rd-sec-', '');

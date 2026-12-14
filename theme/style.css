@@ -9322,3 +9322,7 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-contact-inline .rd-contact-title { font-size: 1.5rem; }
 .rd-contact-inline .rd-cta { padding: 12px 26px; }
 .rd-contact-inline .rd-strip { height: 5px; }
+
+/* Stage 9e: row link colours stay the same once visited */
+.rd-row.subsection-article-link, .rd-row.subsection-article-link:visited, .rd-row.subsection-article-link:hover { color: #1d1e1c; }
+.rd-row.subsection-article-link .rd-row-title, .rd-row.subsection-article-link .internal-article-icon { color: #1d1e1c; }
