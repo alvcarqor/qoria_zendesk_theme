@@ -8051,3 +8051,15 @@ body [role="listbox"] {
   border: 1px solid #dbe1ec;
   box-shadow: var(--refresh-shadow-hover);
 }
+
+/***** Refresh 1.14.3: Submit a request - submit button matches the theme's primary buttons *****/
+#new-request-form button[type="submit"] {
+  border-radius: var(--refresh-radius-sm);
+  background-color: var(--refresh-indigo);
+  border-color: var(--refresh-indigo);
+  color: #fff;
+  font-weight: 700;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+#new-request-form button[type="submit"]:hover { background-color: #3f4890; border-color: #3f4890; }
