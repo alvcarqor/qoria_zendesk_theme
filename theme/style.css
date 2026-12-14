@@ -9285,3 +9285,16 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .footer h6 a:has(i):hover { background: rgba(84, 94, 160, 0.14); }
 .footer .copyright { color: #4a4655; border-top-color: rgba(61, 66, 102, 0.25); }
 .footer .copyright a { color: #4a4655; }
+
+/* Stage 9: category page aligned to the Category mockup */
+.rd-row.subsection-article-link { font-size: 1.125rem; font-weight: 700; padding: 18px 24px; }
+.rd-row.subsection-article-link .rd-row-title { font-weight: 700; }
+.rd-side-list { padding-bottom: 8px; }
+.rd-side-list li:not(.rd-side-top) { margin-left: 26px; border-left: 2px solid #e6e9f6; }
+.rd-side-list li:not(.rd-side-top).is-active { border-left-color: var(--c, var(--rd-indigo)); }
+.rd-side-list li.rd-side-top { margin: 0 0 6px; border-left: 3px solid #515ba5; background: #eceefa; }
+.rd-side-list li.rd-side-top .rd-side-link { font-weight: 700; color: #1d1e1c; padding: 11px 16px; }
+.rd-side-list li.rd-side-top .rd-side-link:hover { background: #e3e7f7; }
+.rd-page + .rd-section.rd-contact, .rd-page ~ .rd-contact { background: #f5f5f7; padding-bottom: 64px; }
+.rd-page { padding-bottom: 0; }
+.hero-category .page-header-description { font-size: 1.125rem; line-height: 1.5; color: #3d4266; font-weight: 500; max-width: 760px; margin: 0; }

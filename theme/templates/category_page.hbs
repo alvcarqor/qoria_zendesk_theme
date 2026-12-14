@@ -28,6 +28,7 @@
     <nav class="rd-side" aria-label="{{category.name}}">
       <p class="rd-side-label">{{category.name}}</p>
       <ul class="rd-side-list">
+        <li class="rd-side-top is-overview"><a href="#main-content" class="rd-side-link"><span class="rd-side-name">Overview</span></a></li>
         {{#each sections}}
           <li data-target="rd-sec-{{id}}">
             <a href="#rd-sec-{{id}}" class="rd-side-link">
@@ -53,7 +54,7 @@
           {{#if sections}}
             <div class="rd-subcards">
               {{#each sections}}
-                <a href="{{url}}" class="rd-subcard">
+                <a href="{{url}}" class="rd-subcard" data-sec-id="{{id}}">
                   <span class="rd-subcard-title">{{name}}</span>
                   {{#if article_count}}<span class="rd-subcard-count">{{article_count}} articles</span>{{/if}}
                 </a>
@@ -83,6 +84,20 @@
   </div>
 </div>
 
+<section class="rd-section rd-contact">
+  <div class="container">
+    <div class="rd-contact-card">
+      <div class="rd-contact-row">
+        <span class="rd-contact-title">Can&rsquo;t find what you need?</span>
+        <div class="rd-contact-btns">
+          <a class="rd-cta" href="{{page_path 'new_request'}}">Submit a request</a>
+        </div>
+      </div>
+      <div class="rd-strip" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>
+
 <script>
 // Side menu = jump-TOC. Empty sections are dropped from page and menu; colours are assigned to what is left,
 // so a block and its menu dot always match; the menu highlights the block being read.
@@ -102,6 +117,42 @@
     b.style.setProperty('--c', c);
     if (li) li.style.setProperty('--c', c);
     shown.push(b);
+  });
+  var lang = (document.documentElement.lang || 'en-gb').toLowerCase();
+  function plural(n) { return n + (n === 1 ? ' article' : ' articles'); }
+  function countOf(id) {
+    return fetch('/api/v2/help_center/' + lang + '/sections/' + id + '/articles.json?per_page=1', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) { return d.count || 0; });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.rd-row-date'), function (el) {
+    var t = el.querySelector('time[datetime]') || (el.hasAttribute('datetime') ? el : null);
+    var d = t ? new Date(t.getAttribute('datetime')) : new Date(el.textContent.replace(' at ', ' ').trim());
+    if (!isNaN(d)) (t || el).textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  });
+  if (window.fetch) shown.forEach(function (b) {
+    var id = b.id.replace('rd-sec-', '');
+    var subs = Array.prototype.slice.call(b.querySelectorAll('.rd-subcard'));
+    var jobs = [countOf(id)].concat(subs.map(function (a) {
+      return countOf(a.getAttribute('data-sec-id')).then(function (n) {
+        if (!a.querySelector('.rd-subcard-count')) {
+          var s = document.createElement('span'); s.className = 'rd-subcard-count'; s.textContent = plural(n); a.appendChild(s);
+        }
+        return n;
+      });
+    }));
+    Promise.all(jobs).then(function (ns) {
+      var total = ns.reduce(function (x, y) { return x + y; }, 0);
+      var head = b.querySelector('.rd-block-head');
+      if (head && !head.querySelector('.rd-chip')) {
+        var c = document.createElement('span'); c.className = 'rd-chip'; c.textContent = plural(total); head.appendChild(c);
+      }
+      var li = items[b.id];
+      var link = li && li.querySelector('.rd-side-link');
+      if (link && !link.querySelector('.rd-count')) {
+        var k = document.createElement('span'); k.className = 'rd-count'; k.textContent = total; link.appendChild(k);
+      }
+    }).catch(function () {});
   });
   var side = document.querySelector('.rd-side');
   if (side && !shown.length) side.remove();
