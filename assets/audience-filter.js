@@ -19,7 +19,6 @@
 
   var qs = new URLSearchParams(location.search);
   var onResults = /\/search(\/|$|\?)/.test(location.pathname);
-  var onArticle = /\/articles\/\d+/.test(location.pathname);  // article pages always search everything
   var query = qs.get("query") || "";
   var localeMatch = /\/hc\/([^/]+)\//.exec(location.pathname);
   var locale = localeMatch ? localeMatch[1] : "";
@@ -65,7 +64,9 @@
   /* ---- search forms: carry the choice, and say so in the box ---- */
   function forms() { return document.querySelectorAll("form[role=search], form.search"); }
   function syncForms() {
-    var chosen = onArticle ? "" : current;
+    /* Only the home page and the results page have the audience buttons, so only they name an audience in the box and
+       carry it into the search. Everywhere else (articles, categories, sections) the search just searches everything. */
+    var chosen = (onResults || document.querySelector(".hero-home")) ? current : "";
     Array.prototype.forEach.call(forms(), function (f) {
       var h = f.querySelector("input[name=audience]");
       if (chosen) {

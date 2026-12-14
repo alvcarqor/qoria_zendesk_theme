@@ -7733,7 +7733,7 @@ section.hero-home .h1 {
 /***** Refresh 1.10.0: category page (grey page, section panels with nested subsection cards, hero chips) *****/
 /* Hero: description, count chips, solid white search box */
 .hero-category .page-header-description { font-size: 1.125rem; max-width: 720px; line-height: 1.5; }
-.category-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0; }
+.category-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 24px; }
 .category-stats:empty { display: none; }
 .category-stats span {
   background: rgba(255, 255, 255, 0.2);
@@ -7778,7 +7778,10 @@ section.hero-home .h1 {
 }
 .section-panel-head .see-all-articles { width: auto; margin: 0; padding: 7px 16px; font-size: 0.875rem; }
 /* Thin line ties the subsection cards to their section */
-.section-panel-body { margin-left: 25px; padding-left: 29px; border-left: 2px solid #dfe3f3; display: flex; flex-direction: column; gap: 20px; }
+.section-panel-body { margin-left: 25px; padding-left: 29px; border-left: 2px solid #dfe3f3; display: flex; flex-direction: column; gap: 4px; }
+.section-panel-body .categories-list:last-child { margin-bottom: -16px; }
+/* Article cards inside a panel: the lock sits right after the title, not on top of the arrow */
+.section-panel .category-thumbnail .internal-article-icon { position: static; margin-left: 4px; vertical-align: middle; }
 @media (max-width: 767px) {
   .section-panel { padding: 20px; }
   .section-panel-body { margin-left: 0; padding-left: 0; border-left: 0; }
