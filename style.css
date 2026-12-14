@@ -9307,3 +9307,10 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-side-list li.rd-side-top .rd-side-link { padding: 10px 16px; }
 .rd-side-list li.rd-side-top .rd-side-link:hover { background: #e8ebf9; }
 .rd-subcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+/* Stage 9c: slimmer "Can't find what you need?" band */
+.rd-contact-row { padding: 22px 32px; gap: 14px; }
+.rd-contact-title { font-size: 1.375rem; flex: 1 1 260px; }
+.rd-cta { font-size: 1rem; padding: 10px 22px; }
+.rd-strip { height: 4px; }
+.rd-section.rd-contact { padding-top: 48px; padding-bottom: 48px; }
