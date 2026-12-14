@@ -8514,3 +8514,16 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 /***** Refresh 1.22.3: nested numbered lists use letters (a, b, c), then roman numerals (i, ii, iii) *****/
 .article-body :is(ul, ol) ol { list-style-type: lower-alpha; }
 .article-body :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
+
+/* Refresh 1.22.4: step lists are flat (number tile + connector line), no card per step */
+[dir=ltr] .article-body ol.list-colored > li {
+  border: 0; border-radius: 0; box-shadow: none; background: none;
+  padding: 3px 0 22px 46px; margin: 0;
+}
+[dir=ltr] .article-body ol.list-colored > li:last-child { padding-bottom: 4px; }
+[dir=ltr] .article-body ol.list-colored > li::before { left: 0; top: 0; }
+[dir=ltr] .article-body ol.list-colored > li:not(:last-child)::after {
+  content: ""; position: absolute; left: 13px; top: 34px; bottom: 6px; width: 2px;
+  border-radius: 2px; background: #dfe3f2;
+}
+.article-body ol.list-colored > li > ol, .article-body ol.list-colored > li > ul { margin: 8px 0 0 0; }
