@@ -7857,3 +7857,33 @@ body:has(.panel-page) .footer, body:has(.category-panels) .footer { margin-top: 
 .button-primary:visited, .button-primary:hover:visited { color: #fff; }
 .help-strip .button-secondary:visited { color: var(--refresh-indigo); }
 .help-strip .button-secondary:hover:visited, .help-strip .button-secondary:focus:visited { color: #fff; }
+
+/***** Refresh 1.11.3: home page "Help with other Qoria products" - quiet compact tiles on white *****/
+#main-content .section:has(.promoted-products) { background-color: #fff; padding-top: 48px; padding-bottom: 8px; }
+.promoted-products > h2 { font-size: 1.3125rem; margin-bottom: 20px; }
+.promoted-products > h2::after { display: none; }
+.promoted-products .products-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+.promoted-products .products-list > .single-product { width: auto; max-width: none; flex: none; margin: 0; padding: 0; }
+@media (max-width: 991px) { .promoted-products .products-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) { .promoted-products .products-list { grid-template-columns: minmax(0, 1fr); } }
+.single-product .single-product-inner { box-shadow: none; border-radius: 12px; height: 100%; box-sizing: border-box; background: #fff; }
+.single-product .single-product-inner:before { display: none; }
+.single-product .single-product-inner:hover { transform: none; box-shadow: none; border-color: var(--refresh-indigo); }
+.single-product .single-product-inner .product-thumbnail { padding: 14px 16px; align-items: center; }
+.single-product .single-product-inner .product-thumbnail .product-icon { width: 36px; height: 36px; border-radius: 10px; margin-right: 12px; }
+.single-product .single-product-inner .product-thumbnail .product-icon img { width: 18px; }
+.single-product .single-product-inner .product-thumbnail .product-copy { flex: 1; min-width: 0; }
+.single-product .single-product-inner .product-thumbnail .product-copy .product-title { font-size: 1rem; }
+.single-product .single-product-inner .product-thumbnail .product-copy .product-description {
+  display: block;
+  font-size: 0.8125rem;
+  color: #4b5170;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
