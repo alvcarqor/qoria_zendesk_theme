@@ -234,4 +234,17 @@
       </div>
     </section>
 
+    <section class="help-strip">
+      <div class="container">
+        <h2>Can&rsquo;t find what you&rsquo;re looking for?</h2>
+        <p>Our support team is happy to help.</p>
+        <div class="help-strip-buttons">
+          <a class="button button-primary" href="{{page_path 'new_request'}}">Submit a request</a>
+          {{#if settings.contact_link}}
+          <a class="button button-secondary" href="{{settings.contact_link}}">Contact us</a>
+          {{/if}}
+        </div>
+      </div>
+    </section>
+
 </div>
