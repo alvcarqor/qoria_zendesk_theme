@@ -7860,6 +7860,7 @@ section.hero-home .h1 {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   column-gap: 12px;
+  row-gap: 0; /* the base flex 'gap: 12px' also spaced the rows; the pill has its own margin */
   align-items: center;
 }
 .section-panel .subsection-article-link .subsection-article-icon { grid-column: 1; grid-row: 1; }
