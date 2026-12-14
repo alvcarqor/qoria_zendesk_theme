@@ -7962,10 +7962,15 @@ body > main:has(.hero-request) { background-color: #f1f5f9; }
   box-shadow: var(--refresh-shadow);
 }
 .requests-container .sidebar .sidebar-contents { gap: 20px; }
-.requests-container .sidebar input[type=search],
-.requests-container .sidebar input[type=text] {
+/* The bundle draws the search as a bordered wrapper around a plain input: round and whiten the wrapper, leave the input flat */
+.requests-container aside.sidebar > div:first-of-type {
   border-radius: var(--refresh-radius-sm);
   background: #fff;
+  overflow: hidden;
+}
+.requests-container aside.sidebar > div:first-of-type input {
+  background: transparent;
+  border-radius: 0;
 }
 .requests-container article.requests {
   background: #fff;
