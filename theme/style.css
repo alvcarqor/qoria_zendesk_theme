@@ -8084,3 +8084,17 @@ body [role="listbox"] {
   background-color: #f4f6fb;
 }
 #new-request-form [contenteditable]:focus { outline: 2px solid var(--refresh-indigo); outline-offset: -2px; }
+
+/***** Refresh 1.15.0: error page "Return home" button (white pill, like the home page buttons) *****/
+.hero-error .button {
+  width: auto;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--refresh-indigo);
+  padding: 14px 28px;
+  font-size: 0.9375rem;
+  box-shadow: 0 6px 20px rgba(20, 24, 60, 0.18);
+}
+.hero-error .button:visited { color: var(--refresh-indigo); }
+.hero-error .button:hover, .hero-error .button:focus { background: var(--refresh-indigo); color: #fff; }
+.hero-error .button:hover:visited { color: #fff; }
