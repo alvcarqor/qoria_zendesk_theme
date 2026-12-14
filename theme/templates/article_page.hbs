@@ -46,71 +46,38 @@ document.addEventListener('DOMContentLoaded', (event) => {
         {{breadcrumbs}}
       </div>
     </div>
-    <div class="row">
-      <div>
-        <h1 title="{{article.title}}" class="article-title h1">{{article.title}}</h1>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col metadata-left">
-        {{#is article.created_at article.edited_at}}
-          <span class="meta-data">{{t 'updated'}} {{date article.created_at timeago=true}}</span>
-        {{else}}
-          <span class="meta-data">{{t 'updated'}} {{date article.edited_at timeago=true}}</span>
-        {{/is}}
-      </div>
-      <div class="col metadata-right">
-        <button class="button-unstyled" style="margin-right: 25px; color: inherit;" onclick="javascript:print();">
-          <span class="fal fa-print" aria-hidden="true">
-          </span>
-        </button>
-        <div class="article-subscribe">{{subscribe}}</div>
-      </div>
-    </div>
   </div>
 </section>
 
-<section class="section bg-subtle" style="padding-top: 0;">
+<section class="section rd-article-section">
   <div class="container">
     <div class="article-container" id="article-container">
       <div class="search-container-mobile">
         {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
       </div>
-      <aside class="article-sidebar sidebar sidebar-sticky" aria-labelledby="section-articles-title">
-        <div class="sidebar-contents search-container-desktop">
-          {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
-        </div>
-        <div class="sidebar-sticky sidebar-contents">
-          <div id="tableOfContents" class="visibility-hidden">
-            <div class="sidebar-section">
-              <div class="table-of-contents-container collapsible-sidebar" aria-labelledby="tocHeading">
-                <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="Table of contents menu">
-                  <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon far fa-chevron-down"></i>
-                  <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon far fa-times"></i>
-                </button>
-                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-desktop">Table of contents</h4>
-                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-mobile" id="tocHeading">Table of contents</h4>
-                <div class="table-of-contents">
-                </div>
-                <div class="article-return-to-top">
-                  <a href="#article-container">
-                    <i class="fas fa-arrow-up" style="margin-right: 10px;"></i>
-                    {{t 'return_to_top'}}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          {{#if settings.show_article_sharing}}
-            <div class="article-share sidebar-section">
-              <h4 class="sidenav-title collapsible-sidebar-title">Share this article</h4>
-              {{share}}
-            </div>
-          {{/if}}
-        </div>
-      </aside>
 
       <article id="main-content" class="article">
+
+        <header class="rd-article-head">
+          <span class="rd-bar" aria-hidden="true"></span>
+          <h1 title="{{article.title}}" class="article-title h1">{{article.title}}</h1>
+        </header>
+        <div class="rd-article-meta">
+          <div class="metadata-left">
+            {{#is article.created_at article.edited_at}}
+              <span class="meta-data">{{t 'updated'}} {{date article.created_at timeago=true}}</span>
+            {{else}}
+              <span class="meta-data">{{t 'updated'}} {{date article.edited_at timeago=true}}</span>
+            {{/is}}
+          </div>
+          <div class="metadata-right">
+            <button class="button-unstyled" style="margin-right: 25px; color: inherit;" onclick="javascript:print();" aria-label="Print">
+              <span class="fal fa-print" aria-hidden="true">
+              </span>
+            </button>
+            <div class="article-subscribe">{{subscribe}}</div>
+          </div>
+        </div>
 
         <section class="article-info">
           <div class="article-content">
@@ -263,6 +230,44 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
         </footer>
       </article>
+
+      <aside class="article-sidebar sidebar sidebar-sticky" aria-labelledby="section-articles-title">
+        <div class="sidebar-contents search-container-desktop">
+          {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
+        </div>
+        <div class="sidebar-sticky sidebar-contents">
+          <div id="tableOfContents" class="visibility-hidden">
+            <div class="sidebar-section">
+              <div class="table-of-contents-container collapsible-sidebar" aria-labelledby="tocHeading">
+                <button type="button" class="collapsible-sidebar-toggle" aria-expanded="false" aria-label="Table of contents menu">
+                  <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon chevron-icon far fa-chevron-down"></i>
+                  <i focusable="false" aria-hidden="true" class="collapsible-sidebar-toggle-icon x-icon far fa-times"></i>
+                </button>
+                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-desktop">Table of contents</h4>
+                <h4 class="collapsible-sidebar-title sidenav-title sidenav-title-mobile" id="tocHeading">Table of contents</h4>
+                <div class="table-of-contents">
+                </div>
+                <div class="article-return-to-top">
+                  <a href="#article-container">
+                    <i class="fas fa-arrow-up" style="margin-right: 10px;"></i>
+                    {{t 'return_to_top'}}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          {{#if settings.show_article_sharing}}
+            <div class="article-share sidebar-section">
+              <h4 class="sidenav-title collapsible-sidebar-title">Share this article</h4>
+              {{share}}
+            </div>
+          {{/if}}
+          <div class="rd-help-card">
+            <span class="rd-help-title">Still need help?</span>
+            <a href="{{page_path 'new_request'}}" class="button button-primary">Submit a request</a>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 </section>
