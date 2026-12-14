@@ -7669,3 +7669,63 @@ section.hero-home .h1 {
   font-size: 0.9375rem;
 }
 .subcategories .see-all-articles:hover { background: var(--refresh-indigo); color: #fff; text-decoration: none; }
+
+/***** Refresh 1.9.0: article page frame (breadcrumbs, title block, sidebar cards, article card, help banner, votes, comments) *****/
+/* Breadcrumbs: slightly softer, underline on hover */
+.hero-article .breadcrumbs li { opacity: 0.92; }
+.hero-article .breadcrumbs li + li::before { opacity: 0.7; }
+.hero-article .breadcrumbs li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Title block: the audience pill is added by script after the page loads, so the block keeps room for it
+   (articles without a pill just get a little more space above the title; nothing jumps). */
+.hero-article .row:nth-of-type(2) > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 170px;
+}
+.hero-article .audience-pill-large { margin: 20px 0 12px; }
+.hero-article .article-title { margin-top: 20px; }
+/* Print button: round, translucent; Follow/Unfollow: pill */
+.hero-article .metadata-right .button-unstyled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 0.12s ease-in-out;
+}
+.hero-article .metadata-right .button-unstyled:hover { background: rgba(255, 255, 255, 0.3); }
+.hero-article .article-subscribe button { border-radius: 999px; box-shadow: 0 4px 14px rgba(20, 24, 60, 0.18); }
+/* Sidebar cards (search box keeps its own style) */
+.article-sidebar .sidebar-section {
+  border: 1px solid #e6eaf3;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+}
+.article-sidebar .sidenav-title { font-size: 1.125rem; font-weight: 600; }
+.table-of-contents-container li a { border-radius: 0 8px 8px 0; transition: background-color 0.12s ease; }
+.table-of-contents-container li a:hover { background-color: #f6f7fb; }
+.table-of-contents-container li a.active { border-left-color: var(--refresh-indigo); background-color: #eceefa; font-weight: 600; }
+/* Article card */
+.article-container > .article {
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+}
+/* "Need more help?" banner */
+.article-cta { border-radius: var(--refresh-radius); }
+.article-cta .button { border-radius: 999px; }
+/* Votes: softer dividers; comment box: rounded with the same focus ring as the search fields */
+.article-votes, .article-footer .share-and-vote { border-color: #e6eaf3; }
+.comment-container textarea {
+  border: 1px solid #e6eaf3;
+  border-radius: var(--refresh-radius-sm);
+  padding: 12px 14px;
+  box-sizing: border-box;
+}
+.comment-container textarea:focus {
+  border-color: var(--refresh-indigo);
+  box-shadow: 0 0 0 3px rgba(81, 91, 165, 0.22);
+  outline: none;
+}
