@@ -9048,3 +9048,27 @@ body > main:has(.request-page), body > main:has(.hero-request) { background-colo
 /* Stage 5c: single request divider and sidebar select */
 .request-detail-page .comment { border-bottom: 1.5px solid #f0f0f2; }
 .request-detail-page .request-sidebar select, .request-detail-page .request-sidebar .nesty-input { background-color: #fff; border: 2px solid #d9d9df; }
+
+/* Stage 6: account pages (profile, following, contributions, 404) */
+section.hero-error, section.hero-user-profile, section.hero-activities { background: var(--rd-tint); }
+section.hero-error { text-align: center; padding: 72px 0 80px; }
+section.hero-error .container, section.hero-error .row > div { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+section.hero-error .h1::before { display: none; }
+.rd-404 { font-size: 8.5rem; line-height: 1; font-weight: 700; letter-spacing: -.04em; color: var(--rd-indigo); }
+section.hero-error .lead { color: #3d4266; font-weight: 500; max-width: 640px; margin: 0; }
+section.hero-error .button { background: var(--rd-green); border-color: var(--rd-green); color: var(--rd-charcoal); border-radius: 4px; font-weight: 700; }
+section.hero-error .button:hover { background: var(--rd-green-dark); border-color: var(--rd-green-dark); }
+body > main:has(.hero-error), body > main:has(.panel-page) { background: #f5f5f7; }
+body > main:has(.hero-error) .site-search { text-align: center; padding-top: 48px; }
+.panel-page .sidebar-section, .profile-info, .profile-sidebar .sidebar-section { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30,24,50,.06); }
+.activities-page .activities-info, .profile-page .profile-content, .profile-page .profile-info { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30,24,50,.06); }
+.panel-page .sidenav-title { font-weight: 700; color: #3d4266; }
+.panel-page .collapsible-sidebar-body a.current, .panel-page .collapsible-sidebar-body a.active { background: #e8ebf9; border-radius: 4px; font-weight: 700; color: #1d1e1c; }
+.panel-page .collapsible-sidebar-body a:hover { background: #e8ebf9; border-radius: 4px; }
+.panel-page table thead th { background: #eceefa; color: #3d4266; font-weight: 700; border-bottom: 2px solid #d9d9df; }
+.panel-page table tbody tr:hover :is(td, th) { background: #e8ebf9; }
+.panel-page table td, .panel-page table th { border-color: #f0f0f2; }
+.profile-stats .stat { background: #f4f6ff; border-radius: 4px; padding: 10px 14px; }
+.profile-activity-contribution, .profile-contribution { border-bottom: 1.5px solid #f0f0f2; }
+.profile-page .profile-sorters .dropdown-toggle { border-radius: 4px; }
+.no-activities, .no-activity { color: #3d4266; font-weight: 500; padding: 24px 0; }
