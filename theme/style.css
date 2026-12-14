@@ -8176,3 +8176,44 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .hero-user-profile .user-profile-actions a:visited { color: var(--refresh-indigo); }
 .hero-user-profile .user-profile-actions button:hover, .hero-user-profile .user-profile-actions a:hover,
 .hero-user-profile .community-follow button:hover { background: var(--refresh-indigo); color: #fff; }
+
+/***** Refresh 1.18.0: single request page (hero with the subject, grey page, white conversation card + white details card) *****/
+.request-detail-page .request-container { gap: 28px; align-items: flex-start; }
+.request-detail-page .request-main {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  padding: 32px;
+}
+@media (min-width: 1024px) {
+  .request-detail-page .request-main { flex: 1 1 0; }
+  .request-detail-page .request-sidebar {
+    background: #fff;
+    border-radius: var(--refresh-radius);
+    box-shadow: var(--refresh-shadow);
+    padding: 12px 28px 20px;
+    width: 32%;
+    flex: 0 0 32%;
+  }
+}
+.request-detail-page .request-sidebar { border: 0; }
+.request-detail-page .comment-list { margin: 0; padding: 0; }
+.request-detail-page .comment-list > li + li { border-top: 1px solid #e5e9f2; margin-top: 24px; padding-top: 24px; }
+.request-detail-page .comment-wrapper.comment-official { border-radius: var(--refresh-radius-sm); }
+/* "Add to conversation" bar */
+.request-detail-page .request-main .comment-show-container {
+  border-radius: var(--refresh-radius-sm);
+  border: 1px solid #dbe1ec;
+  background: #f4f6fb;
+  padding: 14px 20px;
+}
+.request-detail-page .request-main .comment-show-container:hover { border-color: var(--refresh-indigo); }
+/* Details: soft dividers, rounded status pill and organisation select */
+.request-detail-page .request-details dt { color: #4b5170; }
+.request-detail-page .status-label { border-radius: 999px; padding: 4px 12px; }
+.request-detail-page .request-sidebar select, .request-detail-page .request-sidebar .nesty-input {
+  border-radius: var(--refresh-radius-sm);
+  border: 1px solid #dbe1ec;
+  background-color: #f4f6fb;
+}
+.request-detail-page .attachments .attachment-item { border-radius: 10px; }
