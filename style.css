@@ -8540,3 +8540,7 @@ body > main:has(.profile-page) { background-color: #f1f5f9; }
 .audience-pill[data-aud-key="school-leaders"]::before { background: #a98be0; }
 .audience-pill-large { padding: 7px 16px 7px 13px; }
 .audience-pill-large::before { width: 10px; height: 10px; margin-right: 9px; }
+
+/* Refresh 1.22.6: article page audience pill sits beside "Updated ..." in the hero */
+.hero-article .audience-pill-meta { margin: 0 0 0 16px; font-size: 14px; padding: 6px 13px 6px 11px; }
+.hero-article .row:nth-of-type(2) > div { min-height: 110px; }
