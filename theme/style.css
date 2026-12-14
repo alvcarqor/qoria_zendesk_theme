@@ -7589,3 +7589,83 @@ section.hero-home .h1 {
 }
 /* Promoted articles container: same side padding as Categories and Products (it carries the wider-gutter class) */
 .container.promoted-articles { padding-left: 8px; padding-right: 8px; }
+
+/***** Refresh 1.8.0: category and section pages (cards, nested subsection cards, article rows) *****/
+/* Category / subcategory / article cards: same look as the home page */
+#main-content .section .subcategories .category-thumbnail {
+  align-items: center;
+  box-sizing: border-box;
+  background-color: #fff;
+  border: 1px solid #e6eaf3;
+  border-radius: var(--refresh-radius);
+  padding: 22px 64px 22px 22px;
+  box-shadow: 0 2px 10px rgba(20, 24, 60, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+#main-content .section .subcategories .category-thumbnail:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--refresh-shadow-hover);
+}
+.subcategories .category-thumbnail .category-icon,
+.subsection-head .category-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e3f4ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.subcategories .category-thumbnail .category-icon img,
+.subsection-head .category-icon img { width: 24px; height: auto; }
+.subcategories .category-thumbnail::after {
+  content: "\f061";
+  font-family: "Font Awesome 6 Pro";
+  font-weight: 400;
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eceefa;
+  color: var(--refresh-indigo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Nested subsection cards on the category page */
+.subsection-card {
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e6eaf3;
+  border-radius: var(--refresh-radius);
+  padding: 20px;
+  box-shadow: var(--refresh-shadow);
+}
+.subsection-head:hover .category-title { color: var(--refresh-indigo); }
+.subsection-article-link {
+  background: #f6f7fb;
+  border-radius: 10px;
+  transition: background-color 0.12s ease;
+}
+.subsection-article-link:hover { background: #eceefa; }
+/* "Show all ..." links: quiet pill buttons */
+.subcategories .see-all-articles {
+  display: inline-flex;
+  width: auto;
+  max-width: none;
+  margin-left: 16px;
+  align-items: center;
+  margin-top: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--refresh-indigo);
+  color: var(--refresh-indigo);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.subcategories .see-all-articles:hover { background: var(--refresh-indigo); color: #fff; text-decoration: none; }
