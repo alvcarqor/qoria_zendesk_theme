@@ -7987,3 +7987,14 @@ body > main:has(.hero-request) { background-color: #f1f5f9; }
   border-radius: var(--refresh-radius);
   box-shadow: var(--refresh-shadow);
 }
+
+/***** Refresh 1.14.0: Submit a request (grey page, one white rounded panel; the fields are drawn by Zendesk's bundle) *****/
+.request-page { background-color: #f1f5f9; padding-top: 48px; padding-bottom: 56px; }
+.request-page .container.request {
+  background: #fff;
+  border-radius: var(--refresh-radius);
+  box-shadow: var(--refresh-shadow);
+  padding: 40px;
+  margin-bottom: 0;
+}
+body > main:has(.request-page) { background-color: #f1f5f9; }
