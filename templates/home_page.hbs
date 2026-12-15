@@ -220,6 +220,14 @@
   var INKS = ['#fff', '#1d1e1c', '#fff', '#1d1e1c', '#fff', '#fff'];
   var lang = (document.documentElement.lang || 'en-gb').toLowerCase();
   var colorByCat = {};
+  // Category icons: every category gets DEFAULT_ICON. To give one its own icon, add a keyword (lower case, part of the category name) and a Font Awesome class to ICONS.
+  var DEFAULT_ICON = 'fa-book-open';
+  var ICONS = { /* 'security': 'fa-shield-alt', 'install': 'fa-download' */ };
+  function iconFor(name) {
+    var n = name.toLowerCase();
+    for (var key in ICONS) { if (n.indexOf(key) !== -1) return ICONS[key]; }
+    return DEFAULT_ICON;
+  }
   function plural(n) { return n + (n === 1 ? ' article' : ' articles'); }
 
   Array.prototype.forEach.call(document.querySelectorAll('.rd-cat'), function (card, i) {
@@ -231,7 +239,9 @@
     var icon = card.querySelector('.rd-cat-icon');
     if (title && icon) {
       var name = title.textContent.trim();
-      icon.textContent = (name.split(/\s+/).pop() || name).charAt(0).toUpperCase();
+      var ic = document.createElement('i');
+      ic.className = 'far ' + iconFor(name);
+      icon.appendChild(ic);
       colorByCat[name] = COLORS[k];
     }
     var chips = card.querySelector('.rd-cat-chips');
