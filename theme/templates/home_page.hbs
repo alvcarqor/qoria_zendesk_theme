@@ -292,6 +292,16 @@
           var got = (d.articles || []).length;
           var published = (d.articles || []).filter(function (a) { return !a.draft; });
           var complete = d.count <= got;
+          // nothing published here yet: dim it and say so (never hide, so nothing flickers or jumps) instead of showing "0 articles"
+          var dim = function (el) {
+            el.classList.add(el === card ? 'rd-cat-empty' : 'rd-chip-empty');
+            Array.prototype.forEach.call(el.querySelectorAll('a'), function (lnk) { lnk.setAttribute('tabindex', '-1'); lnk.setAttribute('aria-disabled', 'true'); });
+          };
+          if (complete && published.length === 0) {
+            pill.textContent = 'Coming soon'; pill.hidden = false;
+            dim(card);
+            return;
+          }
           pill.textContent = plural(complete ? published.length : d.count); pill.hidden = false;
           // per-section counts come from the same data; only trusted when every page of the category was read
           if (!complete) return;
@@ -309,6 +319,7 @@
               });
               Array.prototype.forEach.call(card.querySelectorAll('.rd-cat-chips li[data-sec-id]'), function (row) {
                 var num = by[row.getAttribute('data-sec-id')] || 0, el = row.querySelector('.rd-chip-n');
+                if (num === 0) { dim(row); return; }
                 if (el) { el.textContent = num; el.hidden = false; }
               });
             });
