@@ -9611,3 +9611,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 /* Stage 21: five-colour strip along the bottom of the article title card (same strip as the site header) */
 .rd-article-section .rd-article-meta { position: relative; padding-bottom: 30px; }
 .rd-article-section .rd-article-meta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--rd-green) 0 20%, var(--rd-indigo) 20% 40%, var(--rd-rose) 40% 60%, var(--rd-mustard) 60% 80%, var(--rd-charcoal) 80% 100%); }
+
+/* Stage 21b: one colour strip everywhere, in the header's order (green, indigo, rose, mustard, charcoal) */
+.footer::before, .article-cta::after { background: linear-gradient(90deg, var(--rd-green) 0 20%, var(--rd-indigo) 20% 40%, var(--rd-rose) 40% 60%, var(--rd-mustard) 60% 80%, var(--rd-charcoal) 80% 100%); }
+.rd-strip { background: linear-gradient(90deg, var(--rd-green) 0 20%, var(--rd-indigo) 20% 40%, var(--rd-rose) 40% 60%, var(--rd-mustard) 60% 80%, var(--rd-charcoal) 80% 100%); }
+.rd-strip span { display: none; }
