@@ -236,10 +236,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
       </div>
 
       <aside class="article-sidebar sidebar sidebar-sticky" aria-labelledby="section-articles-title">
-        <div class="sidebar-contents search-container-desktop">
+        <div class="sidebar-sticky sidebar-contents">
+        <div class="search-container-desktop">
           {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
         </div>
-        <div class="sidebar-sticky sidebar-contents">
           <div id="tableOfContents" class="visibility-hidden">
             <div class="sidebar-section">
               <div class="table-of-contents-container collapsible-sidebar" aria-labelledby="tocHeading">
