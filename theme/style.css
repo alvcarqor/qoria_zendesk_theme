@@ -9701,3 +9701,6 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 
 /* Stage 26: heading bars are indigo everywhere (Home headings were three different colours, section toolbar was green) */
 .rd-bar, .rd-toolbar-title .rd-bar { background: var(--rd-indigo); }
+
+/* Stage 27: no colour strip anywhere, including the header */
+.header { border-top: 0 !important; border-image: none !important; }
