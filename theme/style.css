@@ -9913,3 +9913,27 @@ body > main:has(.profile-page) { background-color: #f5f5f7; }
   .profile-page .profile-container, .activities-page .activities-container, .requests-container, .request-detail-page .request-container, .search-page .search-results-container { align-items: stretch; gap: 16px; }
   .profile-page .profile-sidebar, .activities-page .activities-sidebar, .request-detail-page .request-sidebar, .search-page .search-results-sidebar { max-width: none; width: 100%; margin: 0; flex: 0 0 auto; }
 }
+
+/* Stage 43: top bar and account menu (option B). KB name bolder and indigo, header links get a mustard underline on hover, user control is a pill with a ringed avatar, menu has a name header, icons, indigo hover with a left edge and a rose Sign out. */
+@media (min-width: 768px) { .logo span { font-size: 1.0625rem; font-weight: 700; color: var(--rd-indigo); letter-spacing: .01em; } }
+.user-nav-list > li > a:not(.submit-a-request) { position: relative; padding: 6px 0; color: #2b2f4a; }
+.user-nav-list > li > a:not(.submit-a-request):hover, .user-nav-list > li > a:not(.submit-a-request):focus { text-decoration: none; }
+.user-nav-list > li > a:not(.submit-a-request)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px; background: var(--rd-mustard); transform: scaleX(0); transform-origin: left; transition: transform .15s ease; }
+.user-nav-list > li > a:not(.submit-a-request):hover::after, .user-nav-list > li > a:not(.submit-a-request):focus::after { transform: scaleX(1); }
+.user-nav-list > li.dropdown > .dropdown-toggle { padding: 4px 12px 4px 6px; border: 1.5px solid #dfe2f0; border-radius: 99px; background: #fff; color: #2b2f4a; font-weight: 600; transition: border-color .15s ease; }
+.user-nav-list > li.dropdown > .dropdown-toggle:hover, .user-nav-list > li.dropdown > .dropdown-toggle[aria-expanded="true"] { border-color: var(--rd-indigo); text-decoration: none; }
+.user-nav-list .dropdown-toggle .user-avatar { height: 30px; width: 30px; margin-right: 12px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--rd-indigo); }
+.user-nav .dropdown-menu { border: 0; border-radius: 4px; box-shadow: 0 10px 30px rgba(30,24,50,.18); padding: 0 0 6px; min-width: 250px; overflow: hidden; margin-top: 8px; }
+.rd-menu-who { padding: 14px 18px; background: #f5f6fb; border-bottom: 1px solid #e6e8f3; margin-bottom: 4px; }
+.rd-menu-who b { display: block; font-size: .95rem; font-weight: 700; color: #1d1e1c; }
+.rd-menu-who small { color: #6b6f88; font-weight: 500; font-size: .8125rem; }
+.user-nav .dropdown-menu [role="menuitem"] { display: flex; align-items: center; gap: 12px; padding: 11px 18px 11px 14px; border-left: 4px solid transparent; font-weight: 600; font-size: .9375rem; color: #1d1e1c; }
+.user-nav .dropdown-menu [role="menuitem"]::before { content: "\f013"; font-family: "Font Awesome 6 Pro"; font-weight: 400; color: #6b72a8; width: 18px; text-align: center; flex: none; }
+.user-nav .dropdown-menu a[href*="/profiles/"]::before { content: "\f007"; }
+.user-nav .dropdown-menu a[href*="/requests"]::before { content: "\f145"; }
+.user-nav .dropdown-menu a[href*="/contributions"]::before { content: "\f1da"; }
+.user-nav .dropdown-menu [role="menuitem"]:hover, .user-nav .dropdown-menu [role="menuitem"]:focus { background: #eceefa; border-left-color: var(--rd-indigo); color: #1d1e1c; }
+.user-nav .dropdown-menu [role="separator"] { border-bottom: 1px solid #ececf0; margin: 4px 0; }
+.user-nav .dropdown-menu [role="separator"] + [role="menuitem"], .user-nav .dropdown-menu a[href*="logout"], .user-nav .dropdown-menu a[href*="sign_out"] { color: var(--rd-rose); }
+.user-nav .dropdown-menu [role="separator"] + [role="menuitem"]::before, .user-nav .dropdown-menu a[href*="logout"]::before, .user-nav .dropdown-menu a[href*="sign_out"]::before { content: "\f08b"; color: var(--rd-rose); }
+.user-nav .dropdown-menu [role="separator"] + [role="menuitem"]:hover { color: var(--rd-rose); }
