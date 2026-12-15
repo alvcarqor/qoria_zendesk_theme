@@ -278,12 +278,23 @@
           pill.textContent = plural(d.count); pill.hidden = false;
           // per-section counts come from the same request; only trusted when the whole category fits in one page
           if (d.count > (d.articles || []).length) return;
-          var by = {};
-          (d.articles || []).forEach(function (art) { by[art.section_id] = (by[art.section_id] || 0) + 1; });
-          Array.prototype.forEach.call(card.querySelectorAll('.rd-cat-chips li[data-sec-id]'), function (row) {
-            var num = by[row.getAttribute('data-sec-id')] || 0, el = row.querySelector('.rd-chip-n');
-            if (el) { el.textContent = num; el.hidden = false; }
-          });
+          // articles often sit in sub-sections, so roll each one up to the top-level section shown on the tile
+          return fetch('/api/v2/help_center/' + lang + '/categories/' + id + '/sections.json?per_page=100', { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (sd) {
+              var parent = {};
+              (sd.sections || []).forEach(function (sx) { parent[sx.id] = sx.parent_section_id; });
+              var by = {};
+              (d.articles || []).forEach(function (art) {
+                var sid = art.section_id, guard = 0;
+                while (parent[sid] && guard++ < 10) sid = parent[sid];
+                by[sid] = (by[sid] || 0) + 1;
+              });
+              Array.prototype.forEach.call(card.querySelectorAll('.rd-cat-chips li[data-sec-id]'), function (row) {
+                var num = by[row.getAttribute('data-sec-id')] || 0, el = row.querySelector('.rd-chip-n');
+                if (el) { el.textContent = num; el.hidden = false; }
+              });
+            });
         })
         .catch(function () {});
     }
