@@ -9704,3 +9704,24 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 
 /* Stage 27: no colour strip anywhere, including the header */
 .header { border-top: 0 !important; border-image: none !important; }
+
+/* Stage 28: footer on the same indigo gradient and brand tiles as the banners (end of the gradient is a deeper teal so white text stays readable) */
+.footer { background: linear-gradient(135deg, #545ea0 0%, #545ea0 20%, #4f7d92 100%); color: #fff; position: relative; overflow: hidden; }
+.footer::before { content: "" !important; display: block !important; position: absolute !important; top: 0 !important; right: 0 !important; bottom: 0 !important; left: auto !important; width: 50% !important; height: auto !important; background: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271068%27%20height=%27593%27%20viewBox=%270%200%201256%20698%27%3E%3Cg%20transform=%27rotate%2845%29%27%3E%3Crect%20x=%27500%27%20y=%27-424%27%20width=%27586%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%27-300%27%20y=%27-626%27%20width=%271249%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%271004%27%20y=%27-626%27%20width=%271196%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%27772%27%20y=%27-219%27%20width=%271428%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%271138%27%20y=%27-424%27%20width=%271062%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%27737%27%20y=%27-828%27%20width=%271463%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%271000%27%20y=%27-17%27%20width=%271200%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3Crect%20x=%27-300%27%20y=%27-219%27%20width=%27720%27%20height=%27152%27%20rx=%2750%27%20fill=%27none%27%20stroke=%27white%27%20stroke-opacity=%27.30%27%20stroke-width=%272.5%27/%3E%3C/g%3E%3C/svg%3E") no-repeat right -0px top -34px / 1068px 593px !important; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%); mask-image: linear-gradient(90deg, transparent 0, #000 18%); pointer-events: none; }
+.footer .container { position: relative; z-index: 1; }
+.footer a, .footer a:visited, .footer h6, .footer h6 a { color: #fff; }
+.footer img { filter: brightness(0) invert(1); opacity: 1; }
+.footer h6 a:has(i) { border-color: rgba(255, 255, 255, 0.7); background: transparent; color: #fff; }
+.footer h6 a:has(i) i { color: #fff; }
+.footer h6 a:has(i):hover { background: rgba(255, 255, 255, 0.16); }
+.footer .copyright { color: #e3e6f7; border-top-color: rgba(255, 255, 255, 0.28); }
+.footer .copyright a { color: #e3e6f7; }
+
+/* Stage 28b: shorter footer */
+.footer .container { padding-top: 32px !important; padding-bottom: 20px !important; }
+.footer .container > .row:first-child { display: none; }
+.footer h6 { margin: 0 0 10px; }
+.footer ul { margin: 0; }
+.footer ul li:last-child h6 { margin-bottom: 0; }
+.footer img { width: 150px !important; }
+.footer .copyright { margin: 20px 0 0; padding-top: 14px; font-size: 0.875rem; }
