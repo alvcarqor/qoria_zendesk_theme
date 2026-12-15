@@ -9683,3 +9683,18 @@ section.hero.hero:is(.hero-article) .metadata-right .button-unstyled { margin: 0
 section.hero.hero:is(.hero-article) .audience-pill-meta { margin: 0; }
 section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button { background: #fff; color: #1d1e1c; border: 2px solid #fff; }
 .rd-article-section .article { padding-top: 40px; }
+
+/* Stage 25: fixes after the first look at the gradient banners */
+/* Home: white title, white selected filter (keeps the audience dot visible), no mustard line on the Popular card */
+.rd-hero-title .rd-accent { color: #fff; }
+.rd-hero .audience-filter-btn[aria-pressed="true"], .hero-search .audience-filter-btn[aria-pressed="true"] { background: #fff; border-color: #fff; color: #1d1e1c; }
+.rd-popular { border-top: 0; }
+/* One search style in every banner: white box, icon on the left, solid green Search button with dark text */
+.rd-hero .search-home input[type=submit], .hero .search-home input[type=submit] { background-color: var(--rd-green) !important; border-color: var(--rd-green) !important; color: #1d1e1c !important; font-weight: 700; border-radius: 0 4px 4px 0; }
+.hero-category .search-home, .hero-section .search-home { gap: 0; }
+.hero-category .search-home input[type=search], .hero-section .search-home input[type=search] { background: #fff; }
+/* Search results: audience buttons live in the banner, same look as on Home */
+.hero-search .audience-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0; background: none; padding: 0; border: 0; box-shadow: none; }
+.hero-search .audience-filter-label { color: #eef0fb; font-weight: 600; font-size: .9375rem; margin-right: 4px; }
+.hero-search .audience-filter-btn { background: transparent; border: 2px solid #c3c8e8; color: #fff; font-size: .9375rem; padding: 8px 14px; min-height: 40px; border-radius: 4px; font-weight: 700; }
+.hero-search .audience-filter-btn:hover { border-color: #fff; }
