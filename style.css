@@ -9513,3 +9513,16 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 @media (max-width: 991px) {
   .rd-article-section .article-sidebar, .request-page .rd-request-layout .rd-quick { flex: 1 1 100%; }
 }
+
+/* Stage 18: category-card section links become tidy rows instead of ragged stacked pills; contact band spacing matches the other sections; products grid aligned with the headings */
+.rd-cat-chips { display: block; padding: 10px 0 0; margin-top: auto; }
+.rd-cat-chips li { margin: 0; border-top: 1.5px solid #eef0f6; }
+.rd-cat-chips li:first-child { border-top: 1.5px solid #eef0f6; }
+.rd-cat-chips a { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; box-sizing: border-box; background: transparent; border-radius: 0; padding: 11px 4px; font-size: .9375rem; font-weight: 600; color: #1d1e1c; }
+.rd-cat-chips a::after { content: "\2192"; font-weight: 700; color: var(--c); transition: transform .15s ease; flex: none; }
+.rd-cat-chips a:hover { background: var(--t); box-shadow: none; }
+.rd-cat-chips a:hover::after { transform: translateX(3px); }
+.rd-cat-chips .rd-more a { border: 0; background: transparent; padding: 11px 4px; font-weight: 700; color: #2f7556; }
+.rd-cat-chips .rd-more a::after { color: #2f7556; }
+.rd-section.rd-contact { padding-top: 72px; padding-bottom: 72px; }
+.rd-products > .container.promoted-products { padding-left: 8px; padding-right: 8px; box-sizing: border-box; }
