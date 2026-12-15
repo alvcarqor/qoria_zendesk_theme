@@ -10087,3 +10087,6 @@ section.hero.hero-search .rd-search-box .search-home input[type=submit] { border
 /* Stage 55: info announcement tint a step stronger so it never reads as a washed-out grey strip. */
 .announcement.announcement-info { background: linear-gradient(100deg, #d6dcf3 0%, #d3e4ee 50%, #cfebdc 100%); border-bottom: 1px solid #bccbe0; }
 .announcement.announcement-info .announcement-title, .announcement.announcement-info .announcement-icon, .announcement.announcement-info .announcement-close { color: #3a4586; }
+
+/* Stage 56: search-as-you-type dropdown gets a clear indigo border and a stronger shadow so it separates from the category cards behind it. */
+zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22px 50px rgba(30, 24, 50, 0.38), 0 4px 12px rgba(30, 24, 50, 0.18); }
