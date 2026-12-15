@@ -9793,3 +9793,10 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .footer .container > .row:nth-of-type(2) ul { text-align: center; }
 .footer .copyright { text-align: center; }
 .footer h6, .footer h6 a, .footer .copyright { text-shadow: 0 1px 2px rgba(30, 24, 50, 0.28); }
+
+/* Stage 33b: text back to left-aligned; the three columns sit as one group centred on the page */
+.footer .container > .row:nth-of-type(2) > .col, .footer .container > .row:nth-of-type(2) ul { text-align: left; }
+.footer .copyright { text-align: left; }
+.footer .container > .row:nth-of-type(2) { justify-content: center; column-gap: 140px; }
+.footer .container > .row:nth-of-type(2) > .col { flex: 0 0 auto; width: auto; }
+@media (max-width: 767px) { .footer .container > .row:nth-of-type(2) { column-gap: 40px; row-gap: 24px; } }
