@@ -288,9 +288,13 @@
       fetchAll('/api/v2/help_center/' + lang + '/categories/' + id + '/articles.json?per_page=100', 5)
         .then(function (d) {
           if (!d || !(d.count >= 0)) return;
-          pill.textContent = plural(d.count); pill.hidden = false;
-          // per-section counts come from the same request; only trusted when the whole category fits in one page
-          if (d.count > (d.articles || []).length) return;
+          // agents get draft articles from this API too; visitors cannot see them, so leave drafts out of every count
+          var got = (d.articles || []).length;
+          var published = (d.articles || []).filter(function (a) { return !a.draft; });
+          var complete = d.count <= got;
+          pill.textContent = plural(complete ? published.length : d.count); pill.hidden = false;
+          // per-section counts come from the same data; only trusted when every page of the category was read
+          if (!complete) return;
           // articles often sit in sub-sections, so roll each one up to the top-level section shown on the tile
           return fetch('/api/v2/help_center/' + lang + '/categories/' + id + '/sections.json?per_page=100', { credentials: 'same-origin' })
             .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
@@ -298,7 +302,7 @@
               var parent = {};
               (sd.sections || []).forEach(function (sx) { parent[sx.id] = sx.parent_section_id; });
               var by = {};
-              (d.articles || []).forEach(function (art) {
+              published.forEach(function (art) {
                 var sid = art.section_id, guard = 0;
                 while (parent[sid] && guard++ < 10) sid = parent[sid];
                 by[sid] = (by[sid] || 0) + 1;
@@ -316,13 +320,13 @@
   var grid = document.getElementById('rd-recent');
   var sec = document.getElementById('rd-recent-section');
   if (grid && sec && window.fetch) {
-    fetch('/api/v2/help_center/' + lang + '/articles.json?sort_by=updated_at&sort_order=desc&per_page=6&include=sections,categories', { credentials: 'same-origin' })
+    fetch('/api/v2/help_center/' + lang + '/articles.json?sort_by=updated_at&sort_order=desc&per_page=16&include=sections,categories', { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
       .then(function (d) {
         var secs = {}, cats = {};
         (d.sections || []).forEach(function (s) { secs[s.id] = s; });
         (d.categories || []).forEach(function (c) { cats[c.id] = c; });
-        var list = d.articles || [];
+        var list = (d.articles || []).filter(function (a) { return !a.draft; }).slice(0, 6);
         if (!list.length) return;
         list.forEach(function (art) {
           var s = secs[art.section_id], c = s ? cats[s.category_id] : null;
