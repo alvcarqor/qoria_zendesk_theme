@@ -9786,3 +9786,10 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .rd-recent-path { font-size: .8125rem; }
 .rd-recent-when { background: transparent; padding: 0; border-radius: 0; color: #4a5080; font-size: .8125rem; white-space: nowrap; }
 @media (max-width: 767px) { .rd-recent-card { flex-wrap: wrap; padding: 12px 16px; } }
+
+/* Stage 33: footer text centred in its three columns and under them; gradient spread evenly (same stops as the banners) */
+.footer { background: linear-gradient(100deg, #545ea0 0%, #545ea0 10%, #6a8fa0 55%, #71b591 100%); }
+.footer .container > .row:nth-of-type(2) > .col { text-align: center; }
+.footer .container > .row:nth-of-type(2) ul { text-align: center; }
+.footer .copyright { text-align: center; }
+.footer h6, .footer h6 a, .footer .copyright { text-shadow: 0 1px 2px rgba(30, 24, 50, 0.28); }
