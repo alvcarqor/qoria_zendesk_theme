@@ -220,6 +220,7 @@
   }
 
   function build() {
+    if (!AUDIENCES.length) return; // no audience labels in this help centre: no filter row, nothing to filter
     addStyle();
     if (onResults) {
       var container = document.querySelector(".search-results-container");
