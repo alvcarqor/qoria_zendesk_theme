@@ -155,7 +155,18 @@
       list.forEach(function (a) { if (!seen[a.id]) { seen[a.id] = true; articles.push(a); } });
     });
 
+    // Closing a bar hides that announcement for 4 hours in this browser. Editing the article (updated_at changes) brings it back at once.
+    const HIDE_MS = 4 * 60 * 60 * 1000;
+    const dismissKey = function (a) { return 'rd-announcement-' + a.id + '-' + (a.edited_at || a.updated_at || ''); };
+    const isHidden = function (a) {
+      try {
+        const t = parseInt(localStorage.getItem(dismissKey(a)), 10);
+        return !!t && (Date.now() - t) < HIDE_MS;
+      } catch (e) { return false; }
+    };
+
     for (let i = 0; i < articles.length; i++) {
+      if (isHidden(articles[i])) { continue; }
       const title = articles[i].title;
       const body = articles[i].body;
       const names = articles[i].label_names || [];
@@ -163,7 +174,7 @@
       const icon = level === 'outage' ? 'fa-circle-exclamation' : (level === 'warning' ? 'fa-triangle-exclamation' : 'fa-bullhorn');
 
       const html = `
-      <div class="announcement announcement-${level}">
+      <div class="announcement announcement-${level}" data-dismiss-key="${dismissKey(articles[i])}">
         <div class="container announcement-wrap">
           <div class="announcement-inner">
             <span class="announcement-title"><i class="far ${icon} announcement-icon"></i>${title}</span>
@@ -189,7 +200,9 @@
       if (event.target.closest('.announcement-close')) {
       //  console.log("close clicked");
         event.preventDefault();
-        event.target.closest('.announcement').remove();
+        var bar = event.target.closest('.announcement');
+        try { if (bar.getAttribute('data-dismiss-key')) { localStorage.setItem(bar.getAttribute('data-dismiss-key'), String(Date.now())); } } catch (e) {}
+        bar.remove();
       //  console.log("closed");
       }
     });
