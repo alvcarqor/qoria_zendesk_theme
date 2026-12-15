@@ -9884,3 +9884,23 @@ section.hero.hero.hero-error .row, section.hero.hero.hero-error .row > div { max
   section.hero.hero.hero-user-profile .user-profile-actions :is(a, button), section.hero.hero.hero-user-profile .community-follow button { white-space: nowrap; }
   section.hero.hero.hero-user-profile .rd-profile-hero .metadata-right { flex-wrap: wrap; }
 }
+
+/* Stage 41: announcement bar. Brand gradient bar (info), mustard (announcement-warning label) and rose (announcement-outage label); icon, bold title, dash, message, white close button. */
+.announcement { background: linear-gradient(100deg,#545ea0 0%,#545ea0 14%,#6a8fa0 55%,#71b591 100%); color: #fff; border-bottom: 0; text-align: left; padding: 10px 28px; font-weight: 600; justify-content: flex-start; gap: 14px; }
+.announcement .spacer { display: none; }
+.announcement-inner { flex: 1; min-width: 0; justify-content: flex-start; flex-wrap: wrap; gap: 2px 0; }
+.announcement-title { font-weight: 700; margin-right: 0; color: inherit; }
+.announcement-icon { margin-right: 10px; }
+.announcement-sep { margin: 0 10px; opacity: .75; font-weight: 700; }
+.announcement-body, .announcement-body p { color: inherit; font-weight: 500; }
+.announcement a, .announcement a:visited { color: inherit; text-decoration: underline; }
+.announcement-close { margin-left: auto; color: inherit; opacity: .9; align-self: flex-start; padding: 4px; }
+.announcement-close:hover { opacity: 1; }
+.announcement-warning { background: #ecbc40; color: #2d2306; }
+.announcement-outage { background: #b44e56; color: #fff; }
+@media (max-width: 768px) {
+  .announcement { padding: 10px 16px; }
+  .announcement-inner { flex-direction: row; }
+  .announcement-sep { display: none; }
+  .announcement-title { flex: 0 0 100%; }
+}

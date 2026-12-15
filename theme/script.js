@@ -136,7 +136,8 @@
   // announcement
   document.addEventListener('DOMContentLoaded', async function () {
 
-    const label = 'announcement';
+    // Articles labelled announcement (info), announcement-warning or announcement-outage. Outage wins over warning wins over info.
+    const label = 'announcement,announcement-warning,announcement-outage';
     const locale = document.querySelector('html').getAttribute('lang').toLowerCase();
     const url = `/api/v2/help_center/${locale}/articles.json?label_names=${label}`;
     const data = await (await fetch(url)).json();
@@ -145,16 +146,20 @@
     for (let i = 0; i < articles.length; i++) {
       const title = articles[i].title;
       const body = articles[i].body;
+      const names = articles[i].label_names || [];
+      const level = names.indexOf('announcement-outage') !== -1 ? 'outage' : (names.indexOf('announcement-warning') !== -1 ? 'warning' : 'info');
+      const icon = level === 'outage' ? 'fa-circle-exclamation' : (level === 'warning' ? 'fa-triangle-exclamation' : 'fa-bullhorn');
 
       const html = `
-      <div class="announcement">
+      <div class="announcement announcement-${level}">
         <div class="spacer"></div>
         
         <div class="announcement-inner">
           <span class="announcement-title">
-            <i class="far fa-bullhorn fa-rotate-by" style="--fa-rotate-angle: -30deg; margin-right: 1rem;"></i>
+            <i class="far ${icon} announcement-icon"></i>
             ${title}
           </span>
+          <span class="announcement-sep" aria-hidden="true">\u2013</span>
           <div class="announcement-body">
             ${body}
           </div>
