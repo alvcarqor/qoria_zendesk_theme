@@ -137,11 +137,23 @@
   document.addEventListener('DOMContentLoaded', async function () {
 
     // Articles labelled announcement (info), announcement-warning or announcement-outage. Outage wins over warning wins over info.
-    const label = 'announcement,announcement-warning,announcement-outage';
+    // One request per label (a combined label_names list is not guaranteed to match ANY label), merged and de-duplicated.
+    const labels = ['announcement', 'announcement-warning', 'announcement-outage'];
     const locale = document.querySelector('html').getAttribute('lang').toLowerCase();
-    const url = `/api/v2/help_center/${locale}/articles.json?label_names=${label}`;
-    const data = await (await fetch(url)).json();
-    const articles = (data && data.articles) || [];
+    const container = document.querySelector('.announcements-container');
+    if (!container) return;
+    const results = await Promise.all(labels.map(async function (l) {
+      try {
+        const res = await fetch(`/api/v2/help_center/${locale}/articles.json?label_names=${encodeURIComponent(l)}`);
+        const json = await res.json();
+        return (json && json.articles) || [];
+      } catch (e) { return []; }
+    }));
+    const seen = {};
+    const articles = [];
+    results.forEach(function (list) {
+      list.forEach(function (a) { if (!seen[a.id]) { seen[a.id] = true; articles.push(a); } });
+    });
 
     for (let i = 0; i < articles.length; i++) {
       const title = articles[i].title;
@@ -171,7 +183,7 @@
       </div>
     `;
 
-      document.querySelector('.announcements-container').insertAdjacentHTML('beforeend', html);
+      container.insertAdjacentHTML('beforeend', html);
     }
 
   });
