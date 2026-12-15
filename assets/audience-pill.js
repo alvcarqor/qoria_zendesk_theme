@@ -150,7 +150,7 @@
         var id = idOf(a.getAttribute("href"));
         if (!id) return;
         audienceFor(id).then(function (slug) {
-          if (slug && !a.querySelector(".audience-pill") && !(a.parentNode && a.parentNode.querySelector(".audience-pill"))) {
+          if (slug && !a.querySelector(".audience-pill") && !(a.parentNode && a.parentNode.id !== "rd-recent" && a.parentNode.querySelector(".audience-pill"))) {
             rule.place(a, makePill(slug, false, rule.extra));
           }
         });
