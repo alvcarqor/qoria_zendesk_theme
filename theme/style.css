@@ -9866,3 +9866,21 @@ section.hero.hero.hero-error .row, section.hero.hero.hero-error .row > div { max
 .rd-cat-chips li:not(.rd-more) a:hover .rd-chip-icon { color: #1d1e1c; }
 .rd-cat-chips li:not(.rd-more) a:hover .rd-chip-n { color: #1d1e1c; }
 .rd-cat-chips .rd-more a { margin: 0; padding-left: 0; }
+
+/* Stage 40: mobile pass (phone width, found by rendering every template at 390px).
+   - breadcrumbs in banners: one wrapping line instead of four squeezed columns
+   - article rows: date drops under the title instead of squeezing it
+   - footer: single left-aligned column (logo, links, contact + social)
+   - profile buttons: never break their label */
+@media (max-width: 767px) {
+  .hero .sub-nav .breadcrumbs { flex-wrap: wrap; row-gap: 2px; }
+  .hero .sub-nav .breadcrumbs li { flex: 0 0 auto; white-space: nowrap; max-width: 100%; }
+  .rd-row { flex-wrap: wrap; row-gap: 6px; padding: 14px 16px; }
+  .rd-row-title { flex: 1 1 calc(100% - 40px); }
+  .rd-row-date { margin-left: 30px; }
+  .footer .container > .row:nth-of-type(2) { flex-direction: column; align-items: flex-start; justify-content: flex-start; row-gap: 22px; }
+  .footer .container > .row:nth-of-type(2) > .col, .footer .container > .row:nth-of-type(2) > .col:first-child { align-self: flex-start; }
+  .footer .container > .row:nth-of-type(2) > .col img { width: 150px !important; }
+  section.hero.hero.hero-user-profile .user-profile-actions :is(a, button), section.hero.hero.hero-user-profile .community-follow button { white-space: nowrap; }
+  section.hero.hero.hero-user-profile .rd-profile-hero .metadata-right { flex-wrap: wrap; }
+}
