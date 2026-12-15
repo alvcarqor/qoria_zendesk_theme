@@ -9969,3 +9969,24 @@ body > main:has(.profile-page) { background-color: #f5f5f7; }
 .nav-wrapper-mobile .menu-list-mobile-items li:last-child a, .nav-wrapper-mobile .menu-list-mobile-items a[href*="logout"], .nav-wrapper-mobile .menu-list-mobile-items a[href*="sign_out"] { color: var(--rd-rose); }
 .nav-wrapper-mobile .menu-list-mobile-items li:last-child a::before, .nav-wrapper-mobile .menu-list-mobile-items a[href*="logout"]::before, .nav-wrapper-mobile .menu-list-mobile-items a[href*="sign_out"]::before { content: "\f08b"; color: var(--rd-rose); }
 .nav-wrapper-mobile .menu-list-mobile-items a.rd-status-link::before { content: "\f21e"; }
+
+/* Stage 46: phone fixes from live screenshots.
+   - banner breadcrumbs wrap whatever the markup around them is (Stage 40 relied on .sub-nav and did not reach the live article page)
+   - home search icon sits on the input row, not centred over input + stacked button
+   - audience buttons: label on its own line, compact buttons that fit on one row
+   - Recently updated: pill and date line up under the title, date right
+   - article page: search and cards stretch full width, empty table-of-contents space removed */
+@media (max-width: 767px) {
+  section.hero .breadcrumbs { flex-wrap: wrap !important; row-gap: 2px; }
+  section.hero .breadcrumbs li { flex: 0 0 auto !important; white-space: nowrap !important; max-width: 100%; }
+  .rd-hero .site-search .search-home::before { top: 30px; transform: translateY(-50%); }
+  .rd-hero .audience-filter-label { flex: 0 0 100%; margin: 0 0 2px; }
+  .rd-hero .audience-filter-btn { padding: 6px 12px; min-height: 36px; }
+  .rd-recent-card { flex-wrap: wrap; }
+  .rd-recent-text { flex: 1 1 calc(100% - 36px); }
+  .rd-recent-card .audience-pill { margin-left: 36px !important; }
+  .rd-recent-when { margin-left: auto; }
+  .rd-article-section .article-container { align-items: stretch; gap: 16px; }
+  .rd-article-section .article-container .search-container-mobile { flex: none; width: 100%; margin-bottom: 0; }
+  .rd-article-section .article-sidebar .table-of-contents-container .table-of-contents { min-height: 0; }
+}
