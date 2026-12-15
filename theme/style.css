@@ -9769,3 +9769,6 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 /* Stage 30: Recently updated cards use one colour (indigo stripe, neutral date pill); the audience dot is the only other colour */
 .rd-recent-card { border-left-color: var(--rd-indigo) !important; }
 .rd-recent-when { background: #eef0fb; color: #2f3566; }
+
+/* Stage 31: "Help with other Qoria products" hidden for now so Connect Help doesn't push people to the legacy KBs. Delete this rule to bring it back; markup and settings are untouched. */
+.rd-products { display: none !important; }
