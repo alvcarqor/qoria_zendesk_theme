@@ -169,7 +169,7 @@
                   <div class="search-result-title-container">
                     <h2 class="search-result-title">
                       <a href="{{url}}" {{#if is_external}} target="_blank" {{/if}}>
-                        {{title}}
+                        {{#is type 'article'}}<i class="far fa-file-alt rd-row-icon rd-result-icon" aria-hidden="true"></i>{{/is}}{{title}}
                         {{#if is_external}}
                           <i class="far fa-external-link"></i>
                         <!--  <svg viewBox="0 0 12 12" height="12" id="zd-svg-icon-12-new-window-fill">
