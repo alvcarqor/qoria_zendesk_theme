@@ -9526,3 +9526,6 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-cat-chips .rd-more a::after { color: #2f7556; }
 .rd-section.rd-contact { padding-top: 72px; padding-bottom: 72px; }
 .rd-products > .container.promoted-products { padding-left: 8px; padding-right: 8px; box-sizing: border-box; }
+
+/* Stage 18b: audience pill on the Recently updated cards sits just left of the date */
+.rd-recent-card .audience-pill { margin: 0; flex: none; }
