@@ -9698,3 +9698,6 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .hero-search .audience-filter-label { color: #eef0fb; font-weight: 600; font-size: .9375rem; margin-right: 4px; }
 .hero-search .audience-filter-btn { background: transparent; border: 2px solid #c3c8e8; color: #fff; font-size: .9375rem; padding: 8px 14px; min-height: 40px; border-radius: 4px; font-weight: 700; }
 .hero-search .audience-filter-btn:hover { border-color: #fff; }
+
+/* Stage 26: heading bars are indigo everywhere (Home headings were three different colours, section toolbar was green) */
+.rd-bar, .rd-toolbar-title .rd-bar { background: var(--rd-indigo); }
