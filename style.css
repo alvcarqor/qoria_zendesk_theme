@@ -9529,3 +9529,24 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 
 /* Stage 18b: audience pill on the Recently updated cards sits just left of the date */
 .rd-recent-card .audience-pill { margin: 0; flex: none; }
+
+/* Stage 19: end of article - three clearly separate zones (feedback, help, comments), polished */
+.article-footer { margin-top: 56px; }
+/* 1. Feedback: a tinted strip */
+.article-votes { background: #f7f8fc; border: 0; border-radius: 4px; padding: 18px 24px; align-items: center; margin: 0; }
+.article-votes .article-vote { border-width: 1.5px; min-height: 42px; padding: 8px 24px; }
+/* 2. Help: the same gradient band as the home page, instead of the dark photo */
+.article-cta { background: var(--rd-tint) !important; background-image: linear-gradient(120deg, #d9def5 0%, #e6e9f6 45%, #cfe9da 100%) !important; color: #1d1e1c; margin: 28px 0 0; padding: 32px 36px 38px; border-radius: 4px; position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+.article-cta::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, #545ea0 0 25%, #71b591 25% 50%, #ecbc40 50% 75%, #b44e56 75% 100%); }
+.article-cta h3 { flex: 1 1 100%; margin: 0; color: #1d1e1c; font-size: 1.5rem; font-weight: 700; }
+.article-cta p { flex: 1 1 360px; margin: 0; color: #3d4266; font-size: 1.0625rem; font-weight: 500; line-height: 1.5; }
+.article-cta .button { background: var(--rd-green); border: 2px solid var(--rd-green); color: #1d1e1c; border-radius: 4px; font-weight: 700; padding: 12px 26px; flex: none; text-decoration: none; }
+.article-cta .button:hover { background: var(--rd-green-dark); border-color: var(--rd-green-dark); color: #1d1e1c; }
+/* 3. Comments: a rule above, a smaller heading, a compact box */
+.article-comments { margin-top: 56px; padding-top: 32px; border-top: 1.5px solid #dfe3f3; }
+.article-comments .comment-heading { font-size: 1.5rem; }
+.article-comments .comment-total { margin: 4px 0 0; font-size: 1rem; }
+.article-comments + form.comment-form, .article-comments ~ .comment-form { margin-top: 24px; }
+.article-footer .comment-form .comment-container textarea, .article-footer .comment-form .comment-container .ck-content, .article-footer .comment-form .comment-container [contenteditable] { min-height: 120px; }
+.article-footer .comment-form-controls .button, .article-footer .comment-form-controls input[type=submit] { background: var(--rd-green); border-color: var(--rd-green); color: #1d1e1c; border-radius: 4px; font-weight: 700; }
+@media (max-width: 767px) { .article-cta { padding: 24px 20px 30px; } .article-votes { padding: 16px 18px; } }
