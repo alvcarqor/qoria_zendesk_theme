@@ -9499,3 +9499,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 /* Stage 16b: related articles - air above the heading, row-hover tint on the cards */
 .rd-related { padding: 40px 0 56px !important; }
 .rd-related-card:hover { background: #e8ebf9; }
+
+/* Stage 16c: related cards were white on white; give them a visible edge and slightly stronger shadow */
+.rd-related-card { border: 1.5px solid #dfe3f3; border-left: 6px solid var(--rd-indigo); box-shadow: 0 2px 10px rgba(30, 24, 50, 0.09); }
+.rd-related-card:nth-child(3n+2) { border-left-color: var(--rd-green); }
+.rd-related-card:nth-child(3n+3) { border-left-color: var(--rd-mustard); }
