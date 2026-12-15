@@ -45,7 +45,7 @@
         <p class="rd-cat-desc">{{excerpt description}}</p>
         {{#if sections}}
         <ul class="rd-cat-chips">
-          {{#each sections}}<li><a href="{{url}}">{{name}}</a></li>{{/each}}
+          {{#each sections}}<li data-sec-id="{{id}}"><a href="{{url}}">{{name}}</a></li>{{/each}}
         </ul>
         {{/if}}
       </div>
@@ -247,24 +247,44 @@
     var chips = card.querySelector('.rd-cat-chips');
     if (chips && title) {
       var items = chips.children;
-      if (items.length > 3) {
-        var extra = items.length - 3;
-        for (var n = items.length - 1; n >= 3; n--) chips.removeChild(items[n]);
-        var li = document.createElement('li');
-        li.className = 'rd-more';
-        var a = document.createElement('a');
-        a.href = title.getAttribute('href');
-        a.textContent = '+' + extra + ' more';
-        li.appendChild(a);
-        chips.appendChild(li);
-      }
+      var totalSecs = items.length;
+      for (var n = items.length - 1; n >= 3; n--) chips.removeChild(items[n]);
+      Array.prototype.forEach.call(chips.children, function (row) {
+        var link = row.querySelector('a');
+        var fi = document.createElement('i');
+        fi.className = 'far fa-folder rd-chip-icon';
+        fi.setAttribute('aria-hidden', 'true');
+        link.insertBefore(fi, link.firstChild);
+        var cn = document.createElement('em');
+        cn.className = 'rd-chip-n';
+        cn.hidden = true;
+        link.appendChild(cn);
+      });
+      var li = document.createElement('li');
+      li.className = 'rd-more';
+      var a = document.createElement('a');
+      a.href = title.getAttribute('href');
+      a.textContent = 'Browse all ' + totalSecs + (totalSecs === 1 ? ' section' : ' sections') + ' \u2192';
+      li.appendChild(a);
+      chips.appendChild(li);
     }
     var id = card.getAttribute('data-cat-id');
     var pill = card.querySelector('.rd-cat-count');
     if (id && pill && window.fetch) {
-      fetch('/api/v2/help_center/' + lang + '/categories/' + id + '/articles.json?per_page=1', { credentials: 'same-origin' })
+      fetch('/api/v2/help_center/' + lang + '/categories/' + id + '/articles.json?per_page=100', { credentials: 'same-origin' })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(function (d) { if (d && d.count >= 0) { pill.textContent = plural(d.count); pill.hidden = false; } })
+        .then(function (d) {
+          if (!d || !(d.count >= 0)) return;
+          pill.textContent = plural(d.count); pill.hidden = false;
+          // per-section counts come from the same request; only trusted when the whole category fits in one page
+          if (d.count > (d.articles || []).length) return;
+          var by = {};
+          (d.articles || []).forEach(function (art) { by[art.section_id] = (by[art.section_id] || 0) + 1; });
+          Array.prototype.forEach.call(card.querySelectorAll('.rd-cat-chips li[data-sec-id]'), function (row) {
+            var num = by[row.getAttribute('data-sec-id')] || 0, el = row.querySelector('.rd-chip-n');
+            if (el) { el.textContent = num; el.hidden = false; }
+          });
+        })
         .catch(function () {});
     }
   });
