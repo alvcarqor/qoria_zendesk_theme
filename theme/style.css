@@ -9589,3 +9589,4 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
   border-top: 0; border-bottom: 2px solid #515ba5; border-color: #515ba5 !important; border-width: 0 0 2px 0;
 }
 .article-body table.table--color-header:not(:has(thead)) tbody tr:nth-child(2) > :is(td, th) { border-top: 0; }
+.article-body table.table--color-header:not(:has(thead)) tbody tr:first-child > :is(td, th) :is(p, span, strong, b, a) { font-weight: inherit !important; color: inherit !important; font-size: inherit; margin: 0; }
