@@ -66,7 +66,7 @@
   function syncForms() {
     /* Only the home page and the results page have the audience buttons, so only they name an audience in the box and
        carry it into the search. Everywhere else (articles, categories, sections) the search just searches everything. */
-    var chosen = (onResults || document.querySelector(".hero-home")) ? current : "";
+    var chosen = (onResults || document.querySelector(".hero-home, .rd-hero")) ? current : "";
     Array.prototype.forEach.call(forms(), function (f) {
       var h = f.querySelector("input[name=audience]");
       if (chosen) {
