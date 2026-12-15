@@ -9624,3 +9624,9 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
    Match the base .container: full width with 8px sides under 1280px, 90% from 1280px up. */
 .rd-products > .container.promoted-products { width: 100%; padding-left: 8px; padding-right: 8px; }
 @media (min-width: 1280px) { .rd-products > .container.promoted-products { width: 90%; padding-left: 0; padding-right: 0; } }
+
+/* Stage 24a: the five-colour strip lives on the header only. Removed from the footer, contact band, end-of-article call to action and article title card. */
+.footer::before { display: none !important; }
+.article-cta::after { display: none !important; }
+.rd-strip, .rd-contact-inline .rd-strip { display: none !important; }
+.rd-article-section .rd-article-meta::after { display: none !important; }
