@@ -773,7 +773,7 @@
       
       if (document.getElementById("tableOfContents")) {
 
-          const headings = Array.from(document.getElementById("main-content").querySelectorAll('h2, h3, h4'));
+          const headings = Array.from(document.getElementById("main-content").querySelectorAll('h2, h3'));
 
           if (headings) {
               const tocContainer = document.querySelector(".table-of-contents");
@@ -814,6 +814,18 @@
               });
 
               const tocAnchors = tocContainer.querySelectorAll("a");
+              const tocWrap = document.getElementById("tableOfContents");
+              if (!tocAnchors.length) tocWrap.style.display = "none";
+              const tocCount = document.querySelector(".rd-toc-count");
+              const tocFill = document.querySelector(".rd-toc-bar i");
+              const siteHeader = document.querySelector(".header");
+              const articleEl = document.getElementById("main-content");
+              // header height for the sticky contents bar on phones
+              const setHeaderH = () => { if (siteHeader) document.documentElement.style.setProperty("--rd-header-h", siteHeader.offsetHeight + "px"); };
+              setHeaderH();
+              window.addEventListener("resize", setHeaderH);
+              window.addEventListener("scroll", setHeaderH, { passive: true });
+              if (siteHeader) siteHeader.addEventListener("transitionend", setHeaderH);
               // Only headings that have a TOC entry; indexes must match tocAnchors
               const tocHeadings = headings.filter((h) => !h.classList.contains("no-toc"));
 
@@ -825,6 +837,13 @@
               const updateActive = () => {
                   spyTicking = false;
                   if (!tocHeadings.length) return;
+                  // reading progress through the article
+                  if (tocFill && articleEl) {
+                      const ar = articleEl.getBoundingClientRect();
+                      const span = ar.height - (window.innerHeight - SPY_OFFSET);
+                      const pct = span > 0 ? Math.min(1, Math.max(0, (SPY_OFFSET - ar.top) / span)) : 0;
+                      tocFill.style.width = (pct * 100).toFixed(1) + "%";
+                  }
                   let index = 0;
                   tocHeadings.forEach((h, i) => {
                       if (h.getBoundingClientRect().top <= SPY_OFFSET) index = i;
@@ -833,8 +852,12 @@
                   if (atBottom && window.scrollY > 0) index = tocHeadings.length - 1;
                   if (index === spyCurrent || !tocAnchors[index]) return;
                   spyCurrent = index;
-                  tocAnchors.forEach((tab) => tab.classList.remove("active", "current"));
+                  tocAnchors.forEach((tab, i) => {
+                      tab.classList.remove("active", "current");
+                      tab.classList.toggle("done", i < index);
+                  });
                   tocAnchors[index].classList.add("active", "current");
+                  if (tocCount) tocCount.textContent = (index + 1) + " of " + tocAnchors.length;
                   mobileHeader.innerText = tocAnchors[index].innerText;
                   // Keep the active item visible inside a scrolling TOC (never scrolls the page)
                   if (tocContainer.scrollHeight > tocContainer.clientHeight) {
