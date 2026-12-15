@@ -299,7 +299,10 @@
           var when = document.createElement('span');
           when.className = 'rd-recent-when';
           when.textContent = new Date(art.updated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-          a.appendChild(left); a.appendChild(when);
+          var ico = document.createElement('i');
+          ico.className = 'far fa-file-alt rd-row-icon';
+          ico.setAttribute('aria-hidden', 'true');
+          a.appendChild(ico); a.appendChild(left); a.appendChild(when);
           grid.appendChild(a);
         });
         sec.hidden = false;

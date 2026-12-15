@@ -9840,3 +9840,8 @@ section.hero.hero.hero-error .row, section.hero.hero.hero-error .row > div { max
 
 /* Stage 35: category tiles on the home page show a default icon (set in home_page.hbs, DEFAULT_ICON / ICONS) instead of a letter */
 .rd-cat-icon i { font-size: 1.25rem; line-height: 1; font-weight: 400; }
+
+/* Stage 36: icon pattern. Category = book (home tiles), section = folder (category page headers), article = file (every article list: category/section rows, Recently updated, search results). Popular articles keep their numbers. */
+.rd-recent-card .rd-row-icon { font-size: 1.125rem; }
+.rd-result-icon { margin-right: 10px; font-size: 1rem; }
+.rd-sec-icon { color: #6b72a8; font-size: .8em; font-weight: 400; margin-right: 12px; }
