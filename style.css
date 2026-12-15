@@ -9581,3 +9581,11 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 /* Stage 19f: the search box now lives inside the sticky block, so it follows the contents list and share card down the page */
 .rd-article-section .article-sidebar .sidebar-sticky .search-container-desktop { margin: 0; }
 .rd-article-section .article-sidebar .table-of-contents-container .table-of-contents { max-height: calc(100vh - 610px); max-height: calc(100dvh - 610px); min-height: 120px; }
+
+/* Stage 20: tables written by the portal's "Colored Table" template carry table--color-header but may put the header row in <tbody> as <td> cells.
+   Style that first row as the header when there is no <thead> (tables WITH a <thead> are unchanged). */
+.article-body table.table--color-header:not(:has(thead)) tbody tr:first-child > :is(td, th) {
+  background: #eceefa; color: #2f3561; font-size: 0.9375rem; font-weight: 700;
+  border-top: 0; border-bottom: 2px solid #515ba5; border-color: #515ba5 !important; border-width: 0 0 2px 0;
+}
+.article-body table.table--color-header:not(:has(thead)) tbody tr:nth-child(2) > :is(td, th) { border-top: 0; }
