@@ -9550,3 +9550,17 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .article-footer .comment-form .comment-container textarea, .article-footer .comment-form .comment-container .ck-content, .article-footer .comment-form .comment-container [contenteditable] { min-height: 120px; }
 .article-footer .comment-form-controls .button, .article-footer .comment-form-controls input[type=submit] { background: var(--rd-green); border-color: var(--rd-green); color: #1d1e1c; border-radius: 4px; font-weight: 700; }
 @media (max-width: 767px) { .article-cta { padding: 24px 20px 30px; } .article-votes { padding: 16px 18px; } }
+
+/* Stage 19b: the end of the article is detached from the article card: three separate cards */
+.rd-article-col { flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.rd-article-section .article { flex: 0 0 auto; width: 100%; max-width: none; }
+.rd-article-after { display: block; margin: 0; }
+.rd-article-after .article-footer { margin: 0; display: flex; flex-direction: column; gap: 24px; }
+.rd-article-after .article-votes { background: #fff; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); border-radius: 4px; padding: 22px 28px; }
+.rd-article-after .article-cta { margin: 0; }
+.rd-comments-card { background: #fff; border-radius: 4px; box-shadow: 0 2px 8px rgba(30, 24, 50, 0.06); padding: 30px 32px 34px; }
+.rd-comments-card .article-comments { margin: 0; padding: 0; border: 0; }
+.rd-comments-card .article-comments-header { margin-bottom: 0; }
+.rd-comments-card .comment-form { padding-top: 0; margin-top: 14px; }
+@media (max-width: 991px) { .rd-article-col { flex-basis: auto; width: 100%; } }
+@media (max-width: 767px) { .rd-comments-card { padding: 22px 18px 26px; } .rd-article-after .article-votes { padding: 18px; } }

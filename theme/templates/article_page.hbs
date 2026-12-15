@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
         {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
       </div>
 
+      <div class="rd-article-col">
       <article id="main-content" class="article">
 
         <header class="rd-article-head">
@@ -121,7 +122,8 @@ document.addEventListener('DOMContentLoaded', (event) => {
             
           </div>
         </section>
-        <footer>
+      </article>
+        <footer class="rd-article-after">
           <div class="article-footer">
             {{#if settings.show_article_sharing}}
               <div class="article-share">
@@ -163,6 +165,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
             {{#if settings.show_article_comments}}
 
+              <div class="rd-comments-card">
               <section class="article-comments">
                 <div class="article-comments-header">
                   <div>
@@ -224,12 +227,13 @@ document.addEventListener('DOMContentLoaded', (event) => {
                 <div class="comment-form-controls">{{input type='submit'}}</div>
               </div>
             {{/form}}
+              </div>
 
             {{/if}}
           </div>
 
         </footer>
-      </article>
+      </div>
 
       <aside class="article-sidebar sidebar sidebar-sticky" aria-labelledby="section-articles-title">
         <div class="sidebar-contents search-container-desktop">
