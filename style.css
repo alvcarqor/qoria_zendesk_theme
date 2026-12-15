@@ -9800,3 +9800,9 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .footer .container > .row:nth-of-type(2) { justify-content: center; column-gap: 140px; }
 .footer .container > .row:nth-of-type(2) > .col { flex: 0 0 auto; width: auto; }
 @media (max-width: 767px) { .footer .container > .row:nth-of-type(2) { column-gap: 40px; row-gap: 24px; } }
+
+/* Stage 33c: footer layout B. Logo flush left with the page body, Contact us block flush right, links between them with equal gaps. Text left-aligned. */
+.footer .container > .row:nth-of-type(2) { justify-content: space-between; column-gap: 0; align-items: flex-start; }
+.footer .container > .row:nth-of-type(2) > .col { flex: 0 0 auto; width: auto; text-align: left; }
+.footer .container > .row:nth-of-type(2) > .col:first-child { align-self: center; }
+@media (max-width: 767px) { .footer .container > .row:nth-of-type(2) { row-gap: 24px; justify-content: flex-start; column-gap: 40px; } }
