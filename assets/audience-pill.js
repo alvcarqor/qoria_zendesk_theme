@@ -83,6 +83,7 @@
       } },
     { sel: "a.subsection-article-link", place: function (a, p) { a.insertBefore(p, a.querySelector(".internal-article-icon")); } },
     { sel: "a.category-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".category-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } },
+    { sel: "a.rd-recent-card[href*='/articles/']", place: function (a, p) { a.insertBefore(p, a.querySelector(".rd-recent-when")); } },
     { sel: "a.article-link[href*='/articles/']", place: function (a, p) { var t = a.querySelector(".article-title"); if (t) t.parentNode.insertBefore(p, t.nextSibling); } }
   ];
 
