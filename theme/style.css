@@ -9725,3 +9725,13 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .footer ul li:last-child h6 { margin-bottom: 0; }
 .footer img { width: 150px !important; }
 .footer .copyright { margin: 20px 0 0; padding-top: 14px; font-size: 0.875rem; }
+
+/* Stage 28c: footer without tiles and with a bolder gradient. Indigo is held under the text, the green arrives on the empty right-hand side. */
+.footer { background: linear-gradient(100deg, #545ea0 0%, #545ea0 42%, #71b591 100%); }
+.footer::before { display: none !important; }
+.footer .container > .row:nth-of-type(2) { max-width: 64%; }
+.footer h6 { margin: 0; }
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer ul > a, .footer ul > li { display: block; margin: 0 0 14px; }
+.footer ul > a > li { margin: 0; }
+.footer ul > li:last-child, .footer ul > a:last-child { margin-bottom: 0; }
