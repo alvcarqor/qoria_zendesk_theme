@@ -9735,3 +9735,7 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .footer ul > a, .footer ul > li { display: block; margin: 0 0 14px; }
 .footer ul > a > li { margin: 0; }
 .footer ul > li:last-child, .footer ul > a:last-child { margin-bottom: 0; }
+
+/* Stage 28d: columns back across the full width; the gradient holds indigo under all the text and turns green at the far right */
+.footer .container > .row:nth-of-type(2) { max-width: none; }
+.footer { background: linear-gradient(100deg, #545ea0 0%, #545ea0 70%, #71b591 100%); }
