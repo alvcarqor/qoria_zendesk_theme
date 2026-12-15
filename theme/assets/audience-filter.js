@@ -9,11 +9,12 @@
  * Why the API and not hiding results: Zendesk only renders one page of results, so hiding would miss matches on
  * later pages. The API is same-origin, so restricted articles follow the reader's own access.
  *
- * To change which audiences are offered, edit AUDIENCES below (the text after "audience:" on the label; matching
- * ignores case). It should list the same names as the portal's Audiences setting.
+ * The buttons are built from the Help Center's own article labels: every label "audience:<name>" that is on at least
+ * one article becomes a button, so adding an audience in the portal and publishing an article with it is enough.
+ * AUDIENCES below is only the fallback if the label list can't be fetched.
  */
 (function () {
-  var AUDIENCES = ["IT admins", "Teachers"];
+  var AUDIENCES = ["IT admins", "Teachers"]; // fallback only, used if the label list can't be fetched
   var PER_PAGE = 15;
   var STORE = "qoriaAudience";
 
@@ -241,6 +242,34 @@
     else if (!onResults) syncForms();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  /* Ask the Help Center which "audience:" labels exist (and are used), then build. Falls back to AUDIENCES. */
+  function loadAudiences() {
+    var found = {}, names = [], pages = 0;
+    function next(url) {
+      return fetch(url, { credentials: "same-origin" })
+        .then(function (r) { if (!r.ok) throw new Error("labels " + r.status); return r.json(); })
+        .then(function (d) {
+          (d.labels || []).forEach(function (l) {
+            var m = /^audience:\s*(.+)$/i.exec(l.name || "");
+            if (!m || l.article_count === 0) return;
+            var n = m[1].trim(), k = n.toLowerCase();
+            if (!found[k]) { found[k] = 1; names.push(n); }
+          });
+          if (d.next_page && ++pages < 5) return next(d.next_page);
+        });
+    }
+    return next("/api/v2/help_center/articles/labels.json?per_page=100").then(function () {
+      names.sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+      return names;
+    });
+  }
+  function start() {
+    var done = false;
+    function go(list) { if (done) return; done = true; if (list) AUDIENCES = list; build(); }
+    setTimeout(function () { go(null); }, 3000);
+    loadAudiences().then(go, function () { go(null); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
