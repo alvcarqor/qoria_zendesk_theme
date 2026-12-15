@@ -10036,3 +10036,16 @@ body > main:has(.profile-page) { background-color: #f5f5f7; }
   #tableOfContents .article-return-to-top { margin-top: 4px; }
   .article-body :is(h2, h3) { scroll-margin-top: calc(var(--rd-header-h, 72px) + 70px); }
 }
+
+/* Stage 48: announcement bar content sits in the same .container as the header and page content (icon, text, close button on the container edges); a little taller. */
+.announcement { padding: 12px 0; }
+.announcement-wrap { display: flex; align-items: flex-start; gap: 12px; }
+.announcement-wrap .announcement-icon { margin: 3px 0 0; flex: none; }
+.announcement-wrap .announcement-inner { flex: 1; min-width: 0; display: block; line-height: 1.5; }
+.announcement-wrap .announcement-body, .announcement-wrap .announcement-body p { display: inline; margin: 0; }
+.announcement-wrap .announcement-close { margin-left: auto; flex: none; align-self: flex-start; }
+@media (max-width: 768px) {
+  .announcement { padding: 10px 0; }
+  .announcement-wrap { gap: 10px; }
+  .announcement-wrap .announcement-title { display: block; }
+}
