@@ -165,9 +165,8 @@
       const html = `
       <div class="announcement announcement-${level}">
         <div class="container announcement-wrap">
-          <i class="far ${icon} announcement-icon"></i>
           <div class="announcement-inner">
-            <span class="announcement-title">${title}</span>
+            <span class="announcement-title"><i class="far ${icon} announcement-icon"></i>${title}</span>
             <span class="announcement-sep" aria-hidden="true">\u2013</span>
             <div class="announcement-body">
               ${body}

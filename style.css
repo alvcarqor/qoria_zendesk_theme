@@ -10058,3 +10058,6 @@ body > main:has(.profile-page) { background-color: #f5f5f7; }
   .announcement-wrap { padding-left: 32px; padding-right: 32px; }
   .announcement-wrap .announcement-close { right: 4px; }
 }
+
+/* Stage 50: announcement icon sits inline in front of the title (centred with it on phones). */
+.announcement-wrap .announcement-icon { margin: 0 10px 0 0; }
