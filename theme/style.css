@@ -9564,3 +9564,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-comments-card .comment-form { padding-top: 0; margin-top: 14px; }
 @media (max-width: 991px) { .rd-article-col { flex-basis: auto; width: 100%; } }
 @media (max-width: 767px) { .rd-comments-card { padding: 22px 18px 26px; } .rd-article-after .article-votes { padding: 18px; } }
+
+/* Stage 19c: the footer's old flex centring shrank the comments card; make every card full width */
+.rd-article-after .article-footer { align-items: stretch; justify-content: flex-start; }
+.rd-article-after .article-footer > * { width: 100%; box-sizing: border-box; }
+.rd-comments-card .comment-form, .rd-comments-card .comment-container { width: 100%; }
