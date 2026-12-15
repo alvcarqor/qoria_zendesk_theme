@@ -9569,3 +9569,6 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .rd-article-after .article-footer { align-items: stretch; justify-content: flex-start; }
 .rd-article-after .article-footer > * { width: 100%; box-sizing: border-box; }
 .rd-comments-card .comment-form, .rd-comments-card .comment-container { width: 100%; }
+
+/* Stage 19d: one help prompt, not two - the card under the article stays, the sidebar duplicate goes */
+.article-sidebar .rd-help-card { display: none; }
