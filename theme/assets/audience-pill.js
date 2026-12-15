@@ -132,6 +132,12 @@
       var found = known[key];
       if (found && !pill) title.appendChild(makePill(found, false, "audience-pill-suggest"));
       else if (!found && pill) pill.parentNode.removeChild(pill);
+      /* With an audience picked (home page / results page only), hide rows tagged for a different audience.
+         Rows with no audience label are general articles and stay. */
+      var chosen = "";
+      try { chosen = sessionStorage.getItem("qoriaAudience") || ""; } catch (e) { chosen = ""; }
+      var filterOn = chosen && (document.querySelector(".hero-home, .rd-hero") || /\/search(\/|$|\?)/.test(location.pathname));
+      row.style.display = (filterOn && found && shown(found).toLowerCase() !== chosen.toLowerCase()) ? "none" : "";
     });
   }
   if (window.MutationObserver) new MutationObserver(scanSuggestions).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
