@@ -271,8 +271,21 @@
     var id = card.getAttribute('data-cat-id');
     var pill = card.querySelector('.rd-cat-count');
     if (id && pill && window.fetch) {
-      fetch('/api/v2/help_center/' + lang + '/categories/' + id + '/articles.json?per_page=100', { credentials: 'same-origin' })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      // read up to 5 pages of 100 so big categories (over 100 articles) still get per-section counts
+      var fetchAll = function (url, pages) {
+        return fetch(url, { credentials: 'same-origin' })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function (d) {
+            if (d && d.next_page && pages > 1) {
+              return fetchAll(d.next_page, pages - 1).then(function (more) {
+                d.articles = (d.articles || []).concat((more && more.articles) || []);
+                return d;
+              });
+            }
+            return d;
+          });
+      };
+      fetchAll('/api/v2/help_center/' + lang + '/categories/' + id + '/articles.json?per_page=100', 5)
         .then(function (d) {
           if (!d || !(d.count >= 0)) return;
           pill.textContent = plural(d.count); pill.hidden = false;
