@@ -9904,3 +9904,12 @@ section.hero.hero.hero-error .row, section.hero.hero.hero-error .row > div { max
   .announcement-sep { display: none; }
   .announcement-title { flex: 0 0 100%; }
 }
+
+/* Stage 42: profile page body. Heading bar indigo (the last green one), same grey as the rest of the site, bio text padded inside the sidebar card. On phones the two-column containers (profile, activity, requests, single request, search) stretch full width instead of shrinking each card to its content. */
+.profile-page .rd-h2::before { background: var(--rd-indigo); }
+body > main:has(.profile-page) { background-color: #f5f5f7; }
+.profile-page .profile-sidebar .description { padding: 4px 24px 8px; margin: 0; }
+@media (max-width: 767px) {
+  .profile-page .profile-container, .activities-page .activities-container, .requests-container, .request-detail-page .request-container, .search-page .search-results-container { align-items: stretch; gap: 16px; }
+  .profile-page .profile-sidebar, .activities-page .activities-sidebar, .request-detail-page .request-sidebar, .search-page .search-results-sidebar { max-width: none; width: 100%; margin: 0; flex: 0 0 auto; }
+}
