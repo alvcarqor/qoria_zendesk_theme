@@ -9572,3 +9572,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 
 /* Stage 19d: one help prompt, not two - the card under the article stays, the sidebar duplicate goes */
 .article-sidebar .rd-help-card { display: none; }
+
+/* Stage 19e: the header is sticky (about 96px), so the sticky sidebars must stop below it instead of sliding underneath */
+.rd-article-section .article-sidebar .sidebar-sticky { top: 116px; }
+.rd-article-section .article-sidebar .table-of-contents-container .table-of-contents { max-height: calc(100vh - 540px); max-height: calc(100dvh - 540px); min-height: 120px; }
+.rd-side { top: 116px; }
