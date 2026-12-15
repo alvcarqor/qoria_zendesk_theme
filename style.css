@@ -9590,3 +9590,17 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 }
 .article-body table.table--color-header:not(:has(thead)) tbody tr:nth-child(2) > :is(td, th) { border-top: 0; }
 .article-body table.table--color-header:not(:has(thead)) tbody tr:first-child > :is(td, th) :is(p, span, strong, b, a) { font-weight: inherit !important; color: inherit !important; font-size: inherit; margin: 0; }
+
+/* Stage 18c: category-card sections sit in a soft tinted panel with a coloured marker per row */
+.rd-cat-chips { background: #f7f8fc; border-radius: 4px; padding: 4px 0; margin-top: auto; }
+.rd-cat-chips li, .rd-cat-chips li:first-child { border-top: 1.5px solid #e9ecf6; }
+.rd-cat-chips li:first-child { border-top: 0; }
+.rd-cat-chips a { padding: 12px 16px; gap: 12px; }
+.rd-cat-chips a::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--c); flex: none; }
+.rd-cat-chips a > * , .rd-cat-chips a { min-width: 0; }
+.rd-cat-chips a::after { margin-left: auto; opacity: .45; }
+.rd-cat-chips a:hover { background: #fff; box-shadow: none; }
+.rd-cat-chips a:hover::after { opacity: 1; transform: translateX(3px); }
+.rd-cat-chips .rd-more a { padding: 12px 16px; }
+.rd-cat-chips .rd-more a::before { content: none; }
+.rd-cat-chips a { justify-content: flex-start; }
