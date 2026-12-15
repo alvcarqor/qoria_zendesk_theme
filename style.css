@@ -9945,3 +9945,27 @@ body > main:has(.profile-page) { background-color: #f5f5f7; }
 /* Stage 44b: hover/open state tints the pill instead of turning its border indigo, so only the avatar ring is indigo */
 .user-nav-list > li.dropdown > .dropdown-toggle:hover, .user-nav-list > li.dropdown > .dropdown-toggle[aria-expanded="true"] { background: #f1f2fa; border-color: #c9cde6; }
 .user-nav-list > li.dropdown > .dropdown-toggle .user-avatar { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--rd-indigo); }
+
+/* Stage 45: phone menu to match the desktop account menu (Stage 43). Tinted profile block, icon rows with an indigo hover edge, green request button, rose Sign out. */
+.nav-wrapper-mobile .menu-button-mobile { min-width: 0; padding: 4px; }
+.nav-wrapper-mobile .menu-button-mobile i { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; font-size: 1.25rem; color: #2b2f4a; transition: background .15s ease; }
+.nav-wrapper-mobile .menu-button-mobile[aria-expanded="true"] i { background: #eceefa; color: var(--rd-indigo); }
+.nav-wrapper-mobile .menu-list-mobile { border: 0; border-radius: 0 0 4px 4px; box-shadow: 0 14px 26px rgba(30,24,50,.2); padding: 0 0 8px; top: 100%; }
+.nav-wrapper-mobile .menu-list-mobile-items .item { margin: 0; }
+.nav-wrapper-mobile .menu-list-mobile-items a { display: flex; align-items: center; gap: 12px; padding: 13px 20px 13px 16px; border-left: 4px solid transparent; font-weight: 600; font-size: .9375rem; color: #1d1e1c; }
+.nav-wrapper-mobile .menu-list-mobile-items a::before { content: "\f013"; font-family: "Font Awesome 6 Pro"; font-weight: 400; color: #6b72a8; width: 18px; text-align: center; flex: none; }
+.nav-wrapper-mobile .menu-list-mobile-items a[href*="/requests"]::before { content: "\f145"; }
+.nav-wrapper-mobile .menu-list-mobile-items a[href*="/contributions"]::before { content: "\f1da"; }
+.nav-wrapper-mobile .menu-list-mobile-items a[href*="/profiles/"]::before { content: none; }
+.nav-wrapper-mobile .menu-list-mobile-items a:hover, .nav-wrapper-mobile .menu-list-mobile-items a:focus, .nav-wrapper-mobile .menu-list-mobile-items a:active { background: #eceefa; border-left-color: var(--rd-indigo); text-decoration: none; }
+.nav-wrapper-mobile .menu-list-mobile-items .user-avatar-item { background: #f5f6fb; border-bottom: 1px solid #e6e8f3; margin-bottom: 4px; }
+.nav-wrapper-mobile .menu-list-mobile-items .my-profile { align-items: center; padding: 14px 20px 14px 16px; }
+.nav-wrapper-mobile .menu-list-mobile-items .my-profile .menu-profile-avatar { height: 34px; width: 34px; margin: 0 14px 0 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--rd-indigo); }
+.nav-wrapper-mobile .menu-list-mobile-items .my-profile > div { line-height: 1.3; }
+.nav-wrapper-mobile .menu-list-mobile-items .my-profile > div > div:first-child { font-weight: 700; }
+.nav-wrapper-mobile .menu-list-mobile-items .nav-divider { border-bottom: 1px solid #ececf0; margin: 6px 0; }
+.nav-wrapper-mobile .menu-list-mobile-items a.submit-a-request { display: block; text-align: center; margin: 6px 20px; padding: 12px 16px; border-left: 0; width: auto; border-radius: 4px; font-weight: 700; }
+.nav-wrapper-mobile .menu-list-mobile-items a.submit-a-request::before { content: none; }
+.nav-wrapper-mobile .menu-list-mobile-items li:last-child a, .nav-wrapper-mobile .menu-list-mobile-items a[href*="logout"], .nav-wrapper-mobile .menu-list-mobile-items a[href*="sign_out"] { color: var(--rd-rose); }
+.nav-wrapper-mobile .menu-list-mobile-items li:last-child a::before, .nav-wrapper-mobile .menu-list-mobile-items a[href*="logout"]::before, .nav-wrapper-mobile .menu-list-mobile-items a[href*="sign_out"]::before { content: "\f08b"; color: var(--rd-rose); }
+.nav-wrapper-mobile .menu-list-mobile-items a.rd-status-link::before { content: "\f21e"; }
