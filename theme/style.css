@@ -9619,3 +9619,8 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 
 /* Stage 22: captions lose the lavender pill (it matched the table header); the bold/italic text stays, in a muted indigo */
 .article-body figure figcaption { background-color: transparent !important; border-radius: 0 !important; padding: 0 !important; display: block !important; text-align: center; color: #4a5080; margin-top: 12px; }
+
+/* Stage 23: the products section used width:90% at every window size, so below 1280px it sat ~5% in from the sections above it.
+   Match the base .container: full width with 8px sides under 1280px, 90% from 1280px up. */
+.rd-products > .container.promoted-products { width: 100%; padding-left: 8px; padding-right: 8px; }
+@media (min-width: 1280px) { .rd-products > .container.promoted-products { width: 90%; padding-left: 0; padding-right: 0; } }
