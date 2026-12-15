@@ -10083,3 +10083,7 @@ section.hero.hero-search .rd-search-box .search-home input[type=submit] { border
 /* Stage 54: info announcement = pale tint of the brand gradient (indigo to green) instead of flat lavender. */
 .announcement.announcement-info { background: linear-gradient(100deg, #e6e9f7 0%, #e3ecf1 50%, #e2f1e9 100%); border-bottom: 1px solid #d3dde8; color: #2f3561; }
 .announcement.announcement-info .announcement-title, .announcement.announcement-info .announcement-icon, .announcement.announcement-info .announcement-close { color: #454f8f; }
+
+/* Stage 55: info announcement tint a step stronger so it never reads as a washed-out grey strip. */
+.announcement.announcement-info { background: linear-gradient(100deg, #d6dcf3 0%, #d3e4ee 50%, #cfebdc 100%); border-bottom: 1px solid #bccbe0; }
+.announcement.announcement-info .announcement-title, .announcement.announcement-info .announcement-icon, .announcement.announcement-info .announcement-close { color: #3a4586; }
