@@ -9495,3 +9495,7 @@ section.hero.hero-user-profile .metadata-right a, section.hero.hero-user-profile
 .search-page .no-results .action-prompt + .action-prompt { margin-top: 22px; }
 .search-page .no-results .action-prompt a, .search-page .no-results .action-prompt a:visited { display: inline-block; background: var(--rd-green); color: #1d1e1c; font-weight: 700; border-radius: 4px; padding: 11px 22px; text-decoration: none; }
 .search-page .no-results .action-prompt a:hover { background: var(--rd-green-dark); }
+
+/* Stage 16b: related articles - air above the heading, row-hover tint on the cards */
+.rd-related { padding: 40px 0 56px !important; }
+.rd-related-card:hover { background: #e8ebf9; }
