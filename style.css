@@ -10049,3 +10049,12 @@ body > main:has(.profile-page) { background-color: #f5f5f7; }
   .announcement-wrap { gap: 10px; }
   .announcement-wrap .announcement-title { display: block; }
 }
+
+/* Stage 49: announcement text centred in the container; close button pinned to the container's right edge. */
+.announcement-wrap { position: relative; justify-content: center; padding-left: 40px; padding-right: 40px; }
+.announcement-wrap .announcement-inner { flex: 0 1 auto; text-align: center; }
+.announcement-wrap .announcement-close { position: absolute; right: 8px; top: 0; margin: 0; }
+@media (max-width: 768px) {
+  .announcement-wrap { padding-left: 32px; padding-right: 32px; }
+  .announcement-wrap .announcement-close { right: 4px; }
+}
