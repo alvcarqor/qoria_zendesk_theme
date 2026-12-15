@@ -9765,3 +9765,7 @@ section.hero.hero:is(.hero-article) .rd-article-meta .article-subscribe button {
 .article-cta .button { background: #fff; border-color: #fff; color: #2f3566; }
 .article-cta .button:hover { background: #e8ebf9; border-color: #e8ebf9; color: #2f3566; }
 .article-cta p { padding-left: 22px; }
+
+/* Stage 30: Recently updated cards use one colour (indigo stripe, neutral date pill); the audience dot is the only other colour */
+.rd-recent-card { border-left-color: var(--rd-indigo) !important; }
+.rd-recent-when { background: #eef0fb; color: #2f3566; }
