@@ -9837,3 +9837,6 @@ section.hero.hero.hero-error .button { background: #fff; border-color: #fff; col
 section.hero.hero.hero-error .button:hover { background: #eef0fb; border-color: #eef0fb; color: var(--rd-indigo); }
 section.hero.hero.hero-error .row, section.hero.hero.hero-error .row > div { max-width: 100%; min-width: 0; margin-left: 0; margin-right: 0; box-sizing: border-box; padding-left: 16px; padding-right: 16px; }
 @media (max-width: 767px) { section.hero.hero.hero-error .rd-404 { font-size: 5rem; } section.hero.hero.hero-user-profile .rd-profile-id { flex-direction: column; align-items: flex-start; gap: 14px; } }
+
+/* Stage 35: category tiles on the home page show a default icon (set in home_page.hbs, DEFAULT_ICON / ICONS) instead of a letter */
+.rd-cat-icon i { font-size: 1.25rem; line-height: 1; font-weight: 400; }
