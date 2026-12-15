@@ -164,22 +164,19 @@
 
       const html = `
       <div class="announcement announcement-${level}">
-        <div class="spacer"></div>
-        
-        <div class="announcement-inner">
-          <span class="announcement-title">
-            <i class="far ${icon} announcement-icon"></i>
-            ${title}
-          </span>
-          <span class="announcement-sep" aria-hidden="true">\u2013</span>
-          <div class="announcement-body">
-            ${body}
+        <div class="container announcement-wrap">
+          <i class="far ${icon} announcement-icon"></i>
+          <div class="announcement-inner">
+            <span class="announcement-title">${title}</span>
+            <span class="announcement-sep" aria-hidden="true">\u2013</span>
+            <div class="announcement-body">
+              ${body}
+            </div>
           </div>
+          <button type="button" aria-label="Close" class="announcement-close">
+            <i focusable="false" aria-hidden="true" class="x-icon far fa-times"></i>
+          </button>
         </div>
-        
-        <button type="button" aria-label="Close" class="announcement-close">
-          <i focusable="false" aria-hidden="true" class="x-icon far fa-times"></i>
-        </button>
       </div>
     `;
 
@@ -193,7 +190,7 @@
       if (event.target.closest('.announcement-close')) {
       //  console.log("close clicked");
         event.preventDefault();
-        event.target.closest('.announcement-close').parentElement.remove();
+        event.target.closest('.announcement').remove();
       //  console.log("closed");
       }
     });
