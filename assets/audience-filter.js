@@ -13,7 +13,7 @@
  * ignores case). It should list the same names as the portal's Audiences setting.
  */
 (function () {
-  var AUDIENCES = ["IT admins", "Teachers", "School leaders"];
+  var AUDIENCES = ["IT admins", "Teachers"];
   var PER_PAGE = 15;
   var STORE = "qoriaAudience";
 
