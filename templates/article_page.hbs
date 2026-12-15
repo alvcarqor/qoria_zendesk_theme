@@ -46,6 +46,26 @@ document.addEventListener('DOMContentLoaded', (event) => {
         {{breadcrumbs}}
       </div>
     </div>
+    <header class="rd-article-head">
+      <span class="rd-bar" aria-hidden="true"></span>
+      <h1 title="{{article.title}}" class="article-title h1">{{article.title}}</h1>
+    </header>
+    <div class="rd-article-meta">
+      <div class="metadata-left">
+        {{#is article.created_at article.edited_at}}
+          <span class="meta-data">{{t 'updated'}} {{date article.created_at}}</span>
+        {{else}}
+          <span class="meta-data">{{t 'updated'}} {{date article.edited_at}}</span>
+        {{/is}}
+      </div>
+      <div class="metadata-right">
+        <button class="button-unstyled" style="margin-right: 25px; color: inherit;" onclick="javascript:print();" aria-label="Print">
+          <span class="fal fa-print" aria-hidden="true">
+          </span>
+        </button>
+        <div class="article-subscribe">{{subscribe}}</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -58,27 +78,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
       <div class="rd-article-col">
       <article id="main-content" class="article">
-
-        <header class="rd-article-head">
-          <span class="rd-bar" aria-hidden="true"></span>
-          <h1 title="{{article.title}}" class="article-title h1">{{article.title}}</h1>
-        </header>
-        <div class="rd-article-meta">
-          <div class="metadata-left">
-            {{#is article.created_at article.edited_at}}
-              <span class="meta-data">{{t 'updated'}} {{date article.created_at}}</span>
-            {{else}}
-              <span class="meta-data">{{t 'updated'}} {{date article.edited_at}}</span>
-            {{/is}}
-          </div>
-          <div class="metadata-right">
-            <button class="button-unstyled" style="margin-right: 25px; color: inherit;" onclick="javascript:print();" aria-label="Print">
-              <span class="fal fa-print" aria-hidden="true">
-              </span>
-            </button>
-            <div class="article-subscribe">{{subscribe}}</div>
-          </div>
-        </div>
 
         <section class="article-info">
           <div class="article-content">
