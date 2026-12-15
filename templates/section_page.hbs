@@ -15,7 +15,7 @@
     </div>
     <div class="row">
       <div class="col">
-        {{search scoped=settings.scoped_kb_search submit=false class="search search-full search-transparent"}}
+        <div class="rd-search-box">{{search scoped=settings.scoped_kb_search submit=true class="search search-home"}}</div>
       </div>
     </div>
   </div>
@@ -138,9 +138,9 @@
   var items = {};
   Array.prototype.forEach.call(document.querySelectorAll('.rd-side-list li'), function (li) { items[li.getAttribute('data-target')] = li; });
   var rows = 0;
-  var k = 0;
+  var k = 1;
   groups.forEach(function (g, i) {
-    var c = g.id === 'rd-grp-general' ? '#3e384b' : palette[k++ % palette.length];
+    var c = g.id === 'rd-grp-general' ? '#545ea0' : palette[k++ % palette.length];
     g.style.setProperty('--c', c);
     if (items[g.id]) items[g.id].style.setProperty('--c', c);
     var shownRows = Math.min(g.querySelectorAll('.rd-rows li').length, 5);

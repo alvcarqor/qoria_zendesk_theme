@@ -226,7 +226,9 @@
       if (!container || !container.parentNode || !query) return; // nothing to filter without search words
       if (list()) original = { list: list().innerHTML, heading: heading() ? heading().textContent : "" };
       else if (heading()) original = { list: "", heading: heading().textContent };
-      container.parentNode.insertBefore(makeRow(), container);
+      var heroBox = document.querySelector(".hero-search .rd-search-box");
+      if (heroBox && heroBox.parentNode) heroBox.parentNode.insertBefore(makeRow(), heroBox.nextSibling); // inside the banner, under the search box
+      else container.parentNode.insertBefore(makeRow(), container);
     } else {
       var home = document.querySelector(".site-search");
       if (!home) { current = known(stored()); syncForms(); return; }
