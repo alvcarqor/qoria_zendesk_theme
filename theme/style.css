@@ -10116,3 +10116,12 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
   border-radius: 2px; background: #dfe3f2;
 }
 .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li > ol, .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li > ul { margin: 8px 0 0 0; }
+
+/* Stage 59: "Before you begin" panel. The QWP's Before you begin block (Connect Help guides only) is saved as div.before-you-begin holding an h2 and a bullet list. Light indigo tint, a tick in front of each requirement (drawn in CSS, no icon font). Old guides with a plain "Before you begin" heading are untouched. */
+.article-body .before-you-begin { margin: 28px 0; padding: 22px 26px; background: #eef0fa; border: 1.5px solid #cfd4ee; border-radius: 16px; color: #2d3047; }
+.article-body .before-you-begin > h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 1.5rem; color: #2d3047; }
+.article-body .before-you-begin ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.article-body .before-you-begin li { position: relative; margin: 0; padding: 0 0 0 28px; color: #2d3047; }
+.article-body .before-you-begin li > p { margin: 0; }
+.article-body .before-you-begin li::before { content: ""; position: absolute; left: 3px; top: 0.5em; width: 13px; height: 7px; border-left: 3px solid #479b77; border-bottom: 3px solid #479b77; transform: rotate(-45deg); }
+.article-body .before-you-begin strong { color: #2d3047; }
