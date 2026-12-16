@@ -10097,3 +10097,22 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 .rd-cat-chips li.rd-chip-empty { opacity: .5; }
 .rd-cat-chips li.rd-chip-empty a { pointer-events: none; cursor: default; }
 .rd-cat-empty .rd-cat-count { background: #eceef4; color: #5c6076; }
+
+/* Stage 58: every top-level numbered list in an article is a step list (number tile + connector line), the same look as ol.list-colored, so older guides need no editing. Plain 1, 2, 3 is opt-in with ol.list-plain; lettered or roman lists (type or list-style) stay plain. The built-in list-item counter honours start="4", so no script is needed. Lists nested inside a step keep their a, b, c lettering. */
+.article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) { list-style: none; padding-left: 0; margin-left: 0; }
+[dir=ltr] .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li {
+  list-style: none; position: relative;
+  border: 0; border-radius: 0; box-shadow: none; background: none;
+  padding: 3px 0 22px 46px; margin: 0;
+}
+[dir=ltr] .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li:last-child { padding-bottom: 4px; }
+[dir=ltr] .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li::before {
+  content: counter(list-item); position: absolute; left: 0; top: 0; z-index: 1;
+  width: 28px; height: 28px; border-radius: 4px; background: #515ba5; color: #fff;
+  text-align: center; line-height: 28px; font-size: 0.875rem; font-weight: 700;
+}
+[dir=ltr] .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li:not(:last-child)::after {
+  content: ""; position: absolute; left: 13px; top: 34px; bottom: 6px; width: 2px;
+  border-radius: 2px; background: #dfe3f2;
+}
+.article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li > ol, .article-body ol:not(li ol, .list-plain, [type]:not([type="1"]), [style*="list-style"]:not([style*="decimal"])) > li > ul { margin: 8px 0 0 0; }
