@@ -10125,3 +10125,4 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 .article-body .before-you-begin li > p { margin: 0; }
 .article-body .before-you-begin li::before { content: ""; position: absolute; left: 3px; top: 0.5em; width: 13px; height: 7px; border-left: 3px solid #479b77; border-bottom: 3px solid #479b77; transform: rotate(-45deg); }
 .article-body .before-you-begin strong { color: #2d3047; }
+.article-body .before-you-begin a strong { color: inherit; }
