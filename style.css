@@ -10126,3 +10126,6 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 .article-body .before-you-begin li::before { content: ""; position: absolute; left: 3px; top: 0.5em; width: 13px; height: 7px; border-left: 3px solid #479b77; border-bottom: 3px solid #479b77; transform: rotate(-45deg); }
 .article-body .before-you-begin strong { color: #2d3047; }
 .article-body .before-you-begin a strong { color: inherit; }
+
+/* Stage 60: header "Submit a request" link (shown when signed out) is a proper green button. Stage 8's green fill had no padding or radius, so it rendered as a highlighter strip behind the text. */
+.header .user-nav-list > li > a.submit-a-request, .user-nav .user-nav-list > li > a.submit-a-request { display: inline-block; padding: 10px 18px; border-radius: 4px; font-weight: 700; line-height: 1.2; text-decoration: none; }
