@@ -10129,3 +10129,6 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 
 /* Stage 60: header "Submit a request" link (shown when signed out) is a proper green button. Stage 8's green fill had no padding or radius, so it rendered as a highlighter strip behind the text. */
 .header .user-nav-list > li > a.submit-a-request, .user-nav .user-nav-list > li > a.submit-a-request { display: inline-block; padding: 10px 18px; border-radius: 4px; font-weight: 700; line-height: 1.2; text-decoration: none; }
+
+/* Stage 61: the 404 search card no longer overlaps the banner above it (the global .site-search has margin-top:-40px for the home page). */
+.error-find .site-search { margin-top: 0; }

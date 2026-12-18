@@ -1,0 +1,550 @@
+<!--
+  What's New: a gated Zendesk custom page for the Connect Help theme (source of truth: Connect-Knowledge-Base repo, artifacts/writer-portal/whats-new-zendesk; copied here so the theme ships it).
+
+  How it works: the release-notes builder keeps ONE restricted guide up to date. Its body holds the whole payload as
+  JSON in <pre id="whats-new-data">. This page reads that guide through the Help Center API, from the same site, so
+  Zendesk itself decides who may read it (the guide's "Visible to" segment). Nothing about the releases is in this file.
+    401 (not signed in)               -> "Sign in to see release notes"
+    403 / 404 (signed in, not allowed) -> "This page isn't available to your account"
+    guide has no data (taken offline)  -> "Release notes are offline"
+    anything else                     -> "Couldn't load release notes" with a Try again button
+
+  To use: custom page named "whats-new" (served at /hc/p/whats-new). Set DATA_GUIDE_ID below. The theme adds its own
+  header and footer around custom pages. The hero uses the theme's own banner classes, so it matches the other pages.
+  Avoid writing two opening curly braces in the CSS or JS below: Handlebars would read them as a tag.
+
+  The four messages are drawn inside the banner, like the theme's own "page can't be found" screen.
+
+  Preview helper: adding ?ws_state=signin, ?ws_state=denied or ?ws_state=error to the address shows that message
+  without touching the data. It reveals nothing; it only picks which message to draw.
+-->
+<!-- START whats-new -->
+<style>
+.ws { --ind:#545ea0; --grn:#71b591; --mus:#ecbc40; --rose:#b44e56; --ink:#3e384b; --mut:#6b6578; --line:#e4e4ea; font-family: Quicksand, system-ui, sans-serif; color: var(--ink); }
+.ws *, .ws *::before, .ws *::after { box-sizing: border-box; }
+.ws h1, .ws h2, .ws h3, .ws p { margin: 0; }
+.ws-tabbar { background: #fff; border-bottom: 1px solid var(--line); }
+.ws-tabs { display: flex; gap: 30px; }
+.ws-tab { border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--mut); padding: 16px 0; cursor: pointer; }
+.ws-tab[aria-selected="true"] { color: var(--ind); border-bottom-color: var(--ind); }
+.ws-tab:hover { color: var(--ind); }
+.ws-layout { padding-top: 40px; padding-bottom: 72px; }
+.ws-fbar { margin-bottom: 8px; }
+.ws-fr { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 18px; }
+.ws-dd { position: relative; }
+.ws-ddb { display: inline-flex; align-items: center; gap: 10px; font: inherit; font-size: 15px; font-weight: 700; color: var(--ind); background: #fff; border: 1.5px solid #dfe2f0; border-radius: 999px; padding: 11px 18px; cursor: pointer; transition: border-color .15s, background .15s; }
+.ws-ddb:hover, .ws-dd.open .ws-ddb { border-color: var(--ind); } .ws-ddb:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 2px; }
+.ws-ddb.prod { background: var(--ind); border-color: var(--ind); color: #fff; padding: 12px 22px; } .ws-ddb.prod:hover, .ws-dd.open .ws-ddb.prod { background: #474f8a; border-color: #474f8a; }
+.ws-ddb i { font-style: normal; font-size: 12px; }
+.ws-menu { display: none; position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; min-width: 280px; background: #fff; border-radius: 4px; box-shadow: 0 10px 30px rgba(30,24,50,.18); padding: 10px 0; }
+.ws-dd.open .ws-menu { display: block; }
+.ws-ddq { display: block; width: calc(100% - 20px); margin: 0 10px 8px; border: 1px solid var(--line); border-radius: 4px; padding: 9px 12px; font: inherit; font-size: 14.5px; color: var(--ink); }
+.ws-mlist { max-height: 320px; overflow-y: auto; }
+.ws-mopt, .ws-mitem { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink); padding: 10px 18px; cursor: pointer; }
+.ws-mopt:hover, .ws-mitem:hover, .ws-mopt:focus-within, .ws-mitem:focus-visible { background: #eceefa; box-shadow: inset 4px 0 0 var(--ind); outline: none; }
+.ws-mopt input { accent-color: var(--ind); margin: 0 10px 0 0; flex: none; } .ws-mopt > span:first-child { display: flex; align-items: center; min-width: 0; }
+.ws-n { color: var(--mut); font-weight: 500; font-size: 13px; }
+.ws-myear { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); padding: 12px 18px 4px; }
+.ws-search { flex: 1 1 240px; max-width: 420px; }
+.ws-search input { width: 100%; border: 1.5px solid #dfe2f0; border-radius: 999px; padding: 11px 18px; font: inherit; font-size: 15px; color: var(--ink); background: #fff; } .ws-search input:focus { outline: none; border-color: var(--ind); }
+.ws-fchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 6px; }
+.ws-fchip { border: 0; background: #eceefa; color: #3b4380; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; padding: 5px 12px; cursor: pointer; } .ws-fchip:hover { background: #dde1f5; }
+.ws-group { scroll-margin-top: 100px; } .ws-group:focus { outline: none; }
+.ws-main { flex: 1; min-width: 0; }
+.ws-bar { display: flex; justify-content: space-between; align-items: center; color: var(--mut); font-size: 14px; padding: 10px 0 6px; }
+.ws-link { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 700; color: var(--ind); cursor: pointer; padding: 0 0 0 14px; }
+.ws-group { margin: 44px 0 20px; font-size: 22px; font-weight: 700; } .ws-group small { font-size: 14px; font-weight: 500; color: var(--mut); margin-left: 6px; }
+.ws-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); margin-bottom: 0; }
+.ws-date { text-align: right; padding: 25px 26px 0 0; font-weight: 700; font-size: 15px; }
+.ws-spine { position: relative; border-left: 2px solid #d9dbea; padding: 0 0 20px 32px; }
+.ws-dot { position: absolute; left: -7px; top: 28px; width: 12px; height: 12px; border-radius: 50%; background: var(--tc); border: 2px solid #f5f5f7; }
+.ws-row.up .ws-spine { border-left: 2px dashed #e0c36a; } .ws-row.up .ws-dot { background: #fff; border-color: var(--mus); }
+.ws-row.fresh .ws-dot { box-shadow: 0 0 0 4px #f4dcde; }
+.ws-card { background: #fff; border: 1px solid var(--tl); border-radius: 6px; scroll-margin-top: 120px; box-shadow: 0 1px 2px rgba(62,56,75,.04); transition: box-shadow .2s, border-color .2s; }
+.ws-card:hover { box-shadow: 0 4px 16px rgba(62,56,75,.08); border-color: var(--tc); }
+.ws-row.up .ws-card { border-style: dashed; border-color: #e0c36a; }
+.ws-head { position: relative; padding: 22px 26px 20px; } .ws-head .ws-chips, .ws-head .ws-title, .ws-head .ws-sub { padding-right: 130px; }
+.ws-copy { position: absolute; top: 18px; right: 18px; display: inline-flex; align-items: center; gap: 7px; border: 1.5px solid #dfe2f0; background: #fff; color: var(--ind); border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s, background .15s; }
+.ws-copy:hover { border-color: var(--ind); background: #eceefa; color: var(--ind); } .ws-copy:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 2px; }
+.ws-copy svg { width: 15px; height: 15px; flex: none; } .ws-copy.done { border-color: var(--tc); background: var(--tb); color: var(--tt); }
+@media (max-width: 700px) { .ws-head .ws-chips, .ws-head .ws-title, .ws-head .ws-sub { padding-right: 52px; } .ws-copy .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ws-copy { padding: 8px; } }
+.ws-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.ws { --tc: #545ea0; --tb: #e3e6f7; --tt: #3b4380; --tl: #c9cde9; }
+.t-appliance { --tc: #545ea0; --tb: #e3e6f7; --tt: #3b4380; --tl: #c9cde9; } .t-application { --tc: #3f9a72; --tb: #dff0e7; --tt: #1f5a3d; --tl: #b7dcc9; } .t-extension { --tc: #d9a21f; --tb: #fbefc9; --tt: #6b4e00; --tl: #ecd68f; } .t-service { --tc: #b44e56; --tb: #f4dcde; --tt: #7d2f36; --tl: #e6b9be; } .t-web { --tc: #2b8aa6; --tb: #d8edf3; --tt: #1b5b70; --tl: #b4d9e4; }
+.ws-chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; line-height: 1.3; background: #fff; border: 1px solid #d9dbea; color: var(--ind); }
+.ws-chip.type { background: var(--tb); border-color: var(--tb); color: var(--tt); }
+.ws-chip.upc { background: var(--mus); border-color: var(--mus); color: var(--ink); }
+.ws-chip.fresh { background: #f4dcde; border-color: #f4dcde; color: #7d2f36; }
+.ws-title { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.ws-ver { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 600; color: var(--ind); margin-left: 8px; }
+.ws-sub { margin-top: 6px; color: var(--mut); font-size: 14px; }
+.ws-prev { margin-top: 12px; font-size: 15px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ws-card.open .ws-prev { display: none; }
+.ws-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 14px; }
+.ws-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-left: auto; } .ws .ws-links a { color: var(--mut); text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 0; } .ws .ws-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ws-toggle { margin-top: 0; display: inline-flex; gap: 8px; align-items: center; border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ind); cursor: pointer; }
+.ws-toggle:hover span { text-decoration: underline; } .ws-toggle:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 3px; border-radius: 4px; }
+.ws-toggle .o { display: none; } .ws-card.open .ws-toggle .o { display: inline; } .ws-card.open .ws-toggle .c { display: none; }
+.ws-toggle i { font-style: normal; font-size: 13px; transition: transform .28s ease; } .ws-card.open .ws-toggle i { transform: rotate(180deg); }
+.ws-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
+.ws-card.open .ws-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
+.ws-bi { overflow: hidden; min-height: 0; }
+.ws-bp { background: #fafafd; border-top: 1px solid var(--tl); border-radius: 0 0 6px 6px; padding: 10px 26px 28px; font-weight: 500; color: #2f2a3a; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 44px; }
+.ws-bp.two .ws-aside { order: 2; }
+.ws-bmain > :first-child, .ws-aside > :first-child { margin-top: 24px !important; }
+@media (min-width: 1180px) { .ws-bp.two { grid-template-columns: 420px minmax(0, 1fr); } .ws-bp.two .ws-aside { order: -1; } }
+.ws-sec { margin: 26px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tt); }
+.ws-rtw { overflow-x: auto; overflow-y: hidden; }
+.ws-rt { border-collapse: separate; border-spacing: 0 6px; margin: -6px 0 0; text-align: left; font-size: 15px; }
+.ws-rt th { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ws-rt td { padding: 2px 20px 2px 0; vertical-align: middle; white-space: nowrap; } .ws-rt td:last-child { white-space: normal; padding-right: 0; }
+.ws-stage { display: inline-block; min-width: 52px; text-align: center; font-weight: 700; font-size: 13px; background: var(--tb); color: var(--tt); border-radius: 4px; padding: 3px 10px; }
+@media (prefers-reduced-motion: reduce) { .ws-body, .ws-toggle i, .ws-card { transition: none !important; } }
+.ws .ws-sum { font-size: 16px; line-height: 1.65; margin: 22px 0 0; max-width: 78ch; }
+.ws .ws-call { background: var(--tb); border-left: 4px solid var(--tc); border-radius: 4px; padding: 14px 18px; margin: 22px 0 0; line-height: 1.6; font-size: 15.5px; } 
+.ws-changes { margin: 0; padding: 0; list-style: none; } .ws-changes li { display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.65; padding: 7px 0; max-width: 78ch; } .ws-changes li.nl::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--tc); transform: translateY(-1px); margin: 0 4px 0 2px; } .ws-changes li > span:last-child { min-width: 0; }
+.ws-lab-pill { flex: none; min-width: 74px; text-align: center; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; border-radius: 4px; padding: 1px 7px; background: #eceef3; color: #555; }
+.ws-lab-pill.new { background: #dff0e7; color: #1f5a3d; } .ws-lab-pill.fixed { background: #fbefc9; color: #6b4e00; } .ws-lab-pill.improved { background: #e3e6f7; color: #3b4380; }
+.ws a { color: var(--ind); }
+.ws-seen { display: flex; align-items: center; gap: 12px; margin: 8px 0 24px 96px; color: var(--rose); font-size: 13px; font-weight: 700; }
+.ws-seen::before, .ws-seen::after { content: ""; flex: 1; border-top: 1px dashed #d9aeb2; }
+.ws-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+.ws-pill { border: 1.5px solid var(--tc); background: #fff; color: var(--tt); border-radius: 999px; padding: 7px 16px; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .15s, color .15s; }
+.ws-pill:hover { background: var(--tb); } .ws-pill:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 2px; }
+.ws-pill[aria-pressed="true"] { background: var(--tb); color: var(--tt); box-shadow: inset 0 0 0 1px var(--tc); } .ws-pill[aria-pressed="true"]::before { content: "\2713\00a0"; } .ws-pill .ws-n { color: inherit; opacity: .75; margin-left: 4px; }
+.ws-hint { margin-left: auto; font-size: 13.5px; color: var(--mut); }
+.ws-tablecard { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; }
+.ws-table { width: 100%; border-collapse: collapse; text-align: left; min-width: 760px; }
+.ws-table th { font-size: 12.5px; color: #fff; background: var(--ind); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 15px 12px; white-space: nowrap; } .ws-table td { padding: 14px 12px; font-size: 14.5px; border-top: 1px solid #eeeef3; vertical-align: top; }
+.ws-table th:first-child, .ws-table td:first-child { padding-left: 20px; } .ws-table th:last-child, .ws-table td:last-child { padding-right: 20px; text-align: right; }
+.ws-table .ws-grp td { text-align: left; background: var(--tb); box-shadow: inset 4px 0 0 var(--tc); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tt); padding: 10px 20px 10px 16px; }
+.ws-table .ws-pn { font-weight: 700; } .ws-table .ws-pnote { font-size: 13px; color: var(--mut); font-weight: 500; margin-top: 2px; }
+.ws-cv { display: inline-block; font-weight: 700; background: var(--tb); color: var(--tt); padding: 5px 12px; border-radius: 4px; text-decoration: none; } .ws a.ws-cv { color: var(--tt); } .ws a.ws-cv:hover { filter: brightness(.94); }
+.ws-st { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 4px; background: #dff0e7; color: #1f5a3d; text-transform: capitalize; }
+.ws-st.soon { background: #fbefc9; color: #6b4e00; } .ws-st.eol { background: #f4dcde; color: #7d2f36; } .ws-st.other { background: #eceef3; color: #555; }
+section[hidden] { display: none !important; }
+.ws mark.ws-hit { background: #ffe98a; color: inherit; border-radius: 3px; padding: 0 2px; }
+.ws-older { text-align: center; padding: 28px 0 8px; } .ws-olderbtn { font: inherit; font-size: 15px; font-weight: 700; color: var(--ind); background: #fff; border: 1.5px solid #dfe2f0; border-radius: 999px; padding: 11px 24px; cursor: pointer; } .ws-olderbtn:hover { border-color: var(--ind); background: #eceefa; } .ws-olderbtn:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 2px; }
+.ws-top { position: fixed; right: 24px; bottom: 24px; z-index: 40; display: inline-flex; align-items: center; gap: 8px; font-family: Quicksand, system-ui, sans-serif; font-size: 14px; font-weight: 700; color: #fff; background: #545ea0; border: 0; border-radius: 999px; padding: 12px 18px; box-shadow: 0 6px 20px rgba(30,24,50,.25); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility 0s .2s, background .15s; }
+.ws-top.show { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .2s, visibility 0s, background .15s; }
+.ws-top:hover { background: #474f8a; } .ws-top:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 3px; } .ws-top svg { width: 16px; height: 16px; }
+@media (max-width: 700px) { .ws-top { right: 16px; bottom: 16px; padding: 13px; } .ws-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .ws-top, .ws-top.show { transition: none; } }
+#ws-find { padding-top: 56px !important; padding-bottom: 72px !important; }
+#ws-find .site-search { margin-top: 0 !important; }
+.ws-note { text-align: center; padding: 70px 20px; color: var(--mut); }
+.ws-note h2 { color: var(--ink); font-size: 24px; margin-bottom: 10px; } .ws-note p { max-width: 460px; margin: 0 auto; font-size: 16px; line-height: 1.55; }
+.ws-empty { padding: 40px 0; text-align: center; color: var(--mut); }
+@media (max-width: 900px) { .ws-layout { padding-top: 28px; } .ws-row { grid-template-columns: 1fr; } .ws-date { text-align: left; padding: 14px 0 6px 28px; } .ws-seen { margin-left: 0; } .ws-tabs { gap: 20px; } .ws-search { max-width: none; flex-basis: 100%; order: 3; } .ws-fr { position: relative; } .ws-dd { position: static; } .ws-menu { left: 0; right: 0; min-width: 0; max-width: none; } }
+</style>
+
+{{#if signed_in}}
+<section class="section hero hero-category hero-section" id="ws-hero">
+  <div class="container">
+    <div class="row"><div class="">
+      <nav class="sub-nav" aria-label="Breadcrumb"><ol class="breadcrumbs"><li title="Connect Help"><a href="{{page_path 'help_center'}}">Connect Help</a></li><li title="What's New">What's New</li></ol></nav>
+    </div></div>
+    <div class="row"><div>
+      <h1 class="category-title h1">What's New</h1>
+      <p class="page-header-description" id="ws-sub">Every release across Qoria products, newest first.</p>
+    </div></div>
+  </div>
+</section>
+{{else}}
+<section class="section hero hero-error" style="margin-bottom: 0;">
+  <div class="container">
+    <div class="row"><div>
+      <span class="rd-404" aria-hidden="true">401</span>
+      <h1 class="h1">Sign in to see release notes</h1>
+      <p class="lead">Release notes are available to signed-in Connect Help users. Sign in with your usual account to continue. No account? Ask your Qoria administrator.</p>
+      <a href="{{page_path 'sign_in'}}" class="button">Sign in</a>
+    </div></div>
+  </div>
+</section>
+{{/if}}
+
+<div class="ws" id="ws-root" data-signin="{{page_path 'sign_in'}}" data-request="{{page_path 'new_request'}}" data-home="{{page_path 'help_center'}}">
+{{#if signed_in}}
+  <div class="ws-note" id="ws-loading"><p>Loading releases…</p></div>
+{{/if}}
+</div>
+
+{{#if signed_in}}
+<section class="section" id="ws-find" hidden style="padding-top: 0; padding-bottom: 0;">
+  <div class="container site-search">
+    <p class="h2 strong">Let us help find what you were looking for</p>
+    <h2 class="visibility-hidden">{{t 'search'}}</h2>
+    {{search instant=settings.instant_search class='search search-full search-home'}}
+  </div>
+</section>
+{{else}}
+<section class="section" id="ws-find"  style="padding-top: 0; padding-bottom: 0;">
+  <div class="container site-search">
+    <p class="h2 strong">Let us help find what you were looking for</p>
+    <h2 class="visibility-hidden">{{t 'search'}}</h2>
+    {{search instant=settings.instant_search class='search search-full search-home'}}
+  </div>
+</section>
+{{/if}}
+
+{{#if signed_in}}
+<script>
+(function () {
+  // The restricted guide the release-notes builder keeps up to date (see the note at the top of this file).
+  var DATA_GUIDE_ID = "32653635270044";
+
+  var root = document.getElementById("ws-root");
+  var SIGN_IN = root.getAttribute("data-signin") || "#", REQUEST = root.getAttribute("data-request") || "#";
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var state = { data: null, tab: "new", q: "", mq: "", pq: "", dd: "", open: {}, f: { stream: {}, type: {} }, seen: "", all: false };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  // The builder's text grammar: **bold**, *italic*, [label](https://link). Everything is escaped first, so text cannot inject markup.
+  // Bold and italic are applied to the text BETWEEN links and to link labels, never to a link's address, so a URL that contains
+  // asterisks keeps working.
+  function emph(s) {
+    return s.replace(/\*\*([^\s*](?:[^*]*[^\s*])?)\*\*/g, "<strong>$1</strong>").replace(/\*([^\s*](?:[^*]*[^\s*])?)\*/g, "<em>$1</em>");
+  }
+  function fmt(text, links) {
+    var s = esc(text).replace(/\\\*/g, "\u0001").replace(/\\\[/g, "\u0002");
+    var out = "";
+    if (links) {
+      var re = /\[([^\]]+)\]\((https?:\/\/(?:[^\s()]|\([^\s()]*\))+)\)/g, last = 0, m;
+      while ((m = re.exec(s)) !== null) {
+        out += emph(s.slice(last, m.index)) + '<a href="' + m[2] + '" target="_blank" rel="noopener">' + emph(m[1]) + "</a>";
+        last = re.lastIndex;
+      }
+      out += emph(s.slice(last));
+    } else { out = emph(s); }
+    return out.replace(/\u0001/g, "*").replace(/\u0002/g, "[");
+  }
+  // Marks the searched phrase in already-escaped HTML. Only text between tags is touched, and entities (&amp; etc.) are skipped,
+  // so markup and links cannot be broken. A phrase that straddles bold or a link is simply not marked.
+  function hl(html) {
+    var q = state.q.trim(); if (!q) return html;
+    var re = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    function mark(text) {
+      var spans = [], m, er = /&[a-zA-Z0-9#]+;/g;
+      while ((m = er.exec(text)) !== null) spans.push([m.index, m.index + m[0].length]);
+      return text.replace(re, function (x, off) {
+        var end = off + x.length;
+        for (var i = 0; i < spans.length; i++) { var a = spans[i][0], b = spans[i][1]; if (off < b && end > a && !(off <= a && end >= b)) return x; }
+        return '<mark class="ws-hit">' + x + "</mark>";
+      });
+    }
+    return html.replace(/(<[^>]*>)|([^<]+)/g, function (m, tag, text) { return tag ? tag : mark(text); });
+  }
+  function longDate(iso) { var p = String(iso).split("-"); return p.length === 3 ? (+p[2]) + " " + MONTHS[+p[1] - 1] + " " + p[0] : iso; }
+  function shortDate(iso) { var p = String(iso).split("-"); return p.length === 3 ? (+p[2]) + " " + SHORT[+p[1] - 1] : iso; }
+  function monthOf(iso) { var p = String(iso).split("-"); return MONTHS[+p[1] - 1] + " " + p[0]; }
+  function anyOn(o) { for (var k in o) if (o[k]) return true; return false; }
+
+  function load() {
+    return fetch("/api/v2/help_center/articles/" + DATA_GUIDE_ID + ".json", { credentials: "same-origin", headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; } return r.json(); })
+      .then(function (j) {
+        var doc = new DOMParser().parseFromString(j.article.body, "text/html");
+        var pre = doc.getElementById("whats-new-data");
+        if (!pre) { var off = new Error("no data block"); off.offline = true; throw off; }
+        return JSON.parse(pre.textContent);
+      });
+  }
+
+  // The sign-in, not-available, offline and error messages use the same banner as the theme's "page can't be found" screen:
+  // the message sits inside the gradient, with a button, and nothing is drawn below it.
+  var hero = document.getElementById("ws-hero"), heroOriginal = hero ? { cls: hero.className, html: hero.innerHTML } : null;
+  var HOME = root.getAttribute("data-home") || "/";
+  function restoreHero() { if (hero && heroOriginal) { hero.className = heroOriginal.cls; hero.innerHTML = heroOriginal.html; hero.style.marginBottom = ""; } var f = document.getElementById("ws-find"); if (f) f.hidden = true; }
+  function note(kind) {
+    var title, lead, btn = "", code = "";
+    if (kind === "signin") { code = "401"; title = "Sign in to see release notes"; lead = "Release notes are available to signed-in Connect Help users. Sign in with your usual account to continue. No account? Ask your Qoria administrator."; btn = '<a class="button" href="' + esc(SIGN_IN) + '">Sign in</a>'; }
+    else if (kind === "denied") { code = "403"; title = "This page isn't available to your account"; lead = "Release notes are limited to certain groups. If you think you should have access, contact your Qoria administrator or support."; btn = '<a class="button" href="' + esc(REQUEST) + '">Contact support</a>'; }
+    else if (kind === "offline") { title = "Release notes are offline"; lead = "They're being updated and will be back soon. Please check again later."; btn = '<a class="button" href="' + esc(HOME) + '">Back to Connect Help</a>'; }
+    else { title = "Couldn't load release notes"; lead = "Something went wrong while loading. Please try again in a moment."; btn = '<button class="button" type="button" id="ws-retry">Try again</button>'; }
+    if (hero) {
+      hero.className = "section hero hero-error"; hero.style.marginBottom = "0";
+      hero.innerHTML = '<div class="container"><div class="row"><div>' + (code ? '<span class="rd-404" aria-hidden="true">' + code + "</span>" : "") + '<h1 class="h1">' + esc(title) + '</h1><p class="lead">' + esc(lead) + "</p>" + btn + "</div></div></div>";
+      root.innerHTML = "";
+      var f = document.getElementById("ws-find"); if (f) f.hidden = false;
+    } else { root.innerHTML = '<div class="ws-note"><h2>' + esc(title) + "</h2><p>" + esc(lead) + "</p></div>"; }
+    var b = document.getElementById("ws-retry"); if (b) b.addEventListener("click", start);
+  }
+  function fail(err) { if (err && err.offline) { note("offline"); return; } var s = err && err.status; note(s === 401 ? "signin" : s === 403 || s === 404 ? "denied" : "error"); }
+
+  function streamBy(slug) { for (var i = 0; i < state.data.streams.length; i++) if (state.data.streams[i].slug === slug) return state.data.streams[i]; return null; }
+  function typeOf(r) { var s = streamBy(r.streamSlug); return (s && s.productType) || "Other"; }
+  function matrixFor(slug) { var m = state.data.matrix || []; for (var i = 0; i < m.length; i++) if (m[i].streamSlug === slug) return m[i]; return null; }
+  function currentKey(m) { var rs = state.data.releases; for (var i = 0; i < rs.length; i++) if (rs[i].streamSlug === m.streamSlug && rs[i].version === m.currentVersion) return rs[i].key; return ""; }
+
+  // By default only the last 12 months are listed (upcoming always). Searching, or choosing a product, looks at everything.
+  function cutoff() { var d = new Date(); d.setFullYear(d.getFullYear() - 1); return d.toISOString().slice(0, 10); }
+  function capOn() { return !state.all && !state.q.trim() && !anyOn(state.f.stream); }
+  function matches(r, skipType, noCap) {
+    var q = state.q.trim().toLowerCase(), f = state.f;
+    if (!noCap && !r.upcoming && capOn() && String(r.releaseDate) < cutoff()) return false;
+    if (anyOn(f.stream) && !f.stream[r.streamSlug]) return false;
+    if (!skipType && anyOn(f.type) && !f.type[typeOf(r)]) return false;
+    if (!q) return true;
+    var hay = (r.streamName + " " + r.version + " " + r.summary + " " + r.callout + " " + r.changes.map(function (c) { return c.text; }).join(" ")).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+  function visible() { return state.data.releases.filter(function (r) { return matches(r, false); }); }
+
+  function tcls(t) { return "t-" + String(t).toLowerCase().replace(/[^a-z]/g, ""); }
+  function prodOptions() {
+    var pq = state.pq.trim().toLowerCase(), cnt = {};
+    state.data.releases.forEach(function (r) { cnt[r.streamSlug] = (cnt[r.streamSlug] || 0) + 1; });
+    var h = "";
+    state.data.streams.slice().sort(function (a, b) { return a.name < b.name ? -1 : 1; }).forEach(function (s) {
+      if (pq && s.name.toLowerCase().indexOf(pq) === -1) return;
+      h += '<label class="ws-mopt"><span><input type="checkbox" data-f="stream" data-k="' + esc(s.slug) + '"' + (state.f.stream[s.slug] ? " checked" : "") + ">" + esc(s.name) + '</span><span class="ws-n">' + (cnt[s.slug] || 0) + "</span></label>";
+    });
+    return h || '<p class="ws-n" style="padding:10px 18px">No product matches.</p>';
+  }
+
+  // Row 1: Product (prominent, first), search, jump to month. Row 2: type pills with counts. Then removable chips.
+  function filterBar(rel, nUp) {
+    var f = state.f, sel = Object.keys(f.stream).filter(function (k) { return f.stream[k]; }), types = Object.keys(f.type).filter(function (k) { return f.type[k]; });
+    var plabel = !sel.length ? "All products" : sel.length === 1 ? ((streamBy(sel[0]) || {}).name || sel[0]) : sel.length + " products";
+    var h = '<div class="ws-fbar"><div class="ws-fr">';
+    h += '<div class="ws-dd' + (state.dd === "prod" ? " open" : "") + '"><button class="ws-ddb prod" type="button" data-dd="prod" aria-haspopup="true" aria-expanded="' + (state.dd === "prod") + '"><span>' + esc(plabel) + '</span><i aria-hidden="true">&#9662;</i></button>' +
+      '<div class="ws-menu"><input class="ws-ddq" id="ws-pq" type="search" placeholder="Find a product" aria-label="Find a product" value="' + esc(state.pq) + '"><div class="ws-mlist">' + prodOptions() + "</div></div></div>";
+    h += '<div class="ws-search"><input id="ws-q" type="search" placeholder="Search release notes" aria-label="Search release notes" value="' + esc(state.q) + '"></div>';
+    var months = [], seenM = {};
+    rel.forEach(function (r) { var k = String(r.releaseDate).slice(0, 7); if (!seenM[k]) { seenM[k] = 1; months.push(k); } });
+    h += '<div class="ws-dd' + (state.dd === "month" ? " open" : "") + '"><button class="ws-ddb" type="button" data-dd="month" aria-haspopup="true" aria-expanded="' + (state.dd === "month") + '"><span>Jump to month</span><i aria-hidden="true">&#9662;</i></button><div class="ws-menu"><div class="ws-mlist">';
+    if (nUp) h += '<button class="ws-mitem" type="button" data-jump="up">Coming soon</button>';
+    var yr = "";
+    months.forEach(function (k) {
+      var y = k.slice(0, 4); if (y !== yr) { h += '<div class="ws-myear">' + esc(y) + "</div>"; yr = y; }
+      h += '<button class="ws-mitem" type="button" data-jump="' + esc(k) + '">' + MONTHS[+k.slice(5, 7) - 1] + "</button>";
+    });
+    if (!months.length && !nUp) h += '<p class="ws-n" style="padding:10px 18px">Nothing to jump to.</p>';
+    h += "</div></div></div></div>";
+    var tc = {}, all = [];
+    state.data.releases.forEach(function (r) { if (matches(r, true)) { var t = typeOf(r); tc[t] = (tc[t] || 0) + 1; } });
+    Object.keys(tc).sort().forEach(function (t) { all.push(t); });
+    types.forEach(function (t) { if (all.indexOf(t) === -1) all.push(t); });
+    h += '<div class="ws-pills">' + all.map(function (t) { return '<button class="ws-pill ' + tcls(t) + '" type="button" data-ptype="' + esc(t) + '" aria-pressed="' + (!!f.type[t]) + '">' + esc(t) + ' <span class="ws-n">' + (tc[t] || 0) + "</span></button>"; }).join("") + "</div>";
+    if (sel.length || types.length) {
+      h += '<div class="ws-fchips">';
+      sel.forEach(function (k) { h += '<button class="ws-fchip" type="button" data-rm-stream="' + esc(k) + '" aria-label="Remove filter ' + esc((streamBy(k) || {}).name || k) + '">' + esc((streamBy(k) || {}).name || k) + " &times;</button>"; });
+      types.forEach(function (t) { h += '<button class="ws-fchip" type="button" data-rm-type="' + esc(t) + '" aria-label="Remove filter ' + esc(t) + '">' + esc(t) + " &times;</button>"; });
+      h += '<button class="ws-link" type="button" data-clear-all="1">Clear all</button></div>';
+    }
+    return h + "</div>";
+  }
+
+  function card(r, fresh) {
+    var ql = state.q.trim().toLowerCase(), bodyHit = !!ql && (r.summary + " " + r.callout + " " + r.changes.map(function (c) { return c.text; }).join(" ")).toLowerCase().indexOf(ql) !== -1;
+    var open = state.open[r.key] !== undefined ? !!state.open[r.key] : bodyHit, n = r.changes.length, s = streamBy(r.streamSlug) || {}, tc = tcls(typeOf(r));
+    var hasRoll = (r.rollout || []).some(function (g) { return (g.entries || []).length; });
+    var hasBody = !!(n || r.summary || r.callout || hasRoll);
+    // Closed card: the builder's summary (clamped to 2 lines) when there is one, otherwise no text preview at all,
+    // so a reader never mistakes the first bullet for the whole note.
+    var links = (s.kbUrl ? '<a href="' + esc(s.kbUrl) + '" target="_blank" rel="noopener">' + esc(s.kbLabel || "Knowledge Base") + "</a>" : "") + (matrixFor(r.streamSlug) ? '<a href="#" data-matrix="' + esc(r.streamSlug) + '">Supported versions</a>' : "");
+    var more = r.summary ? ["Read more", "Show less"] : ["View changes", "Hide changes"];
+    var chips = '<span class="ws-chip type">' + esc(typeOf(r)) + "</span>" + (r.upcoming ? '<span class="ws-chip upc">Upcoming</span>' : "") + "" + (fresh ? '<span class="ws-chip fresh">New since your last visit</span>' : "");
+    var h = '<div class="ws-row ' + tc + (r.upcoming ? " up" : "") + (fresh ? " fresh" : "") + '"><div class="ws-date">' + esc(shortDate(r.releaseDate)) + '</div><div class="ws-spine"><span class="ws-dot" aria-hidden="true"></span>' +
+      '<article class="ws-card' + (open ? " open" : "") + '" id="release-' + esc(r.key) + '"><div class="ws-head"><button class="ws-copy" type="button" data-copy="' + esc(r.key) + '" aria-label="Copy link to ' + esc(r.streamName + " " + r.version) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7"/></svg><span class="t" aria-live="polite">Copy link</span></button><div class="ws-chips">' + chips + "</div>" +
+      '<h3 class="ws-title" id="ws-h-' + esc(r.key) + '">' + hl(esc(r.streamName)) + '<span class="ws-ver">' + hl(esc(r.version)) + "</span></h3>" +
+      '<p class="ws-sub">' + (r.upcoming ? "Planned " : "Released ") + esc(longDate(r.releaseDate)) + (n ? " · " + n + " change" + (n === 1 ? "" : "s") : "") + "</p>" +
+      (r.summary ? '<p class="ws-prev">' + hl(fmt(r.summary, false)) + "</p>" : "") +
+      '<div class="ws-actions">' + (hasBody ? '<button class="ws-toggle" type="button" id="ws-t-' + esc(r.key) + '" aria-labelledby="ws-t-' + esc(r.key) + ' ws-h-' + esc(r.key) + '" data-key="' + esc(r.key) + '" aria-expanded="' + open + '"><span class="c">' + more[0] + '</span><span class="o">' + more[1] + '</span><i aria-hidden="true">&#9662;</i></button>' : "") + (links ? '<div class="ws-links">' + links + "</div>" : "") + "</div>" +
+      '</div><div class="ws-body"><div class="ws-bi"><div class="ws-bp' + (hasRoll ? " two" : "") + '">';
+    var rollHtml = "";
+    h += '<div class="ws-bmain">';
+    if (hasRoll) {
+      // One small table: stage, region (only when some stage is region-specific), dates.
+      var anyWhere = (r.rollout || []).some(function (g) { return g.where && (g.entries || []).length; });
+      rollHtml += '<h4 class="ws-sec">Rollout</h4><div class="ws-rtw"><table class="ws-rt"><thead><tr><th scope="col">Stage</th>' + (anyWhere ? '<th scope="col">Region</th>' : "") + '<th scope="col">Dates</th></tr></thead><tbody>';
+      (r.rollout || []).forEach(function (g) {
+        (g.entries || []).forEach(function (e) { rollHtml += '<tr><td><span class="ws-stage">' + esc(e.label) + "</span></td>" + (anyWhere ? '<td class="' + (g.where ? "" : "all") + '">' + (g.where ? esc(g.where) : "All regions") + "</td>" : "") + "<td>" + esc(e.when) + "</td></tr>"; });
+      });
+      rollHtml += "</tbody></table></div>";
+    }
+    if (r.summary) h += '<p class="ws-sum">' + hl(fmt(r.summary, false)) + "</p>";
+    if (r.callout) h += '<p class="ws-call">' + hl(fmt(r.callout, false)) + "</p>";
+    if (n) {
+      h += '<h4 class="ws-sec">What changed</h4><ul class="ws-changes" role="list">';
+      r.changes.forEach(function (c) { h += '<li' + (c.label ? "" : ' class="nl"') + ">" + (c.label ? '<span class="ws-lab-pill ' + esc(c.label) + '">' + esc(c.label) + "</span>" : "") + "<span>" + hl(fmt(c.text, true)) + "</span></li>"; });
+      h += "</ul>";
+    }
+    h += "</div>" + (hasRoll ? '<div class="ws-aside">' + rollHtml + "</div>" : "");
+    h += "</div></div></div></article></div></div>";
+    return h;
+  }
+
+  function feed() {
+    var list = visible();
+    var upc = list.filter(function (r) { return r.upcoming; }).sort(function (a, b) { return a.releaseDate < b.releaseDate ? -1 : 1; });
+    var rel = list.filter(function (r) { return !r.upcoming; }).sort(function (a, b) { return a.releaseDate < b.releaseDate ? 1 : a.releaseDate > b.releaseDate ? -1 : 0; });
+    var h = filterBar(rel, upc.length);
+    var older = capOn() ? state.data.releases.filter(function (r) { return !r.upcoming && matches(r, false, true) && !matches(r, false); }).length : 0;
+    var onlyYear = state.all && !state.q.trim() && !anyOn(state.f.stream) ? '<button class="ws-link" type="button" data-older="0">Last 12 months only</button>' : "";
+    h += '<div class="ws-bar"><span>' + list.length + " release" + (list.length === 1 ? "" : "s") + (older ? " from the last 12 months" : "") + onlyYear + '</span><span><button class="ws-link" type="button" data-all="1">Expand all</button><button class="ws-link" type="button" data-all="0">Collapse all</button></span></div>';
+    if (upc.length) { h += '<h2 class="ws-group" tabindex="-1" id="ws-m-up">Coming soon <small>' + upc.length + " planned</small></h2>"; upc.forEach(function (r) { h += card(r, false); }); }
+    var seen = state.seen, anyNew = !!seen && rel.some(function (r) { return r.releaseDate > seen; }), marked = false, last = "";
+    rel.forEach(function (r) {
+      var m = monthOf(r.releaseDate);
+      if (m !== last) { h += '<h2 class="ws-group" tabindex="-1" id="ws-m-' + esc(String(r.releaseDate).slice(0, 7)) + '">' + esc(m) + "</h2>"; last = m; }
+      if (anyNew && !marked && r.releaseDate <= seen) { h += '<div class="ws-seen">Seen on your last visit</div>'; marked = true; }
+      h += card(r, !!seen && r.releaseDate > seen);
+    });
+    if (!list.length) h += '<div class="ws-empty"><p>No releases match these filters' + (older ? " in the last 12 months" : "") + ".</p></div>";
+    if (older) h += '<div class="ws-older"><button class="ws-olderbtn" type="button" data-older="1">Show ' + older + " older release" + (older === 1 ? "" : "s") + "</button></div>";
+    return h;
+  }
+
+  function statusClass(v) { v = String(v || "").toLowerCase(); return /end|eol|unsupported|retired/.test(v) ? "eol" : /soon|sunset|deprecat/.test(v) ? "soon" : /current|supported|active/.test(v) ? "" : "other"; }
+
+  function matrix() {
+    var d = state.data, types = [];
+    d.streams.forEach(function (s) { if (s.productType && types.indexOf(s.productType) === -1) types.push(s.productType); });
+    types.sort();
+    var only = Object.keys(state.f.stream).filter(function (k) { return state.f.stream[k]; }), mq = state.mq.trim().toLowerCase();
+    var h = '<div class="ws-fr"><div class="ws-search"><input id="ws-mq" type="search" placeholder="Find a product" aria-label="Find a product" value="' + esc(state.mq) + '"></div></div>';
+    h += '<div class="ws-pills"><button class="ws-pill" type="button" data-mtype="" aria-pressed="' + (!anyOn(state.f.type)) + '">All</button>';
+    types.forEach(function (t) { h += '<button class="ws-pill ' + tcls(t) + '" type="button" data-mtype="' + esc(t) + '" aria-pressed="' + (!!state.f.type[t]) + '">' + esc(t) + "</button>"; });
+    h += '<span class="ws-hint">Select a version to open its release note</span></div>';
+    if (only.length) h += '<div class="ws-pills"><span class="ws-chip">Showing ' + (only.length === 1 ? esc((streamBy(only[0]) || {}).name || only[0]) : only.length + " products") + '</span><button class="ws-link" type="button" data-clear="1" style="padding:0">Show all products</button></div>';
+    var rows = (d.matrix || []).filter(function (m) { return (!anyOn(state.f.type) || state.f.type[m.productType]) && (!only.length || state.f.stream[m.streamSlug]) && (!mq || String(m.productName).toLowerCase().indexOf(mq) !== -1); });
+    h += '<div class="ws-tablecard"><table class="ws-table"><thead><tr><th>Product</th><th>Current version</th><th>Released</th><th>Oldest supported</th><th>Status</th><th></th></tr></thead><tbody>';
+    var groups = {}; rows.forEach(function (m) { (groups[m.productType || "Other"] = groups[m.productType || "Other"] || []).push(m); });
+    Object.keys(groups).sort().forEach(function (g) {
+      h += '<tr class="ws-grp ' + tcls(g) + '"><td colspan="6">' + esc(g) + "</td></tr>";
+      groups[g].sort(function (a, b) { return a.productName < b.productName ? -1 : 1; }).forEach(function (m) {
+        var key = currentKey(m), cv = m.currentVersion ? (key ? '<a class="ws-cv" href="#release-' + esc(key) + '" data-goto="' + esc(key) + '">' + esc(m.currentVersion) + " &rarr;</a>" : '<span class="ws-cv">' + esc(m.currentVersion) + "</span>") : "—";
+        h += '<tr class="' + tcls(g) + '"><td><div class="ws-pn">' + esc(m.productName) + "</div>" + (m.note ? '<div class="ws-pnote">' + esc(m.note) + "</div>" : "") + "</td><td>" + cv + "</td><td>" + (m.currentReleaseDate ? esc(longDate(m.currentReleaseDate)) : "—") + "</td><td>" + esc(m.oldestSupportedVersion || "—") + '</td><td><span class="ws-st ' + statusClass(m.lifecycleStatus) + '">' + esc(m.lifecycleStatus || "") + '</span></td><td><a href="#" data-history="' + esc(m.streamSlug) + '">Release history</a></td></tr>';
+      });
+    });
+    if (!rows.length) h += '<tr><td colspan="6" class="ws-empty">No products match.</td></tr>';
+    return h + "</tbody></table></div>";
+  }
+
+  // Replacing the whole page would drop keyboard focus, so note which control had it and give it back afterwards.
+  function focusSelector(el) {
+    if (!el || el === document.body || !root.contains(el)) return "";
+    if (el.id) return "#" + el.id;
+    var names = ["f", "k", "copy", "older", "tab", "mtype", "ptype", "key", "all", "goto", "history", "matrix", "clear", "clearAll", "rmStream", "rmType", "jump", "dd"], sel = el.tagName.toLowerCase();
+    names.forEach(function (n) { if (el.dataset && el.dataset[n] !== undefined) sel += "[data-" + n + '="' + String(el.dataset[n]).replace(/["\\]/g, "\\$&") + '"]'; });
+    return sel;
+  }
+
+  function render(keepId) {
+    var again = keepId ? "" : focusSelector(document.activeElement);
+    var openList = root.querySelector(".ws-dd.open .ws-mlist"), listTop = openList ? openList.scrollTop : 0;
+    var h = '<div class="ws-tabbar"><div class="container ws-tabs" role="tablist"><button class="ws-tab" role="tab" type="button" data-tab="new" aria-selected="' + (state.tab === "new") + '">Releases</button><button class="ws-tab" role="tab" type="button" data-tab="matrix" aria-selected="' + (state.tab === "matrix") + '">Version matrix</button></div></div>';
+    h += '<div class="container ws-layout"><div class="ws-main">' + (state.tab === "matrix" ? matrix() : feed()) + "</div></div>";
+    root.innerHTML = h;
+    if (listTop) { var again2 = root.querySelector(".ws-dd.open .ws-mlist"); if (again2) again2.scrollTop = listTop; }
+    if (again) { try { var back = root.querySelector(again); if (back) back.focus({ preventScroll: true }); } catch (e) { /* a selector that no longer matches: leave focus alone */ } }
+    if (keepId) { var el = document.getElementById(keepId); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+  }
+
+  function resetFilters() { state.q = ""; state.mq = ""; state.pq = ""; state.f = { stream: {}, type: {} }; }
+  function goto(key) {
+    state.tab = "new"; resetFilters(); state.open[key] = true;
+    var tgt = state.data.releases.filter(function (r) { return r.key === key; })[0];
+    if (tgt && !tgt.upcoming && String(tgt.releaseDate) < cutoff()) state.all = true;
+    closeDd(); render();
+    var el = document.getElementById("release-" + key); if (el) el.scrollIntoView();
+  }
+
+  // Direct link to one release: the page opens and scrolls to it when the address ends in #release-<key>.
+  function copyText(txt) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt);
+    return new Promise(function (res, rej) {
+      var prev = document.activeElement, ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand("copy")) res(); else rej(new Error("copy refused")); } catch (e) { rej(e); } finally { document.body.removeChild(ta); if (prev && prev.focus) prev.focus(); }
+    });
+  }
+  function copyLink(btn) {
+    var label = btn.querySelector(".t"), url = location.origin + location.pathname + "#release-" + encodeURIComponent(btn.dataset.copy);
+    function show(text, ok) { label.textContent = text; btn.classList.toggle("done", ok); clearTimeout(btn._ws); btn._ws = setTimeout(function () { label.textContent = "Copy link"; btn.classList.remove("done"); }, 2000); }
+    copyText(url).then(function () { show("Copied", true); }, function () { show("Couldn't copy", false); });
+  }
+  function closeDd() {
+    state.dd = "";
+    root.querySelectorAll(".ws-dd.open").forEach(function (w) { w.classList.remove("open"); var b = w.querySelector(".ws-ddb"); if (b) b.setAttribute("aria-expanded", "false"); });
+  }
+  root.addEventListener("click", function (e) {
+    if (state.dd && !e.target.closest(".ws-dd")) closeDd();
+    var t = e.target.closest("button, a"); if (!t || !root.contains(t)) return;
+    if (t.dataset.dd) {
+      var was = state.dd === t.dataset.dd; closeDd();
+      if (!was) { state.dd = t.dataset.dd; var w = t.closest(".ws-dd"); w.classList.add("open"); t.setAttribute("aria-expanded", "true"); var q = w.querySelector("input[type=search]"); if (q) q.focus(); }
+      return;
+    }
+    if (t.dataset.copy) { copyLink(t); return; }
+    if (t.dataset.key) { var on0 = !t.closest(".ws-card").classList.contains("open"); state.open[t.dataset.key] = on0; t.closest(".ws-card").classList.toggle("open", on0); t.setAttribute("aria-expanded", on0); return; }
+    if (t.dataset.tab) { state.tab = t.dataset.tab; closeDd(); render(); return; }
+    if (t.dataset.older !== undefined) { state.all = t.dataset.older === "1"; render(); if (!state.all) window.scrollTo(0, 0); return; }
+    if (t.dataset.ptype) { state.f.type[t.dataset.ptype] = !state.f.type[t.dataset.ptype]; render(); return; }
+    if (t.dataset.mtype !== undefined) { var only1 = {}; if (t.dataset.mtype) only1[t.dataset.mtype] = !state.f.type[t.dataset.mtype]; state.f.type = only1; render(); return; }
+    if (t.dataset.rmStream) { delete state.f.stream[t.dataset.rmStream]; render(); return; }
+    if (t.dataset.rmType) { delete state.f.type[t.dataset.rmType]; render(); return; }
+    if (t.dataset.clearAll) { state.q = ""; state.f = { stream: {}, type: {} }; render(); return; }
+    if (t.dataset.clear) { state.f.stream = {}; render(); return; }
+    if (t.dataset.jump) { closeDd(); var m = document.getElementById("ws-m-" + t.dataset.jump); if (m) { m.focus({ preventScroll: true }); m.scrollIntoView(); } return; }
+    if (t.dataset.all !== undefined) { var on = t.dataset.all === "1"; visible().forEach(function (r) { state.open[r.key] = on; }); render(); return; }
+    if (t.dataset.goto) { e.preventDefault(); goto(t.dataset.goto); return; }
+    if (t.dataset.history) { e.preventDefault(); resetFilters(); state.tab = "new"; state.f.stream[t.dataset.history] = true; render(); window.scrollTo(0, 0); return; }
+    if (t.dataset.matrix) { e.preventDefault(); resetFilters(); state.tab = "matrix"; state.f.stream[t.dataset.matrix] = true; render(); window.scrollTo(0, 0); }
+  });
+  root.addEventListener("focusout", function (e) { if (state.dd && e.relatedTarget && !e.relatedTarget.closest(".ws-dd")) closeDd(); });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && state.dd) { var b = root.querySelector(".ws-dd.open .ws-ddb"); closeDd(); if (b) b.focus(); }
+  });
+  root.addEventListener("input", function (e) {
+    var id = e.target.id;
+    if (id === "ws-q") { state.q = e.target.value; render("ws-q"); }
+    else if (id === "ws-mq") { state.mq = e.target.value; render("ws-mq"); }
+    else if (id === "ws-pq") { state.pq = e.target.value; var l = root.querySelector(".ws-mlist"); if (l) l.innerHTML = prodOptions(); }
+  });
+  root.addEventListener("change", function (e) {
+    var t = e.target; if (!t.dataset || t.dataset.f !== "stream") return;
+    if (t.checked) state.f.stream[t.dataset.k] = true; else delete state.f.stream[t.dataset.k];
+    render();
+  });
+
+
+  // Back to top: one floating button, kept outside the page body so redraws do not remove it.
+  function setupTop() {
+    if (document.getElementById("ws-top")) return;
+    var b = document.createElement("button"); b.id = "ws-top"; b.type = "button"; b.className = "ws-top"; b.setAttribute("aria-label", "Back to top");
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg><span>Back to top</span>';
+    b.addEventListener("click", function () { var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); });
+    document.body.appendChild(b);
+    b.classList.toggle("show", window.pageYOffset > 700);
+    var tick = false;
+    window.addEventListener("scroll", function () { if (tick) return; tick = true; window.requestAnimationFrame(function () { tick = false; b.classList.toggle("show", window.pageYOffset > 700); }); }, { passive: true });
+  }
+  function start() {
+    var forced = (location.search.match(/[?&]ws_state=(signin|denied|error|offline)/) || [])[1];
+    if (forced) { note(forced); return; }
+    restoreHero(); setupTop();
+    root.innerHTML = '<div class="ws-note"><p>Loading releases…</p></div>';
+    load().then(function (d) {
+      state.data = d;
+      var sub = document.getElementById("ws-sub"); if (sub && d.chrome && d.chrome.subtitle) sub.textContent = d.chrome.subtitle;
+      // "Seen on your last visit": remember the newest release date this browser has seen; releases newer than the previous value are marked.
+      var latest = d.releases.reduce(function (a, r) { return !r.upcoming && r.releaseDate > a ? r.releaseDate : a; }, "");
+      try { state.seen = localStorage.getItem("ws-seen") || ""; if (latest) localStorage.setItem("ws-seen", latest); } catch (e) { state.seen = ""; }
+      render();
+      // The builder's announcement and copy-link addresses end in #release-<key>; open that release and scroll to it.
+      if (location.hash.length > 1) {
+        var k = location.hash.slice(1);
+        try { k = decodeURIComponent(k); } catch (e) { /* a malformed address: use it as typed, it will match nothing */ }
+        k = k.replace(/^release-/, "");
+        if (state.data.releases.some(function (r) { return r.key === k; })) goto(k);
+      }
+    }).catch(fail);
+  }
+  start();
+})();
+</script>
+{{/if}}
+<!-- END whats-new -->
