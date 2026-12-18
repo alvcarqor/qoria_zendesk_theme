@@ -85,7 +85,7 @@
 .ws-toggle { margin-top: 0; display: inline-flex; gap: 8px; align-items: center; border: 0; background: none; padding: 4px 0; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ind); cursor: pointer; }
 .ws-toggle:hover span { text-decoration: underline; } .ws-toggle:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 3px; border-radius: 4px; }
 .ws-toggle .o { display: none; } .ws-card.open .ws-toggle .o { display: inline; } .ws-card.open .ws-toggle .c { display: none; }
-.ws-toggle i { font-style: normal; font-size: 13px; transition: transform .28s ease; } .ws-card.open .ws-toggle i { transform: rotate(180deg); }
+.ws-toggle i { font-style: normal; font-size: 17px; line-height: 1; width: 28px; height: 28px; border-radius: 50%; background: #e4e7f6; display: inline-flex; align-items: center; justify-content: center; transition: transform .28s ease, background .15s; } .ws-toggle:hover i { background: #d5daf0; } .ws-card.open .ws-toggle i { transform: rotate(180deg); }
 .ws-body { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
 .ws-card.open .ws-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
 .ws-bi { overflow: hidden; min-height: 0; }
