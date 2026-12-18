@@ -90,7 +90,7 @@
 .ws-card.open .ws-body { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
 .ws-bi { overflow: hidden; min-height: 0; }
 .ws-bp { background: #fafafd; border-top: 1px solid var(--tl); border-radius: 0 0 6px 6px; padding: 10px 26px 28px; font-weight: 500; color: #2f2a3a; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 44px; }
-.ws-bp.two .ws-aside { order: 2; }
+.ws-bp.two .ws-aside { order: -1; }
 .ws-bmain > :first-child, .ws-aside > :first-child { margin-top: 24px !important; }
 @media (min-width: 1180px) { .ws-bp.two { grid-template-columns: 420px minmax(0, 1fr); } .ws-bp.two .ws-aside { order: -1; } }
 .ws-sec { margin: 26px 0 12px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tt); }
@@ -130,6 +130,18 @@ section[hidden] { display: none !important; }
 .ws-top:hover { background: #474f8a; } .ws-top:focus-visible { outline: 3px solid #b9bfe6; outline-offset: 3px; } .ws-top svg { width: 16px; height: 16px; }
 @media (max-width: 700px) { .ws-top { right: 16px; bottom: 16px; padding: 13px; } .ws-top span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .ws-top, .ws-top.show { transition: none; } }
+@media (max-width: 700px) {
+  .ws-links { margin-left: 0; width: 100%; }
+  .ws-tablecard { overflow: visible; border: 0; background: none; }
+  .ws-table { min-width: 0; display: block; } .ws-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ws-table tbody, .ws-table tr, .ws-table td { display: block; }
+  .ws-table tr { background: #fff; border: 1px solid var(--line); border-radius: 6px; margin: 0 0 12px; padding: 6px 0; }
+  .ws-table tr.ws-grp { background: var(--tb); border: 0; padding: 0; margin: 18px 0 10px; border-radius: 4px; }
+  .ws-table td, .ws-table td:first-child, .ws-table td:last-child { border-top: 0; padding: 6px 16px; text-align: left; }
+  .ws-table td[data-label] { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+  .ws-table td[data-label]::before { content: attr(data-label); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); flex: none; }
+  .ws-table .ws-pn { font-size: 16px; } .ws-table .ws-hist { padding-top: 8px; }
+}
 #ws-find { padding-top: 56px !important; padding-bottom: 72px !important; }
 #ws-find .site-search { margin-top: 0 !important; }
 .ws-note { text-align: center; padding: 70px 20px; color: var(--mut); }
@@ -416,7 +428,7 @@ section[hidden] { display: none !important; }
       h += '<tr class="ws-grp ' + tcls(g) + '"><td colspan="6">' + esc(g) + "</td></tr>";
       groups[g].sort(function (a, b) { return a.productName < b.productName ? -1 : 1; }).forEach(function (m) {
         var key = currentKey(m), cv = m.currentVersion ? (key ? '<a class="ws-cv" href="#release-' + esc(key) + '" data-goto="' + esc(key) + '">' + esc(m.currentVersion) + " &rarr;</a>" : '<span class="ws-cv">' + esc(m.currentVersion) + "</span>") : "—";
-        h += '<tr class="' + tcls(g) + '"><td><div class="ws-pn">' + esc(m.productName) + "</div>" + (m.note ? '<div class="ws-pnote">' + esc(m.note) + "</div>" : "") + "</td><td>" + cv + "</td><td>" + (m.currentReleaseDate ? esc(longDate(m.currentReleaseDate)) : "—") + "</td><td>" + esc(m.oldestSupportedVersion || "—") + '</td><td><span class="ws-st ' + statusClass(m.lifecycleStatus) + '">' + esc(m.lifecycleStatus || "") + '</span></td><td><a href="#" data-history="' + esc(m.streamSlug) + '">Release history</a></td></tr>';
+        h += '<tr class="' + tcls(g) + '"><td><div class="ws-pn">' + esc(m.productName) + "</div>" + (m.note ? '<div class="ws-pnote">' + esc(m.note) + "</div>" : "") + "</td><td data-label=\"Current version\">" + cv + "</td><td data-label=\"Released\">" + (m.currentReleaseDate ? esc(longDate(m.currentReleaseDate)) : "—") + "</td><td data-label=\"Oldest supported\">" + esc(m.oldestSupportedVersion || "—") + '</td><td data-label="Status"><span class="ws-st ' + statusClass(m.lifecycleStatus) + '">' + esc(m.lifecycleStatus || "") + '</span></td><td class="ws-hist"><a href="#" data-history="' + esc(m.streamSlug) + '">Release history</a></td></tr>';
       });
     });
     if (!rows.length) h += '<tr><td colspan="6" class="ws-empty">No products match.</td></tr>';
