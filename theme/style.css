@@ -10152,3 +10152,8 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 .rd-gate-signin:hover, .rd-gate-signin:focus { background: #3f4890; color: #fff; text-decoration: none; }
 .rd-gate-help { margin: 0; flex: 1; min-width: 220px; font-size: 0.9375rem; line-height: 1.45; color: #4d5270; }
 @media (max-width: 860px) { .rd-gate { flex-direction: column; min-height: 0; } .rd-gate-art { flex: none; height: 150px; } .rd-gate-icon { width: 84px; height: 84px; font-size: 2.25rem; } .rd-gate-body { padding: 28px 24px; } .rd-gate-title { font-size: 1.5rem; } .rd-gate-signin { width: 100%; text-align: center; box-sizing: border-box; } }
+
+/* Stage 63: sticky footer. On a short page (such as the signed-out home) the footer sits at the bottom of the window instead of leaving white space beneath it. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; min-width: 0; }
+body > .footer, body > footer { margin-top: auto; }
