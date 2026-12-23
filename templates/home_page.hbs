@@ -370,3 +370,49 @@
   }
 })();
 </script>
+
+{{#unless signed_in}}
+<div class="rd-welcome" id="rd-welcome" hidden>
+  <div class="rd-welcome-panel" role="dialog" aria-modal="true" aria-labelledby="rd-welcome-title" aria-describedby="rd-welcome-text" tabindex="-1">
+    <img class="rd-welcome-logo" src="{{settings.logo}}" alt="">
+    <h2 class="rd-welcome-title" id="rd-welcome-title">Welcome to {{help_center.name}}</h2>
+    <p class="rd-welcome-text" id="rd-welcome-text">Sign in to see support articles, product guides and troubleshooting resources for your products.</p>
+    <a class="rd-welcome-signin" href="{{page_path 'sign_in'}}">Sign in</a>
+    <button type="button" class="rd-welcome-skip" data-rd-welcome-close>Continue without signing in</button>
+    <p class="rd-welcome-note">You will see a limited set of public guides.</p>
+  </div>
+</div>
+<script>
+(function () {
+  // Welcome panel for signed-out visitors: shown once per browser session. Continue without signing in closes it for the rest of the session.
+  var KEY = 'rd-welcome-dismissed';
+  var box = document.getElementById('rd-welcome');
+  if (!box) return;
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+  var panel = box.querySelector('.rd-welcome-panel');
+  var opener = document.activeElement;
+  function close() {
+    box.hidden = true;
+    document.documentElement.classList.remove('rd-welcome-open');
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    document.removeEventListener('keydown', onKey, true);
+    if (opener && opener.focus) opener.focus();
+  }
+  function onKey(ev) {
+    if (ev.key === 'Escape') { ev.preventDefault(); close(); return; }
+    if (ev.key !== 'Tab') return;
+    var f = panel.querySelectorAll('a[href], button');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+  }
+  box.hidden = false;
+  document.documentElement.classList.add('rd-welcome-open');
+  box.querySelector('[data-rd-welcome-close]').addEventListener('click', close);
+  box.addEventListener('mousedown', function (ev) { if (ev.target === box) close(); });
+  document.addEventListener('keydown', onKey, true);
+  panel.querySelector('.rd-welcome-signin').focus();
+})();
+</script>
+{{/unless}}
