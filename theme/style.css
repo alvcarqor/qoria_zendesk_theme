@@ -10133,23 +10133,15 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 /* Stage 61: the 404 search card no longer overlaps the banner above it (the global .site-search has margin-top:-40px for the home page). */
 .error-find .site-search { margin-top: 0; }
 
-/* Stage 62: welcome panel on the home page for signed-out visitors (home_page.hbs). Shown once per browser session; Continue without signing in closes it. The banner above the header is kept for announcements. */
-.rd-welcome { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 28, 70, 0.62); }
-.rd-welcome[hidden] { display: none; }
-.rd-welcome { opacity: 0; transition: opacity 0.7s ease; }
-.rd-welcome.rd-welcome-in { opacity: 1; }
-.rd-welcome .rd-welcome-panel { transform: translateY(14px); transition: transform 0.7s ease; }
-.rd-welcome.rd-welcome-in .rd-welcome-panel { transform: none; }
-/* Reduce motion drops the rise but keeps the plain fade, which is not the kind of movement that setting is about. */
-@media (prefers-reduced-motion: reduce) { .rd-welcome .rd-welcome-panel { transform: none; transition: none; } }
-html.rd-welcome-open { overflow: hidden; }
-.rd-welcome-panel { width: 100%; max-width: 520px; box-sizing: border-box; padding: 40px 44px; background: #fff; border-radius: 12px; text-align: center; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35); outline: none; }
-.rd-welcome-logo { display: block; height: 48px; width: auto; margin: 0 auto 14px; }
-.rd-welcome-title { margin: 0; font-size: 1.75rem; font-weight: 700; color: #1c2040; }
-.rd-welcome-text { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; color: #3b4060; }
-.rd-welcome-signin { display: block; margin-top: 26px; padding: 14px 0; border-radius: 6px; background: #515ba5; color: #fff; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
-.rd-welcome-signin:hover, .rd-welcome-signin:focus { background: #3f4890; color: #fff; text-decoration: none; }
-.rd-welcome-skip { margin-top: 18px; padding: 4px 6px; border: 0; background: none; color: #515ba5; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
-.rd-welcome-skip:hover { color: #3a4283; }
-.rd-welcome-note { margin: 8px 0 0; font-size: 0.8125rem; color: #4d5270; }
-@media (max-width: 520px) { .rd-welcome-panel { padding: 28px 22px; } }
+/* Stage 62: signed-out home when no category is public (home_page.hbs). With nothing to browse, the Categories heading, hero search, audience pills and the "Can't find what you need?" banner are replaced by one sign-in card. If a category is made public again the normal page comes back by itself. */
+.rd-home--gated .site-search, .rd-home--gated .audience-filter, .rd-home--gated .rd-contact { display: none; }
+.rd-gate { display: flex; align-items: center; gap: 28px; padding: 34px 40px; background: #fff; border-top: 5px solid #515ba5; border-radius: 10px; box-shadow: 0 2px 10px rgba(20, 24, 70, 0.08); }
+.rd-gate-icon { flex-shrink: 0; width: 68px; height: 68px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #515ba5; color: #fff; font-size: 1.75rem; }
+.rd-gate-body { flex-grow: 1; }
+.rd-gate-title { margin: 0; font-size: 1.625rem; font-weight: 700; color: #1c2040; }
+.rd-gate-text { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; color: #3b4060; }
+.rd-gate-help { margin: 10px 0 0; font-size: 0.9375rem; color: #4d5270; }
+.rd-gate-help a { font-weight: 700; }
+.rd-gate-signin { flex-shrink: 0; padding: 14px 38px; border-radius: 6px; background: #515ba5; color: #fff; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+.rd-gate-signin:hover, .rd-gate-signin:focus { background: #3f4890; color: #fff; text-decoration: none; }
+@media (max-width: 720px) { .rd-gate { flex-direction: column; align-items: stretch; padding: 26px 22px; gap: 18px; text-align: left; } .rd-gate-signin { text-align: center; } }

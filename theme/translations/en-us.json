@@ -15,6 +15,8 @@
   "header_link_1_url_description": "Url to header link",
   "header_link_1_label_label": "Link label",
   "header_link_1_label_description": "Label to header link",
+  "header_link_1_signed_out_label": "Show header link to signed-out visitors",
+  "header_link_1_signed_out_description": "Untick when the page the link opens is restricted, so signed-out visitors do not see a link they cannot open",
   "banner_message_label": "NOT USED: Banner message",
   "banner_message_description": "Has no effect. Announcements come from Help Center announcements, not this setting. (Message above the navigation bar)",
   "images_group_label": "Images",
