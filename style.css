@@ -10136,12 +10136,12 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 /* Stage 62: welcome panel on the home page for signed-out visitors (home_page.hbs). Shown once per browser session; Continue without signing in closes it. The banner above the header is kept for announcements. */
 .rd-welcome { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 28, 70, 0.62); }
 .rd-welcome[hidden] { display: none; }
-.rd-welcome:not([hidden]) { animation: rd-welcome-fade 0.6s ease-out both; }
-.rd-welcome:not([hidden]) .rd-welcome-panel { animation: rd-welcome-rise 0.6s ease-out both; }
-@keyframes rd-welcome-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rd-welcome-rise { from { transform: translateY(14px); } to { transform: none; } }
+.rd-welcome { opacity: 0; transition: opacity 0.7s ease; }
+.rd-welcome.rd-welcome-in { opacity: 1; }
+.rd-welcome .rd-welcome-panel { transform: translateY(14px); transition: transform 0.7s ease; }
+.rd-welcome.rd-welcome-in .rd-welcome-panel { transform: none; }
 /* Reduce motion drops the rise but keeps the plain fade, which is not the kind of movement that setting is about. */
-@media (prefers-reduced-motion: reduce) { .rd-welcome:not([hidden]) .rd-welcome-panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .rd-welcome .rd-welcome-panel { transform: none; transition: none; } }
 html.rd-welcome-open { overflow: hidden; }
 .rd-welcome-panel { width: 100%; max-width: 520px; box-sizing: border-box; padding: 40px 44px; background: #fff; border-radius: 12px; text-align: center; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35); outline: none; }
 .rd-welcome-logo { display: block; height: 48px; width: auto; margin: 0 auto 14px; }
