@@ -407,10 +407,12 @@
     if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
     else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
   }
-  // Appears after a short pause (it fades in, see Stage 62), so it does not slam over the page the instant it loads.
+  // Appears after a short pause (it fades in: .rd-welcome-in, see Stage 62), so it does not slam over the page the instant it loads.
   var DELAY_MS = 1500;
   setTimeout(function () {
     box.hidden = false;
+    void box.offsetWidth; // force a layout so the opacity change below is a transition, not a jump
+    box.classList.add('rd-welcome-in');
     document.documentElement.classList.add('rd-welcome-open');
     box.querySelector('[data-rd-welcome-close]').addEventListener('click', close);
     box.addEventListener('mousedown', function (ev) { if (ev.target === box) close(); });
