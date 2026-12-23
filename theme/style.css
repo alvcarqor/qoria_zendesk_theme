@@ -10132,3 +10132,18 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 
 /* Stage 61: the 404 search card no longer overlaps the banner above it (the global .site-search has margin-top:-40px for the home page). */
 .error-find .site-search { margin-top: 0; }
+
+/* Stage 62: welcome panel on the home page for signed-out visitors (home_page.hbs). Shown once per browser session; Continue without signing in closes it. The banner above the header is kept for announcements. */
+.rd-welcome { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 28, 70, 0.62); }
+.rd-welcome[hidden] { display: none; }
+html.rd-welcome-open { overflow: hidden; }
+.rd-welcome-panel { width: 100%; max-width: 520px; box-sizing: border-box; padding: 40px 44px; background: #fff; border-radius: 12px; text-align: center; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35); outline: none; }
+.rd-welcome-logo { display: block; height: 48px; width: auto; margin: 0 auto 14px; }
+.rd-welcome-title { margin: 0; font-size: 1.75rem; font-weight: 700; color: #1c2040; }
+.rd-welcome-text { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; color: #3b4060; }
+.rd-welcome-signin { display: block; margin-top: 26px; padding: 14px 0; border-radius: 6px; background: #515ba5; color: #fff; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+.rd-welcome-signin:hover, .rd-welcome-signin:focus { background: #3f4890; color: #fff; text-decoration: none; }
+.rd-welcome-skip { margin-top: 18px; padding: 4px 6px; border: 0; background: none; color: #515ba5; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.rd-welcome-skip:hover { color: #3a4283; }
+.rd-welcome-note { margin: 8px 0 0; font-size: 0.8125rem; color: #4d5270; }
+@media (max-width: 520px) { .rd-welcome-panel { padding: 28px 22px; } }
