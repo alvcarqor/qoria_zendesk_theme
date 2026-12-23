@@ -10135,7 +10135,7 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 
 /* Stage 62: signed-out home when no category is public (home_page.hbs). With nothing to browse, the Categories heading, hero search, audience pills and the "Can't find what you need?" banner are replaced by one sign-in card. If a category is made public again the normal page comes back by itself. */
 .rd-home--gated .site-search, .rd-home--gated .audience-filter, .rd-home--gated .rd-contact { display: none; }
-.rd-gate { display: flex; min-height: 380px; margin: 24px 0 56px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 28px rgba(20, 24, 70, 0.12); }
+.rd-gate { display: flex; min-height: 380px; margin: 0; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 28px rgba(20, 24, 70, 0.12); }
 .rd-gate-art { position: relative; flex: 0 0 34%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #515ba5 0%, #6a8aa6 58%, #6db592 100%); overflow: hidden; }
 .rd-gate-art::before, .rd-gate-art::after { content: ""; position: absolute; border: 2px solid rgba(255, 255, 255, 0.28); border-radius: 36px; transform: rotate(45deg); }
 .rd-gate-art::before { width: 260px; height: 260px; left: -90px; top: -110px; }
@@ -10157,3 +10157,11 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 body { min-height: 100vh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; min-width: 0; }
 body > .footer, body > footer { margin-top: auto; }
+
+/* Stage 64: (1) the sign-in card sits in the middle of the space between the hero and the footer, however tall the window is. (2) the header Submit a request button is a darker green with white text (the charcoal text on the light brand green read muddy and low-contrast). */
+body > main:has(.rd-home--gated) { display: flex; flex-direction: column; }
+.rd-home--gated { flex: 1 0 auto; display: flex; flex-direction: column; }
+.rd-home--gated .rd-gate-section { flex: 1 0 auto; display: flex; align-items: center; padding: 48px 0; }
+.rd-home--gated .rd-gate-section > .container { width: 100%; }
+.header .submit-a-request, .user-nav .submit-a-request { background-color: #357d5a !important; border-color: #357d5a !important; color: #fff !important; }
+.header .submit-a-request:hover, .header .submit-a-request:focus, .user-nav .submit-a-request:hover, .user-nav .submit-a-request:focus { background-color: #2b6b4c !important; border-color: #2b6b4c !important; color: #fff !important; }
