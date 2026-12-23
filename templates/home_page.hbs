@@ -71,13 +71,22 @@
 <section class="rd-section">
   <div class="container">
     <div class="rd-gate">
-      <span class="rd-gate-icon" aria-hidden="true"><i class="far fa-lock-alt"></i></span>
+      <div class="rd-gate-art" aria-hidden="true">
+        <span class="rd-gate-icon"><i class="far fa-lock-alt"></i></span>
+      </div>
       <div class="rd-gate-body">
         <h2 class="rd-gate-title">Guides are available to signed-in customers</h2>
-        <p class="rd-gate-text">Sign in to search and browse support articles, product guides and troubleshooting resources for your products.</p>
-        <p class="rd-gate-help">No account yet? <a href="{{page_path 'new_request'}}">Submit a request</a>{{#if settings.contact_link}} or <a href="{{settings.contact_link}}">contact us</a>{{/if}}.</p>
+        <p class="rd-gate-text">Sign in to unlock the full {{help_center.name}} knowledge base.</p>
+        <ul class="rd-gate-perks">
+          <li><i class="far fa-search" aria-hidden="true"></i><span>Search every support article</span></li>
+          <li><i class="far fa-book-open" aria-hidden="true"></i><span>Product guides for your Qoria products</span></li>
+          <li><i class="far fa-wrench" aria-hidden="true"></i><span>Troubleshooting resources and fixes</span></li>
+        </ul>
+        <div class="rd-gate-actions">
+          <a class="rd-gate-signin" href="{{page_path 'sign_in'}}">Sign in</a>
+          <p class="rd-gate-help"><strong>No account?</strong> Please contact our support team and we will get you set up.</p>
+        </div>
       </div>
-      <a class="rd-gate-signin" href="{{page_path 'sign_in'}}">Sign in</a>
     </div>
   </div>
 </section>
