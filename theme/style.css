@@ -10167,6 +10167,6 @@ body > main:has(.rd-home--gated) { display: flex; flex-direction: column; }
 .header .submit-a-request:hover, .header .submit-a-request:focus, .user-nav .submit-a-request:hover, .user-nav .submit-a-request:focus { background-color: var(--rd-green-dark) !important; border-color: var(--rd-green-dark) !important; color: #fff !important; }
 
 /* Stage 65: a signed-in visitor with no visible categories (account not in the right user segment) gets the same card as signed-out visitors, explaining there is nothing available to their account yet. */
-.rd-gate-secondary { flex-shrink: 0; padding: 13px 32px; border: 2px solid #515ba5; border-radius: 6px; background: #fff; color: #515ba5; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
-.rd-gate-secondary:hover, .rd-gate-secondary:focus { background: #eef0fa; color: #3f4890; text-decoration: none; }
+.rd-gate-secondary, .rd-gate-secondary-wrap a { display: inline-block; flex-shrink: 0; padding: 13px 32px; border: 2px solid #515ba5; border-radius: 6px; background: #fff; color: #515ba5; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+.rd-gate-secondary:hover, .rd-gate-secondary:focus, .rd-gate-secondary-wrap a:hover, .rd-gate-secondary-wrap a:focus { background: #eef0fa; color: #3f4890; text-decoration: none; }
 .rd-gate-actions .rd-gate-help { order: 1; }

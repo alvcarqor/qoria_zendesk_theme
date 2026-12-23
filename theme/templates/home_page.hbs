@@ -76,10 +76,10 @@
       </div>
       <div class="rd-gate-body">
         <h2 class="rd-gate-title">You&rsquo;re signed in, but there are no guides available to your account yet</h2>
-        <p class="rd-gate-text">Access to guides is set up per account and per product, and it hasn&rsquo;t been added for {{#if user.email}}<strong>{{user.email}}</strong>{{else}}this account{{/if}} yet.</p>
+        <p class="rd-gate-text">Access to guides is set up per account and per product, and it hasn&rsquo;t been added for this account yet.</p>
         <div class="rd-gate-actions">
           <p class="rd-gate-help"><strong>Think you should have access?</strong> Please contact our support team and we will get you set up. If you have another account, you can sign out and sign in with that one.</p>
-          {{#link 'sign_out' class='rd-gate-secondary'}}Sign out{{/link}}
+          <span class="rd-gate-secondary-wrap">{{link 'sign_out'}}</span>
         </div>
       </div>
     </div>
