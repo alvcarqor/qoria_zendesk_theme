@@ -10140,7 +10140,8 @@ zd-autocomplete { border: 2px solid var(--rd-indigo, #545ea0); box-shadow: 0 22p
 .rd-welcome:not([hidden]) .rd-welcome-panel { animation: rd-welcome-rise 0.6s ease-out both; }
 @keyframes rd-welcome-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes rd-welcome-rise { from { transform: translateY(14px); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .rd-welcome:not([hidden]), .rd-welcome:not([hidden]) .rd-welcome-panel { animation: none; } }
+/* Reduce motion drops the rise but keeps the plain fade, which is not the kind of movement that setting is about. */
+@media (prefers-reduced-motion: reduce) { .rd-welcome:not([hidden]) .rd-welcome-panel { animation: none; } }
 html.rd-welcome-open { overflow: hidden; }
 .rd-welcome-panel { width: 100%; max-width: 520px; box-sizing: border-box; padding: 40px 44px; background: #fff; border-radius: 12px; text-align: center; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35); outline: none; }
 .rd-welcome-logo { display: block; height: 48px; width: auto; margin: 0 auto 14px; }
