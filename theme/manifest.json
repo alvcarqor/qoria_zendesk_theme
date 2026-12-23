@@ -1,7 +1,7 @@
 {
   "name": "Qoria Redesign v2",
   "author": "Katie Sutcliffe",
-  "version": "3.19.1",
+  "version": "3.19.2",
   "api_version": 4,
   "default_locale": "en-us",
   "settings": [
@@ -60,11 +60,11 @@
           "value": ""
         },
         {
-          "identifier": "header_link_1_signed_out",
+          "identifier": "show_header_links_signed_out",
           "type": "checkbox",
-          "description": "header_link_1_signed_out_description",
-          "label": "header_link_1_signed_out_label",
-          "value": true
+          "description": "show_header_links_signed_out_description",
+          "label": "show_header_links_signed_out_label",
+          "value": false
         },
         {
           "identifier": "banner_message",
