@@ -10158,10 +10158,10 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 body > main { flex: 1 0 auto; min-width: 0; }
 body > .footer, body > footer { margin-top: auto; }
 
-/* Stage 64: (1) the sign-in card sits in the middle of the space between the hero and the footer, however tall the window is. (2) the header Submit a request button is a darker green with white text (the charcoal text on the light brand green read muddy and low-contrast). */
+/* Stage 64: (1) the sign-in card sits in the middle of the space between the hero and the footer, however tall the window is. (2) the header Submit a request button has white text on the usual brand green (the charcoal text read muddy). */
 body > main:has(.rd-home--gated) { display: flex; flex-direction: column; }
 .rd-home--gated { flex: 1 0 auto; display: flex; flex-direction: column; }
 .rd-home--gated .rd-gate-section { flex: 1 0 auto; display: flex; align-items: center; padding: 48px 0; }
 .rd-home--gated .rd-gate-section > .container { width: 100%; }
-.header .submit-a-request, .user-nav .submit-a-request { background-color: #357d5a !important; border-color: #357d5a !important; color: #fff !important; }
-.header .submit-a-request:hover, .header .submit-a-request:focus, .user-nav .submit-a-request:hover, .user-nav .submit-a-request:focus { background-color: #2b6b4c !important; border-color: #2b6b4c !important; color: #fff !important; }
+.header .submit-a-request, .user-nav .submit-a-request { background-color: var(--rd-green) !important; border-color: var(--rd-green) !important; color: #fff !important; }
+.header .submit-a-request:hover, .header .submit-a-request:focus, .user-nav .submit-a-request:hover, .user-nav .submit-a-request:focus { background-color: var(--rd-green-dark) !important; border-color: var(--rd-green-dark) !important; color: #fff !important; }
