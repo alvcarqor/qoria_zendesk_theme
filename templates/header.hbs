@@ -18,11 +18,11 @@
         <ul class="user-nav-list">
           {{#if settings.header_link_1_url}}
             {{#if settings.header_link_1_label}}
-              {{#if signed_in}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{else}}{{#if settings.header_link_1_signed_out}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{/if}}{{/if}}
+              {{#if signed_in}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{else}}{{#if settings.show_header_links_signed_out}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{/if}}{{/if}}
             {{/if}}
           {{/if}}
           {{#if settings.status_page_url}}
-          <li><a href="{{settings.status_page_url}}">Status page</a></li>
+          {{#if signed_in}}<li><a href="{{settings.status_page_url}}">Status page</a></li>{{else}}{{#if settings.show_header_links_signed_out}}<li><a href="{{settings.status_page_url}}">Status page</a></li>{{/if}}{{/if}}
           {{/if}}
           {{#unless user.agent}}
           <li>{{link 'new_request' class='submit-a-request'}}</li>
@@ -117,7 +117,7 @@
         <ul class="menu-list-mobile-items">
           {{#if settings.header_link_1_url}}
             {{#if settings.header_link_1_label}}
-              {{#if signed_in}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{else}}{{#if settings.header_link_1_signed_out}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{/if}}{{/if}}
+              {{#if signed_in}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{else}}{{#if settings.show_header_links_signed_out}}<li><a href="{{settings.header_link_1_url}}">{{settings.header_link_1_label}}</a></li>{{/if}}{{/if}}
             {{/if}}
           {{/if}}
           {{#if signed_in}}
@@ -144,7 +144,7 @@
             <li class="nav-divider"></li>
           {{/if}}
           {{#if settings.status_page_url}}
-          <li><a href="{{settings.status_page_url}}" class="rd-status-link">Status page</a></li>
+          {{#if signed_in}}<li><a href="{{settings.status_page_url}}" class="rd-status-link">Status page</a></li>{{else}}{{#if settings.show_header_links_signed_out}}<li><a href="{{settings.status_page_url}}" class="rd-status-link">Status page</a></li>{{/if}}{{/if}}
           {{/if}}
           <li class="item">{{link 'new_request' role="menuitem" class='submit-a-request'}}</li>
           <li class="nav-divider"></li>
