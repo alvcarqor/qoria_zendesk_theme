@@ -1,6 +1,6 @@
 <h1 class="visibility-hidden">{{ help_center.name }}</h1>
 
-<div id="main-content" class="rd-home{{#unless categories}}{{#unless signed_in}} rd-home--gated{{/unless}}{{/unless}}">
+<div id="main-content" class="rd-home{{#unless categories}} rd-home--gated{{/unless}}">
 
 <section class="rd-hero">
   <div class="container rd-hero-grid">
@@ -67,7 +67,25 @@
   </div>
 </section>
 {{else}}
-{{#unless signed_in}}
+{{#if signed_in}}
+<section class="rd-section rd-gate-section">
+  <div class="container">
+    <div class="rd-gate">
+      <div class="rd-gate-art" aria-hidden="true">
+        <span class="rd-gate-icon"><i class="far fa-key"></i></span>
+      </div>
+      <div class="rd-gate-body">
+        <h2 class="rd-gate-title">You&rsquo;re signed in, but there are no guides available to your account yet</h2>
+        <p class="rd-gate-text">Access to guides is set up per account and per product, and it hasn&rsquo;t been added for {{#if user.email}}<strong>{{user.email}}</strong>{{else}}this account{{/if}} yet.</p>
+        <div class="rd-gate-actions">
+          <p class="rd-gate-help"><strong>Think you should have access?</strong> Please contact our support team and we will get you set up. If you have another account, you can sign out and sign in with that one.</p>
+          {{#link 'sign_out' class='rd-gate-secondary'}}Sign out{{/link}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{else}}
 <section class="rd-section rd-gate-section">
   <div class="container">
     <div class="rd-gate">
@@ -90,7 +108,7 @@
     </div>
   </div>
 </section>
-{{/unless}}
+{{/if}}
 {{/if}}
 
 <section class="rd-section" id="rd-recent-section" hidden>
